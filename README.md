@@ -3,7 +3,7 @@
 
 ##  Sobre o projeto
 
-Este projeto consiste no desenvolvimento de um **sistema bancário simples utilizando a linguagem C**, desenvolvido como trabalho acadêmico para a disciplina de **Algoritmos 2**.
+Este projeto consiste no desenvolvimento de um **sistema bancário simples utilizando a linguagem C**, desenvolvido como trabalho acadêmico para a disciplina de **Algoritmos e programação 2**.
 
 O sistema tem como objetivo aplicar conceitos fundamentais de programação, manipulação de dados e organização de código por meio da implementação de um CRUD (*Create, Read, Update, Delete*) para o gerenciamento de contas bancárias.
 
