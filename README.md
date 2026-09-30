@@ -57,7 +57,7 @@ Além das funcionalidades básicas, o projeto incorpora o algoritmo criptográfi
 ### Compilação
 
 ```bash
-gcc main.c account/account.c encrypt/encryption.c encrypt/HASH.c -o sistema-bancario
+gcc main.c ./encrypt/sha256.c ./encrypt/encryption.c -o MrBank
 ```
 
 ### Execução
