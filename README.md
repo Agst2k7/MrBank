@@ -40,7 +40,7 @@ Além das funcionalidades básicas, o projeto incorpora o algoritmo criptográfi
 * Saques.
 * Gerenciamento de informações das contas.
 
-## 🛠️ Tecnologias utilizadas
+## Tecnologias utilizadas
 
 * **Linguagem:** C
 * **Criptografia:** SHA-256
