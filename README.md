@@ -40,8 +40,6 @@ Além das funcionalidades básicas, o projeto incorpora o algoritmo criptográfi
 * Saques.
 * Gerenciamento de informações das contas.
 
-*As funcionalidades efetivamente disponíveis dependem da versão implementada pelo grupo.*
-
 ## 🛠️ Tecnologias utilizadas
 
 * **Linguagem:** C
