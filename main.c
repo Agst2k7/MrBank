@@ -4,12 +4,8 @@
 
 #include "./encrypt/encryption.h"
 #include "./encrypt/HASH.h"
+#include "./front/CLI.h"
 
 int main(){
-    char s[3] = "abc";
-
-    HASH h;
-    h = stringToSHA256(s);
-
-    printf("%s\n", h.string);
+    printLogo();
 }
