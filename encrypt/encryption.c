@@ -20,7 +20,6 @@ HASH stringToSHA256(char* str){
     sha256_final(&ctx, hash);
 
     //converter para string
-
     for(int i=0; i<32; ++i){
         sprintf(hash_str + (i * 2), "%02x", hash[i]);
     }

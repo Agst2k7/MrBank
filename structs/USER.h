@@ -3,8 +3,9 @@
 
 typedef struct{
     char name[100];
-    char password[65];
+    char password_hash[65];
+    long long int balance;
     bool isAdmin;
-};
+} USER;
 
 #endif
