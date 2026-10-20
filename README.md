@@ -1,116 +1,112 @@
-# MrBank
-# 🏦 Sistema Bancário em C
+# MR Bank
 
-##  Sobre o projeto
+Sistema bancário acadêmico desenvolvido para o trabalho da disciplina **Algoritmos e Programação II**. O objetivo é praticar manipulação de registros, operações CRUD, relacionamento entre estruturas de dados, consultas e geração de relatórios em arquivos de texto.
 
-Este projeto consiste no desenvolvimento de um **sistema bancário simples utilizando a linguagem C**, desenvolvido como trabalho acadêmico para a disciplina de **Algoritmos e programação 2**.
+> **Escopo:** as funcionalidades descritas no documento da primeira entrega formam os requisitos principais. O sistema de login e os recursos relacionados ao hash de senhas são uma extensão planejada pelo grupo.
 
-O sistema tem como objetivo aplicar conceitos fundamentais de programação, manipulação de dados e organização de código por meio da implementação de um CRUD (*Create, Read, Update, Delete*) para o gerenciamento de contas bancárias.
+## Integrantes
 
-Além das funcionalidades básicas, o projeto incorpora o algoritmo criptográfico **SHA-256** para gerar hashes das senhas dos usuários, explorando conceitos de segurança da informação e proteção de dados.
+- Arthur Silva Vieira Leal
+- Augusto Miguel Garcia Peloso
+- Gabriel Oliveira Rodrigues
+- Marcos Paulo Emanuel Martins
+- Miguel Ferreira Lourenço
 
-##  Objetivos
+## Funcionalidades previstas
 
-* Aplicar os conceitos de algoritmos e estruturas de dados estudados na disciplina.
-* Implementar operações CRUD para o gerenciamento de contas bancárias.
-* Praticar modularização e organização de código em C.
-* Explorar o uso de funções, estruturas e manipulação de dados.
-* Aplicar funções de hash criptográfico para proteção de senhas.
-* Desenvolver um sistema de terminal com funcionalidades bancárias básicas.
+### Gerenciamento de registros
 
-##  Funcionalidades
+O programa oferecerá um menu para cadastrar, consultar, alterar e excluir (**CRUD**) os seguintes registros:
 
-### Gerenciamento de contas
+- **Clientes:** pessoas titulares das contas.
+- **Gerentes:** responsáveis associados às contas.
+- **Contas:** registros que relacionam um cliente a um gerente.
 
-* **Create:** cadastro de novas contas bancárias.
-* **Read:** consulta e visualização dos dados das contas.
-* **Update:** atualização de informações cadastradas.
-* **Delete:** remoção de contas existentes.
+Também será possível listar todos os clientes e todos os gerentes cadastrados.
 
-### Segurança
+### Consultas de contas
 
-* Geração de hashes SHA-256 para as senhas dos usuários.
-* Comparação de hashes para validação de senhas, conforme a implementação.
-* Separação dos módulos de gerenciamento bancário e processamento criptográfico.
+As consultas de contas poderão ser filtradas por:
 
-### Operações bancárias
+- **ID do cliente:** exibe todas as contas vinculadas ao cliente informado.
+- **ID do gerente:** exibe todas as contas vinculadas ao gerente informado.
+- **Tipo de conta:** exibe todas as contas do tipo escolhido.
 
-* Consulta de saldo.
-* Depósitos.
-* Saques.
-* Gerenciamento de informações das contas.
+Cada resultado deverá apresentar todos os campos da conta e, adicionalmente, o nome e o telefone do cliente e do gerente relacionados.
 
-## Tecnologias utilizadas
+### Relatórios em arquivo de texto
 
-* **Linguagem:** C
-* **Criptografia:** SHA-256
-* **Ambiente de execução:** terminal
-* **Controle de versão:** Git e GitHub
+O sistema poderá gerar relatórios `.txt` com base nos mesmos três filtros disponíveis nas consultas: cliente, gerente ou tipo de conta.
 
-##  Compilação e execução
+Cada relatório incluirá todos os campos das contas encontradas e os dados associados do cliente e do gerente, sem repetir os campos de identificação que já estejam presentes no registro da conta.
 
-### Pré-requisitos
+## Estruturas de dados
 
-* Compilador C, como GCC ou Clang.
-* Terminal compatível com a execução de programas compilados em C.
+O projeto utiliza três tipos de registro conceituais.
 
-### Compilação
+### `Cliente` — estrutura independente
 
-```bash
-gcc main.c ./encrypt/sha256.c ./encrypt/encryption.c ./front/CLI.c -oMrBank
-```
+| Campo | Regra |
+|---|---|
+| ID do cliente | Único, gerado automaticamente por um contador e não alterável pelo usuário. |
+| Nome | Nome do cliente. |
+| CPF | Deve ser único e pode ser alterado. |
+| Telefone | Telefone para contato. |
 
-### Execução
+### `Gerente` — estrutura independente
 
-No Linux:
+| Campo | Regra |
+|---|---|
+| ID do gerente | Único, gerado automaticamente por um contador e não alterável pelo usuário. |
+| Nome | Nome do gerente. |
+| CPF | Deve ser único e pode ser alterado. |
+| Telefone | Telefone para contato. |
 
-```bash
-./MrBank
-```
+### `Conta` — estrutura relacional
 
-No Windows, utilizando um executável compilado:
+| Campo | Regra |
+|---|---|
+| ID da conta | Único, gerado automaticamente por um contador e não alterável pelo usuário. |
+| ID do cliente | Identifica o cliente associado à conta. |
+| ID do gerente | Identifica o gerente associado à conta. |
+| Tipo de conta | Corrente, poupança ou mista. |
+| Saldo | Saldo registrado para a conta. |
 
-```bash
-MrBank.exe
-```
+A estrutura `Conta` relaciona os registros de `Cliente` e `Gerente` por meio dos respectivos IDs. O uso de IDs únicos também será o critério principal para localizar registros durante consultas e alterações.
 
-##  Sobre o SHA-256
+## Login e segurança — extensão planejada
 
-O SHA-256 (*Secure Hash Algorithm 256-bit*) é uma função de hash criptográfico que transforma uma entrada de tamanho arbitrário em um resumo de 256 bits, normalmente representado por uma sequência hexadecimal de 64 caracteres.
+Além dos requisitos descritos na proposta, o grupo pretende implementar um sistema de autenticação para explorar conceitos de segurança da informação. A funcionalidade poderá incluir:
 
-Neste projeto, o SHA-256 é utilizado para gerar representações hash das senhas, evitando a necessidade de armazená-las diretamente em texto puro.
+- cadastro de credenciais e autenticação por login;
+- armazenamento de um **hash da senha**, em vez da senha em texto puro;
+- verificação da senha informada durante o login por meio da comparação do hash calculado com o valor armazenado.
 
-Para aplicações reais, o SHA-256 isoladamente não é recomendado para armazenamento de senhas. Algoritmos específicos, como Argon2id, scrypt ou bcrypt, são mais apropriados, pois permitem tornar a verificação de senhas computacionalmente mais custosa. Também é recomendável utilizar salts individuais para cada senha.
+### Observação sobre SHA-256
 
-##  Conceitos aplicados
+SHA-256 é uma função de **hash criptográfico**, não um método de criptografia reversível. Para fins didáticos, o projeto pretende explorar SHA-256 no tratamento das senhas. Entretanto, **SHA-256 aplicado diretamente à senha não é considerado uma solução adequada para armazenamento de senhas em sistemas reais**, pois é rápido e facilita ataques de tentativa de senhas caso o arquivo de dados seja exposto.
 
-Durante o desenvolvimento, são explorados os seguintes conceitos:
+Para um sistema real, deve-se preferir um algoritmo específico para armazenamento de senhas, como **Argon2id**, **scrypt**, **bcrypt** ou **PBKDF2**, com parâmetros apropriados e salt individual por usuário. A implementação acadêmica deverá deixar explícita essa limitação caso mantenha SHA-256 puro.
 
-* Algoritmos e lógica de programação.
-* Modularização de código.
-* Funções e passagem de parâmetros.
-* Estruturas de dados em C.
-* Manipulação de registros e contas.
-* Operações CRUD.
-* Funções de hash criptográfico.
-* Organização e manutenção de projetos de software.
+## Regras gerais
 
-##  Limitações
+- Os IDs são gerados automaticamente e não podem ser alterados pelo usuário.
+- As operações de consulta e alteração são direcionadas pelo ID do registro.
+- Os CPFs devem ser únicos e podem ser alterados.
+- As contas devem referenciar IDs de cliente e gerente válidos.
+- Os relatórios devem incluir as contas correspondentes ao filtro selecionado e os dados associados de cliente e gerente.
 
-Este projeto possui finalidade exclusivamente acadêmica e didática. Ele não deve ser utilizado para armazenar dinheiro real, credenciais sensíveis ou informações bancárias de usuários reais.
+## Objetivos acadêmicos
 
-O sistema não necessariamente implementa os mecanismos de segurança, auditoria, persistência, autenticação e integridade exigidos em aplicações financeiras de produção.
+O projeto busca aplicar conceitos de Algoritmos e Programação II, com ênfase em:
 
-##  Autores
+- modelagem de registros com estruturas;
+- relacionamento entre estruturas por identificadores;
+- operações de cadastro, consulta, alteração e exclusão;
+- filtragem e listagem de registros;
+- geração de relatórios em texto;
+- introdução a hash criptográfico e autenticação de usuários.
 
-Projeto desenvolvido em grupo como parte da disciplina de **Algoritmos 2**, no curso de graduação.
+## Observação sobre o escopo
 
-* Integrantes: *Augusto Miguel Garcia Peloso / Miguel Ferreria Lourenço / Gabriel Oliveira Rodrigues / Marcos Paulo Emanuel Martins / Arthur Silva Vieira Leal*
-* Instituição: *UFU - Universidade Federal de Uberlândia*
-* Disciplina: Algoritmos e programação 2
-* Professor: Thiago Pirola Ribeiro
-* Ano: 2026
-
----
-
-**Projeto acadêmico — Sistema Bancário desenvolvido em C.**
+Este README descreve os requisitos da proposta e as funcionalidades adicionais planejadas. A presença de uma funcionalidade nesta documentação não significa, por si só, que ela já esteja implementada; o status deve ser atualizado conforme o desenvolvimento do projeto.
