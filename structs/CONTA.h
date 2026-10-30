@@ -9,11 +9,11 @@ typedef enum{
 } TIPOCONTA;
 
 typedef struct{
-    unsigned int idconta;
-    unsigned int idcliente;
-    unsigned int idgerente;
+    unsigned int ID_conta;
+    unsigned int ID_cliente;
+    unsigned int ID_gerente;
     TIPOCONTA tipo;
-    double saldo;
+    long long int saldo;
 } CONTA;
 
 #endif
