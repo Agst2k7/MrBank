@@ -4,7 +4,7 @@
 typedef struct{
     unsigned int ID;
     char nome[256];
-    char cpf[12];
+    char cpf[11];
     char telefone[12];
 } CLIENTE;
 

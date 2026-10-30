@@ -2,10 +2,12 @@
 
 #include <stdio.h>
 
-#include "./encrypt/encryption.h"
-#include "./encrypt/HASH.h"
-#include "./front/CLI.h"
+#include "./database/db.h"
+#include "./database/authentification/auth.h"
 
 int main(){
-    printLogo();
+
+    char username[] = {"carlos"};
+
+      
 }

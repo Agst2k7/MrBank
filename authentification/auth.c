@@ -2,19 +2,18 @@
 
 #include "auth.h"
 
-#include <stdbool.h> //utilização de booleanas em C
 
-#include "../encrypt/encryption.h"
-#include "../structs/HASH.h"
-#include "../structs/USER.h"
-#include "../database/db.h"
 
 // PWD = PASSWORD
-bool authUser(char* username, char* pwd){
-    USER user = getUser(username);
-    
-    if(stringToSHA256(pwd).string == user.password_hash){
-        return true;
+int authUser(char *username, char* pwd){
+    GERENTE g = getGerenteByUsername(username);
+
+    if(g.ID != 0){
+        if(strcmp(stringToSHA256(pwd).string, g.hash_senha) == 0){
+            return 1;
+        }
+    }else{
+        puts("Usuário ou senha incorretos.\n");
+        return 0;
     }
-    else{ return false; }
 }
