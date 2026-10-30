@@ -5,21 +5,49 @@
 #include "./database/db.h"
 #include "./authentification/auth.h"
 
+typedef enum{
+    LOGIN_PAGE,
+    MAIN_MENU,
+    EXIT
+}PAGE;
+
 int main(){
 
-    char username[] = {"carlos"};
+    int logged = 0;
 
-    GERENTE g = getGerenteByUsername(username);
+    PAGE page = LOGIN_PAGE;
 
-    char input[] = {"admidn"};
+    int inputInt;
 
-    int ok = authUser(g.nome, input);
+    while(1){
+        if(logged == 0){ page = LOGIN_PAGE; }
+        switch (page)
+        {
+            case LOGIN_PAGE:
+                puts("Login\n");
+                puts("[1]-Entrar\n[0]-Sair");
+                scanf("%d", &inputInt);
+                if(inputInt == 0){ return 0; }
+                else{
+                    login(&logged);
+                    if(logged == 1){ page = MAIN_MENU; }
+                }
+                break;
+        
+            case MAIN_MENU:
+                puts("Menu principal\n");
+                puts("[0]-Encerrar sessão\n");
+                scanf("%d", &inputInt);
+                if(inputInt == 0){ logged = 0; }
+                break;
 
-    if(ok == 1){
-        puts("APROVADO!\n");
-    } else{
-        puts("ACESSO NEGADO!\n");
+
+            case EXIT:
+                return 0;
+        
+            default:
+                break;
+            }
     }
-
       
 }
