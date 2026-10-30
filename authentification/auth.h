@@ -9,6 +9,6 @@
 
 #include "../database/db.h"
 
-int authUser(GERENTE *gerente, char *pwd);
+int authUser(char *username, char *pwd);
 
 #endif
