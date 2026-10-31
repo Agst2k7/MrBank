@@ -6,6 +6,7 @@
 #include "../structs/GERENTE.h"
 
 #include "../database/db.h"
+#include "../front/CLI.h"
 
 #include <unistd.h>
 

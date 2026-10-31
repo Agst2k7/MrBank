@@ -1,1 +1,1 @@
-gcc main.c ./encrypt/sha256.c ./encrypt/encryption.c ./front/CLI.c -oMrBank
+gcc main.c ./database/db.c ./authentification/auth.c ./encrypt/encryption.c ./encrypt/sha256.c ./front/CLI.c -oMrBank

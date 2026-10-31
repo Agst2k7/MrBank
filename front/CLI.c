@@ -4,14 +4,15 @@
 
 #include <stdio.h>
 
-
-void printUserAccount(USER user){
-
-};
-
-void printAdminAccount(USER user){
-
-};
+void clearScr(){
+    #ifdef _WIN32
+        system("cls");
+    #elif defined(__linux__)
+        system("clear");
+    #else
+        printf("\033[2J\033[H");
+    #endif
+}
 
 void printLogo() {
     printf(" __       __            _______                       __       \n");
@@ -26,3 +27,10 @@ void printLogo() {
     printf("                                                               \n");
     printf("                                                               \n");
 }
+
+void printLoginPage(){
+    clearScr();
+    printLogo();
+    puts("Login\n");
+    puts("[1]-Entrar\n[0]-Sair");
+};

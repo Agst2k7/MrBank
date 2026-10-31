@@ -1,14 +1,14 @@
 #ifndef CLI_H
 #define CLI_H
 
-#include "../structs/USER.h"
+#include <stdlib.h>
+
+void clearScr();
 
 void printMrBank();
 
-void printUserAccount(USER user);
-
-void printAdminAccount(USER user);
-
 void printLogo();
+
+void printLoginPage();
 
 #endif

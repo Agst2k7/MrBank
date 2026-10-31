@@ -12,8 +12,9 @@ int authUser(char *username, char* pwd){
     if(g.ID != 0 && strcmp(stringToSHA256(pwd).string, g.hash_senha) == 0){
             return 1;
     }else{
-        sleep(2);
+        sleep(1);
         puts("Usuário ou senha incorretos.\n");
+        sleep(2);
         return 0;
     }
 }
@@ -24,9 +25,11 @@ void login(int *logged){
 
     puts("usuario: ");
     scanf("%256s", username_input);
+    clearScr();
 
     puts("senha: ");
     scanf("%256s", pwd_input);
+    clearScr();
 
     *logged = authUser(username_input, pwd_input);
 }

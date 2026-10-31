@@ -4,6 +4,7 @@
 
 #include "./database/db.h"
 #include "./authentification/auth.h"
+#include "./front/CLI.h"
 
 typedef enum{
     LOGIN_PAGE,
@@ -20,13 +21,15 @@ int main(){
     int inputInt;
 
     while(1){
+        clearScr();
         if(logged == 0){ page = LOGIN_PAGE; }
+
         switch (page)
         {
             case LOGIN_PAGE:
-                puts("Login\n");
-                puts("[1]-Entrar\n[0]-Sair");
+                printLoginPage();
                 scanf("%d", &inputInt);
+                clearScr();
                 if(inputInt == 0){ return 0; }
                 else{
                     login(&logged);
@@ -40,7 +43,6 @@ int main(){
                 scanf("%d", &inputInt);
                 if(inputInt == 0){ logged = 0; }
                 break;
-
 
             case EXIT:
                 return 0;
