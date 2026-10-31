@@ -7,6 +7,8 @@
 
 #include "../database/db.h"
 
+#include <unistd.h>
+
 int authUser(char *username, char *pwd);
 
 void login(int *logged);
