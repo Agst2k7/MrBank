@@ -30,5 +30,6 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios);
 void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas);
 void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas);
 
+void MostrarUsuarios(const struct BANCO_USUARIOS* banco_usuarios);
 
 #endif

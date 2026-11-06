@@ -74,7 +74,7 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
     int i = BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Desejado);
 
     if(i != -1){
-        printf("\nID do Usuario: %d\n", ID_Desejado);
+        printf("\nID do Usuario: %d\n", (banco_usuarios->usuario+i)->ID);
         printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
         printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
         printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
@@ -223,6 +223,31 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
     else{
         printf("\nUsuario nao encontrado. Retornando...\n");
+    }
+
+    return;
+}
+
+void MostrarUsuarios(const struct BANCO_USUARIOS* banco_usuarios){
+    if((banco_usuarios->total_usuarios) > 0){
+        for(int i=0; i<(banco_usuarios->total_usuarios); i++){
+            printf("\nID do Usuario: %d\n", (banco_usuarios->usuario+i)->ID);
+            printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
+            printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
+            printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
+
+            if((banco_usuarios->usuario+i)->isAdmin == 0){
+                printf("Tipo de Usuario: Cliente\n");
+            }
+            else{
+                printf("Tipo de Usuario: Gerente\n");
+            }
+        }
+            
+    }
+
+    else{
+        printf("\nNao ha usuarios em nosso banco de dados. Retornando...\n");
     }
 
     return;
