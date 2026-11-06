@@ -39,7 +39,7 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios, const int max_usuar
         int i = (banco_usuarios->total_usuarios);
 
         limpabuffer();
-        scanf(" %255s", (banco_usuarios->usuario+i)->nome);
+        scanf(" %255[^\n]", (banco_usuarios->usuario+i)->nome);
         limpabuffer();
         scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
         limpabuffer();
@@ -130,7 +130,7 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                 limpabuffer();
                 switch(opcao){
                     case 1:
-                    scanf(" %255s", (banco_usuarios->usuario+i)->nome);
+                    scanf(" %255[^\n]", (banco_usuarios->usuario+i)->nome);
                     limpabuffer();
                     break;
 
