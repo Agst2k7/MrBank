@@ -17,6 +17,11 @@ typedef struct{
     TIPO_CONTA tipo_conta;
 } CONTA;
 
-int BuscaIndiceContaPorID(const CONTA* pCONTA, const int* ID, const int* nElementos);
+typedef struct{
+    CONTA contas[5];
+    int totalcontas;
+} BANCO_CONTAS;
+
+int BuscaIndiceContaPorID(const BANCO_CONTAS* banco_contas, const int* ID);
 
 #endif

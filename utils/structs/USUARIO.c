@@ -1,9 +1,9 @@
 #include "USUARIO.h"
 
-int BuscaIndiceUsuarioPorID(const USUARIO* pUsuario, const int* ID, const int* nElementos){
+int BuscaIndiceUsuarioPorID(const BANCO_USUARIOS* banco_usuarios, const int* ID){
     int indice;
-    for(int i=0; i<(*nElementos); i++){
-        if(((pUsuario+i)->ID) == (*ID)){
+    for(int i=0; i<(banco_usuarios->totalusuarios); i++){
+        if((banco_usuarios->usuario+i)->ID == (*ID)){
             indice = i;
             return indice;
         }
