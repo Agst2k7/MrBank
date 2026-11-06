@@ -1,19 +1,14 @@
 #ifndef CONTA_H
 #define CONTA_H
 
-typedef enum{
-    CORRENTE = 1,
-    POUPANCA = 2,
-    SALARIO = 3,
-    MISTA = 4
-} TIPOCONTA;
+#define TAM_MAX_SENHA 1000
 
 typedef struct{
     unsigned int ID_conta;
     unsigned int ID_cliente;
-    unsigned int ID_gerente;
-    TIPOCONTA tipo;
     long long int saldo;
+    unsigned char hash_senha[TAM_MAX_SENHA];
+    short int isAdmin;
 } CONTA;
 
 #endif
