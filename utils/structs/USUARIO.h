@@ -12,7 +12,7 @@ struct USUARIO{
     char telefone[12];
 
     short int isAdmin;
-    unsigned char hash_senha[1000];
+    unsigned char hash_senha[65];
 };
 
 struct BANCO_USUARIOS{

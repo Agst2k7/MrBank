@@ -13,4 +13,6 @@ void printLogo();
 
 void printLoginPage();
 
+void printMainMenu(void);
+
 #endif

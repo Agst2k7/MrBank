@@ -22,3 +22,4 @@ int get_str(char *var, const int max_size){
 
     return 0;
 }
+

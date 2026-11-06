@@ -48,3 +48,17 @@ void printLoginPage(){
     puts("Login\n");
     puts("[1]-Entrar\n[0]-Sair");
 };
+
+void printMainMenu(void){
+    clearScr();
+
+    puts("===========================");
+    puts("\nMENU PRINCIPAL\n");
+    puts("===========================");
+
+    puts("[1]- Listar usuários\n");
+    puts("[2]- Listar contas\n");
+    puts("[3]- Listar movimentações\n");
+    puts("[0]- Encerrar sessão\n");
+    puts("Escolha uma opção:\n");
+}

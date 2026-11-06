@@ -66,10 +66,10 @@ int main(){
 
         
             case MAIN_MENU:
+                printMainMenu();
                 int inputInt;
-                puts("Menu principal\n");
-                puts("[0]-Encerrar sessão\n");
                 scanf("%d", &inputInt);
+                limpaBuffer();
                 if(inputInt == 0){ logged = 0; }
                 break;
 
