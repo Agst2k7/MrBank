@@ -8,5 +8,5 @@ int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID
             return indice;
         }
     }
-    return 0;
+    return -1;
 }
