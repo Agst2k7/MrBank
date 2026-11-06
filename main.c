@@ -2,9 +2,9 @@
 
 #include <stdio.h>
 
-#include "./database/db.h"
 #include "./authentification/auth.h"
 #include "./front/CLI.h"
+#include "./encrypt/encryption.h"
 
 typedef enum{
     LOGIN_PAGE,
@@ -15,6 +15,8 @@ typedef enum{
 int main(){
 
     int logged = 0;
+
+
 
     PAGE page = LOGIN_PAGE;
 

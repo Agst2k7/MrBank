@@ -3,6 +3,6 @@
 
 #include "../structs/HASH.h"
 
-HASH stringToSHA256(char* str);
+void stringToSHA256(const char *input, char *result);
 
 #endif

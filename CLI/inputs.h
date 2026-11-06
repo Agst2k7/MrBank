@@ -1,0 +1,10 @@
+#ifndef INPUTS_H
+#define INPUTS_H
+
+#include <stdio.h>
+
+int get_int(int *var);
+
+int get_str(char *var, const int max_size);
+
+#endif
