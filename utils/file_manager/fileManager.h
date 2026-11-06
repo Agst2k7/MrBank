@@ -3,8 +3,17 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "../structs/CONTA.h"
+#include <string.h>
 
-int createVault(void);
+#include "../structs/CONTA.h"
+#include "../structs/USUARIO.h"
+#include "../encrypt/encryption.h"
+
+
+int createVault(void); //adiciona o admin padrao no vault.
+
+int searchAdmin(const char *username, int *index_result);
+
+int getAdminByIndex(USUARIO *user, const int index);
 
 #endif

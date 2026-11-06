@@ -1,16 +1,14 @@
 #ifndef AUTH_H
 #define AUTH_H
 
-#include "../encrypt/encryption.h"
-#include "../structs/HASH.h"
-#include "../structs/GERENTE.h"
+#include "../utils/encrypt/encryption.h"
+#include "../utils/structs/USUARIO.h"
 
-#include "../database/db.h"
-#include "../front/CLI.h"
-
+#include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 
-int authUser(char *username, char *pwd);
+int authUser(const USUARIO *user, const char* pwd);
 
 void login(int *logged);
 
