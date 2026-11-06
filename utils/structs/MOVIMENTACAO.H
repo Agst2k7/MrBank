@@ -1,5 +1,5 @@
-#ifndef MOVIMENTACOES_H
-#define MOVIMENTACOES_H
+#ifndef MOVIMENTACAO_H
+#define MOVIMENTACAO_H
 
 typedef enum{
     PIX = 1,
@@ -9,11 +9,11 @@ typedef enum{
 } TIPO_MOVIMENTACAO;
 
 typedef struct{
-    int ID;
-    int IDContaOrigem;
-    int IDContaDestino;
+    int ID_Movimentacao;
+    int ID_ContaOrigem;
+    int ID_ContaDestino;
     long long int valor;
-    TIPO_MOVIMENTACAO tipo;
-}MOVIMENTACAO;
+    TIPO_MOVIMENTACAO tipo_movimentacao;
+} MOVIMENTACAO;
 
 #endif

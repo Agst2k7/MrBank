@@ -1,7 +1,7 @@
 #ifndef CONTA_H
 #define CONTA_H
 
-#define TAM_MAX_SENHA 1000
+#define MAX_CONTAS 5
 
 typedef enum{
     CORRENTE = 1,
@@ -18,7 +18,7 @@ typedef struct{
 } CONTA;
 
 typedef struct{
-    CONTA contas[5];
+    CONTA contas[MAX_CONTAS];
     int totalcontas;
 } BANCO_CONTAS;
 
