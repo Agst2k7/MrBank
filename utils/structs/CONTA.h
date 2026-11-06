@@ -10,18 +10,21 @@ typedef enum{
     MISTA = 4
 } TIPO_CONTA;
 
-typedef struct{
+struct BANCO_USUARIOS;
+
+struct CONTA{
     int ID_Conta;
     int ID_Usuario;
     long long int saldo;
     TIPO_CONTA tipo_conta;
-} CONTA;
+};
 
-typedef struct{
-    CONTA contas[MAX_CONTAS];
-    int totalcontas;
-} BANCO_CONTAS;
+struct BANCO_CONTAS{
+    struct CONTA contas[MAX_CONTAS];
+    int total_contas;
+    int ID_atual_contas;
+};
 
-int BuscaIndiceContaPorID(const BANCO_CONTAS* banco_contas, const int* ID);
+int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID);
 
 #endif

@@ -3,7 +3,9 @@
 
 #define MAX_USUARIOS 5
 
-typedef struct{
+struct BANCO_CONTAS;
+
+struct USUARIO{
     int ID;
     char nome[256];
     char cpf[12];
@@ -11,18 +13,22 @@ typedef struct{
 
     short int isAdmin;
     unsigned char hash_senha[1000];
-} USUARIO;
+};
 
-typedef struct{
-    USUARIO usuario[MAX_USUARIOS];
+struct BANCO_USUARIOS{
+    struct USUARIO usuario[MAX_USUARIOS];
     int total_usuarios;
     int ID_atual_usuarios;
-} BANCO_USUARIOS;
+};
 
-void Inicializar_Banco_Usuarios(BANCO_USUARIOS* banco_usuarios);
-int BuscaIndiceUsuarioPorID(const BANCO_USUARIOS* banco_usuarios, const int* ID);
-void CadastrarUsuario(BANCO_USUARIOS* banco_usuarios, const int max_usuarios);
-void ConsultarUsuario(const BANCO_USUARIOS* banco_usuarios);
+void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios);
+int BuscaIndiceUsuarioPorID(const struct BANCO_USUARIOS* banco_usuarios, const int* ID_Desejado);
+int UsuarioTemConta(const struct BANCO_CONTAS* banco_contas, const int* ID_Desejado);
+
+void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios, const int max_usuarios);
+void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios);
+void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas);
+void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas);
 
 
 #endif
