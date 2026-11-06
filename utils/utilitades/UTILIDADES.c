@@ -2,6 +2,6 @@
 #include "UTILIDADES.h"
 
 void limpaBuffer() {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
+    int charac;
+    while ((charac = getchar()) != '\n' && charac != EOF);
 }
