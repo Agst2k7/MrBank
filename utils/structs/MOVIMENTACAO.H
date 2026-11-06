@@ -8,12 +8,12 @@ typedef enum{
     DIVIDA = 4
 } TIPO_MOVIMENTACAO;
 
-typedef struct{
+struct MOVIMENTACAO{
     int ID_Movimentacao;
     int ID_ContaOrigem;
     int ID_ContaDestino;
     long long int valor;
     TIPO_MOVIMENTACAO tipo_movimentacao;
-} MOVIMENTACAO;
+};
 
 #endif

@@ -14,6 +14,6 @@ int createVault(void); //adiciona o admin padrao no vault.
 
 int searchAdmin(const char *username, int *index_result);
 
-int getAdminByIndex(USUARIO *user, const int index);
+int getAdminByIndex(struct USUARIO *user, const int index);
 
 #endif

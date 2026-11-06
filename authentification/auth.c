@@ -5,7 +5,7 @@
 
 
 // PWD = PASSWORD
-int authUser(const USUARIO *user, const char* pwd){
+int authUser(const struct USUARIO *user, const char *pwd){
     char input_hash[65] = {0};
 
     stringToSHA256(pwd, input_hash);

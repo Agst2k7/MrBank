@@ -5,6 +5,8 @@
 
 void clearScr();
 
+void pressEnterToContinue(void);
+
 void printMrBank();
 
 void printLogo();

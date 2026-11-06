@@ -2,7 +2,7 @@
 
 int createVault(void){
 
-    USUARIO user = {0};
+    struct USUARIO user = {0};
     
     user.ID = 1;
     user.isAdmin = 1;
@@ -28,7 +28,7 @@ int createVault(void){
     fclose(file);
     file = NULL;
 
-    CONTA conta = {0};
+    struct CONTA conta = {0};
 
     conta.ID_Conta = 1;
     conta.ID_Usuario = 1;
@@ -64,7 +64,7 @@ int searchAdmin(const char *username, int *index_result){
 
     *index_result = -1;
 
-    USUARIO user = {0};
+    struct USUARIO user = {0};
     int count = 0;
 
     while(fread(&user, sizeof(user), 1, file) == 1){
@@ -84,7 +84,7 @@ int searchAdmin(const char *username, int *index_result){
     }
 }
 
-int getAdminByIndex(USUARIO *user, const int index){
+int getAdminByIndex(struct USUARIO *user, const int index){
     FILE *file = fopen("./data/USUARIOS.dat", "rb");
 
     if(file == NULL){
@@ -92,7 +92,7 @@ int getAdminByIndex(USUARIO *user, const int index){
     }
 
     for(int i=0; i<=index; ++i){
-        fread(user, sizeof(USUARIO), 1, file);
+        fread(user, sizeof(struct USUARIO), 1, file);
     }
     return 0;
 

@@ -2,6 +2,7 @@
 #define INPUTS_H
 
 #include <stdio.h>
+#include <string.h>
 
 int get_int(int *var);
 

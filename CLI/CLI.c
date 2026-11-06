@@ -7,11 +7,25 @@
 void clearScr(){
     #ifdef _WIN32
         system("cls");
+        printf("\033[0m");   
+        printf("\033[2J");   
+        printf("\033[H");  
     #elif defined(__linux__)
         system("clear");
+        printf("\033[0m");   
+        printf("\033[2J");  
+        printf("\033[H");   
     #else
-        printf("\033[2J\033[H");
+        printf("\033[0m\033[2J\033[H");
     #endif
+}
+
+void pressEnterToContinue(void){
+    printf("\nPress Enter to continue...");
+    fflush(stdout);
+
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
 }
 
 void printLogo() {

@@ -8,7 +8,7 @@
 #include <string.h>
 #include <unistd.h>
 
-int authUser(const USUARIO *user, const char* pwd);
+int authUser(const struct USUARIO *user, const char *pwd);
 
 void login(int *logged);
 
