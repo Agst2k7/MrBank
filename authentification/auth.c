@@ -5,31 +5,14 @@
 
 
 // PWD = PASSWORD
-int authUser(char *username, char* pwd){
+int authUser(const USUARIO *user, const char* pwd){
+    char input_hash[65] = {0};
 
-    GERENTE g = getGerenteByUsername(username);
+    stringToSHA256(pwd, input_hash);
 
-    if(g.ID != 0 && strcmp(stringToSHA256(pwd).string, g.hash_senha) == 0){
-            return 1;
-    }else{
-        sleep(1);
-        puts("Usuário ou senha incorretos.\n");
-        sleep(2);
+    if(strcmp(user->hash_senha, input_hash) == 0){
         return 0;
     }
+    return 1;
 }
 
-void login(int *logged){
-    char username_input[256];
-    char pwd_input[256];
-
-    puts("usuario: ");
-    scanf("%256s", username_input);
-    clearScr();
-
-    puts("senha: ");
-    scanf("%256s", pwd_input);
-    clearScr();
-
-    *logged = authUser(username_input, pwd_input);
-}
