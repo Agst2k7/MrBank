@@ -3,12 +3,20 @@
 
 #define TAM_MAX_SENHA 1000
 
+typedef enum{
+    CORRENTE = 1,
+    POUPANÇA = 2,
+    SALARIO = 3,
+    MISTA = 4
+} TIPO_CONTA;
+
 typedef struct{
-    unsigned int ID_conta;
-    unsigned int ID_cliente;
+    int ID_Conta;
+    int ID_Usuario;
     long long int saldo;
-    unsigned char hash_senha[TAM_MAX_SENHA];
-    short int isAdmin;
+    TIPO_CONTA tipo_conta;
 } CONTA;
+
+int BuscaIndiceContaPorID(const CONTA* pCONTA, const int* ID, const int* nElementos);
 
 #endif
