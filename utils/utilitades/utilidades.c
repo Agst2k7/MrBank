@@ -1,7 +1,7 @@
 #include <stdio.h>
-#include "UTILIDADES.h"
+#include "utilidades.h"
 
-void limpaBuffer() {
+void limpabuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }

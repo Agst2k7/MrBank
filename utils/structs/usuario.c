@@ -1,5 +1,6 @@
 #include <stdio.h>
-#include "UTILIDADES.h"
+#include "utilidades.h"
+#include "movimentacao.h"
 #include "conta.h"
 #include "usuario.h"
 
@@ -13,11 +14,9 @@ void Inicializar_BancoUsuarios(struct BANCO_USUARIOS* banco_usuarios){
 }
 
 int BuscaIndiceUsuarioPorID(const struct BANCO_USUARIOS* banco_usuarios, const int* ID_Desejado){
-    int indice;
     for(int i=0; i<(banco_usuarios->total_usuarios); i++){
         if((banco_usuarios->usuario+i)->ID == (*ID_Desejado)){
-            indice = i;
-            return indice;
+            return i;
         }
     }
 
@@ -46,7 +45,7 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios, const int max_usuar
         scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
         limpabuffer();
         
-        scanf("%hd", (banco_usuarios->usuario+i)->isAdmin);
+        scanf("%hd", &((banco_usuarios->usuario+i)->isAdmin));
         limpabuffer();
         if(((banco_usuarios->usuario+i)->isAdmin) != 0){
             scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
@@ -145,7 +144,7 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     break;
 
                     case 4:
-                    scanf("%hd", (banco_usuarios->usuario+i)->isAdmin);
+                    scanf("%hd", &((banco_usuarios->usuario+i)->isAdmin));
                     limpabuffer();
                     if(((banco_usuarios->usuario+i)->isAdmin) != 0){
                         scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);

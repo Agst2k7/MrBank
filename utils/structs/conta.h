@@ -3,13 +3,13 @@
 
 #define MAX_CONTAS 5
 
+struct BANCO_USUARIOS;
+struct BANCO_MOVIMENTACOES;
+
 typedef enum{
     CORRENTE = 1,
     POUPANÇA = 2,
 } TIPO_CONTA;
-
-struct BANCO_USUARIOS;
-struct BANCO_MOVIMENTACOES;
 
 struct CONTA{
     int ID_Conta;

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "usuario.h"
 #include "movimentacao.h"
 #include "conta.h"
 
@@ -12,13 +13,12 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
 }
 
 int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID_Desejado){
-    int indice;
     for(int i=0; i<(banco_contas->total_contas); i++){
         if(((banco_contas->contas+i)->ID_Conta) == (*ID_Desejado)){
-            indice = i;
-            return indice;
+            return i;
         }
     }
+    
     return -1;
 }
 
