@@ -1,1 +1,1 @@
-gcc main.c ./CLI/CLI.c ./CLI/inputs.c ./authentification/auth.c ./utils/encrypt/encryption.c ./utils/encrypt/sha256.c ./utils/file_manager/fileManager.c ./utils/utilitades/UTILIDADES.c
+gcc main.c ./CLI/CLI.c ./CLI/inputs.c ./authentification/auth.c ./utils/encrypt/encryption.c ./utils/encrypt/sha256.c ./utils/file_manager/fileManager.c ./utils/utilitades/UTILIDADES.c ./utils/structs/MOVIMENTACAO.c
