@@ -56,17 +56,22 @@ void printMainMenu(void){
     puts("\nMENU PRINCIPAL\n");
     puts("===========================");
 
-    puts("[1]- Listar usuários\n");
-    puts("[2]- Listar contas\n");
+    puts("[1]- Listar usuários ");
+    puts("[2]- Listar contas ");
     puts("[3]- Listar movimentações\n");
+    puts("[4]- Consultar usuário ");
+    puts("[5]- Consultar conta ");
+    puts("[6]- Consultar movimentações\n");
+    puts("[7]- Editar usuário ");
+    puts("[8]- Editar conta ");
+    puts("[9]- Editar movimentação\n");
+    puts("[10]- Criar usuário ");
+    puts("[11]- Criar conta ");
+    puts("[12]- Criar movimentação\n");
+    puts("[13]- Deletar usuário ");
+    puts("[14]- Deletar conta ");
+    puts("[15]- Deletar movimentação\n");
     puts("[0]- Encerrar sessão\n");
     puts("Escolha uma opção:\n");
 }
 
-void showUser(const struct USUARIO *user){
-    clearScr();
-    printf("ID: %d\n", user->ID);
-    printf("Nome: %s\n", user->nome);
-    printf("Telefone: %s\n", user->telefone);
-    printf("Nome: %s\n", user->cpf);
-}
