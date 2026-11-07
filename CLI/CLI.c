@@ -62,3 +62,11 @@ void printMainMenu(void){
     puts("[0]- Encerrar sessão\n");
     puts("Escolha uma opção:\n");
 }
+
+void showUser(const struct USUARIO *user){
+    clearScr();
+    printf("ID: %d\n", user->ID);
+    printf("Nome: %s\n", user->nome);
+    printf("Telefone: %s\n", user->telefone);
+    printf("Nome: %s\n", user->cpf);
+}
