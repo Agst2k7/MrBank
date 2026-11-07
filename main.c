@@ -21,13 +21,22 @@
 typedef enum{
     LOGIN_PAGE,
     MAIN_MENU,
-    VER_CONTA,
-    VER_USUARIO,
+    CONSULTAR_CONTA,
+    CONSULTAR_USUARIO,
+    CONSULTAR_MOVIMENTACAO,
     LISTAR_USUARIOS,
+    LISTAR_CONTAS,
+    LISTAR_MOVIMENTACOES,
     CRIAR_USUARIO,
     CRIAR_CONTA,
+    CRIAR_MOVIMENTACAO,
     EDITAR_CONTA,
     EDITAR_USUARIO,
+    EDITAR_MOVIMENTACAO,
+    DELETAR_USUARIO,
+    DELETAR_CONTA,
+    DELETAR_MOVIMENTACAO,
+    MANUTENCAO,
     EXIT
 }STEP;
 
@@ -41,13 +50,11 @@ int main(){
 
     struct BANCO_USUARIOS banco_usuarios = {0};
 
-    
-    //struct BANCO_MOVIMENTACOES banco_movimentacoes = {0};
+    struct BANCO_MOVIMENTACOES banco_movimentacoes = {0};
     
     carregar_usuarios(&banco_usuarios);
-
-    struct USUARIO *pUsr;
-    struct CONTA *pCnt;
+    carregar_contas(&banco_contas);
+    carregar_movimentacoes(&banco_movimentacoes);
     
     int logged = 0;
 
@@ -102,28 +109,123 @@ int main(){
                 limpabuffer();
                 if(inputInt == 0){ logged = 0; }
                 else if(inputInt == 1){ step = LISTAR_USUARIOS; }
+                else if(inputInt == 2){ step = LISTAR_CONTAS; }
+                else if(inputInt == 3){ step = LISTAR_MOVIMENTACOES; }
+                else if(inputInt == 4){ step = CONSULTAR_USUARIO; }
+                else if(inputInt == 5){ step = CONSULTAR_CONTA; }
+                else if(inputInt == 6){ step = CONSULTAR_MOVIMENTACAO; }
+                else if(inputInt == 7){ step = EDITAR_USUARIO; }
+                else if(inputInt == 8){ step = EDITAR_CONTA; }
+                else if(inputInt == 9){ step = EDITAR_MOVIMENTACAO; }
+                else if(inputInt == 10){ step = CRIAR_USUARIO; }
+                else if(inputInt == 11){ step = CRIAR_CONTA; }
+                else if(inputInt == 12){ step = CRIAR_MOVIMENTACAO; }
+                else if(inputInt == 13){ step = DELETAR_USUARIO; }
+                else if(inputInt == 14){ step = DELETAR_CONTA; }
+                else if(inputInt == 15){ step = DELETAR_MOVIMENTACAO; }
                 break;
             }
             
             case LISTAR_USUARIOS:{
-                clearScr();
-                for(int i=0; i<banco_usuarios.total_usuarios; ++i){
-                    printf("[%d]- %s\n", i+1, banco_usuarios.usuario[i].nome);
-                }
-                puts("Insira o indice do usuario para seleciona-lo / 0 para voltar");
-                int inputInt;
-                scanf("%d", &inputInt);
-                limpabuffer();
-                if(inputInt != 0){
-                    pUsr = &banco_usuarios.usuario[inputInt-1];
-                    step = VER_USUARIO;
-                }
+                MostrarUsuarios(&banco_usuarios);
+                pressEnterToContinue();
                 step = MAIN_MENU;
                 break;
             }
 
-            case VER_USUARIO:{
-                
+            case LISTAR_CONTAS:{
+                MostrarContas(&banco_contas);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case LISTAR_MOVIMENTACOES:{
+                step = MANUTENCAO;
+                break;
+            }
+
+            case CONSULTAR_USUARIO:{
+                ConsultarUsuario(&banco_usuarios);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case CONSULTAR_CONTA:{
+                ConsultarConta(&banco_contas);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case CONSULTAR_MOVIMENTACAO:{
+                step = MANUTENCAO;
+                break;
+            }
+
+            case EDITAR_USUARIO:{
+                AlterarUsuario(&banco_usuarios, &banco_contas);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case EDITAR_CONTA:{
+                AlterarConta(&banco_contas,  &banco_movimentacoes, &banco_usuarios);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+            
+            case EDITAR_MOVIMENTACAO:{
+                step = MANUTENCAO;
+                break;
+            }
+
+            case CRIAR_USUARIO:{
+                CadastrarUsuario(&banco_usuarios);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case CRIAR_CONTA:{
+                CadastrarConta(&banco_contas, &banco_usuarios);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case CRIAR_MOVIMENTACAO:{
+                step = MANUTENCAO;
+                break;
+            }
+
+            case DELETAR_USUARIO:{
+                DeletarUsuario(&banco_usuarios, &banco_contas);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case DELETAR_CONTA:{
+                DeletarConta(&banco_contas, &banco_movimentacoes);
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
+
+            case DELETAR_MOVIMENTACAO:{
+                step = MANUTENCAO;
+                break;
+            }
+
+            case MANUTENCAO:{
+                puts("Essa opção está em desenvolvimento");
+                step = MAIN_MENU;
+                pressEnterToContinue();
+                break;
             }
 
             case EXIT:
@@ -132,6 +234,8 @@ int main(){
             default:
                 break;
             }
+
     }
-      
 }
+
+    

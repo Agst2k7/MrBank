@@ -64,3 +64,26 @@ int init_movimentacoes(void){
         return 1;
     }
 }
+
+int carregar_movimentacoes(struct BANCO_MOVIMENTACOES *banco){
+    FILE *file = fopen("./data/MOVIMENTACOES.dat", "rb");
+
+    if(file == NULL){
+        goto error;
+    }
+    int index = 0;
+    while(fread(&banco->movimentacoes[index], sizeof(struct MOVIMENTACAO), 1, file) == 1 && index < MAX_MOVIMENTACOES){
+        ++index;
+    }
+    banco->ID_atual_movimentacoes = index-1;
+    banco->total_movimentacoes = index;
+
+    fclose(file);
+
+    return 0;
+
+    error:{
+        puts("Error -> carregar_movimentacoes(struct BANCO_MOVIMENTACOES banco)\n");
+        return 1;
+    }
+}

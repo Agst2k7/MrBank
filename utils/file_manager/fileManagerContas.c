@@ -74,6 +74,9 @@ int carregar_contas(struct BANCO_CONTAS *banco){
         ++index;
     }
 
+    banco->ID_atual_contas = index-1;
+    banco->total_contas =index;
+
     fclose(file);
     return 0;
 
@@ -82,3 +85,4 @@ int carregar_contas(struct BANCO_CONTAS *banco){
         return 1;
     }
 }
+

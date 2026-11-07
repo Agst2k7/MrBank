@@ -81,6 +81,7 @@ int carregar_usuarios(struct BANCO_USUARIOS *banco){
         ++index;
     }
 
+    banco->ID_atual_usuarios = index-1;
     banco->total_usuarios = index;
 
     fclose(file);

@@ -2,7 +2,7 @@
 #define CLI_H
 
 #include <stdlib.h>
-#include "./structs/USUARIO.h"
+#include "../utils/structs/USUARIO.h"
 
 void clearScr();
 
@@ -17,5 +17,7 @@ void printLoginPage();
 void printMainMenu(void);
 
 void showUser(const struct USUARIO *user);
+
+void structMenu(void);
 
 #endif

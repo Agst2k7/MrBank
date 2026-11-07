@@ -8,4 +8,6 @@
 
 int init_movimentacoes(void);
 
+int carregar_movimentacoes(struct BANCO_MOVIMENTACOES *banco);
+
 #endif
