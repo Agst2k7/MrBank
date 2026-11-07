@@ -62,3 +62,23 @@ int init_contas(void){
         return 1;
     }
 }
+
+int carregar_contas(struct BANCO_CONTAS *banco){
+    FILE *file = fopen("./data/CONTAS.dat", "rb");
+
+    if(file == NULL){
+        goto error;
+    }
+    int index = 0;
+    while(fread(&banco->contas[index], sizeof(struct CONTA), 1, file) == 1 && index < MAX_CONTAS){
+        ++index;
+    }
+
+    fclose(file);
+    return 0;
+
+    error:{
+        puts("Error -> carregar_contas(struct BANCO_CONTAS banco)\n");
+        return 1;
+    }
+}

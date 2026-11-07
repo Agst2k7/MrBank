@@ -21,6 +21,7 @@
 typedef enum{
     LOGIN_PAGE,
     MAIN_MENU,
+    LISTAR_USUARIOS,
     EXIT
 }STEP;
 
@@ -31,15 +32,14 @@ int main(){
     init_usuarios();
 
     struct BANCO_CONTAS banco_contas= {0};
-    Inicializar_Banco_Contas(&banco_contas);
+
     struct BANCO_USUARIOS banco_usuarios = {0};
-    Inicializar_Banco_Usuarios(&banco_usuarios);
+
+    
     //struct BANCO_MOVIMENTACOES banco_movimentacoes = {0};
-
+    
     carregar_usuarios(&banco_usuarios);
-
-
-
+    
     int logged = 0;
 
     STEP step = LOGIN_PAGE;
@@ -86,13 +86,25 @@ int main(){
             }
 
         
-            case MAIN_MENU:
+            case MAIN_MENU:{
                 printMainMenu();
                 int inputInt;
                 scanf("%d", &inputInt);
                 limpabuffer();
                 if(inputInt == 0){ logged = 0; }
+                else if(inputInt == 1){ step = LISTAR_USUARIOS; }
                 break;
+            }
+            
+            case LISTAR_USUARIOS:{
+                clearScr();
+                for(int i=0; i<banco_usuarios.total_usuarios; ++i){
+                    printf("%s\n", banco_usuarios.usuario[i].nome);
+                }
+                pressEnterToContinue();
+                step = MAIN_MENU;
+                break;
+            }
 
             case EXIT:
                 return 0;
