@@ -1,4 +1,6 @@
+#include <stdio.h>
 #include "CONTA.h"
+#include "MOVIMENTACAO.H"
 
 int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID){
     int indice;
@@ -9,4 +11,14 @@ int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID
         }
     }
     return -1;
+}
+
+int ContaTemMovimentacao(const struct BANCO_MOVIMENTACOES* banco_movimentacoes, const int* ID_Desejado){
+    for(int i=0; i<(banco_movimentacoes->total_movimentacoes); i++){
+        if(((banco_movimentacoes->movimentacoes+i)->ID_ContaOrigem) == (*ID_Desejado) || ((banco_movimentacoes->movimentacoes+i)->ID_ContaDestino) == (*ID_Desejado)){
+            return 1;
+        }
+    }
+
+    return 0;
 }

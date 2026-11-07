@@ -6,11 +6,10 @@
 typedef enum{
     CORRENTE = 1,
     POUPANÇA = 2,
-    SALARIO = 3,
-    MISTA = 4
 } TIPO_CONTA;
 
 struct BANCO_USUARIOS;
+struct BANCO_MOVIMENTACOES;
 
 struct CONTA{
     int ID_Conta;
@@ -26,5 +25,6 @@ struct BANCO_CONTAS{
 };
 
 int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID);
+int ContaTemMovimentacao(const struct BANCO_MOVIMENTACOES* banco_movimentacoes, const int* ID_Desejado);
 
 #endif
