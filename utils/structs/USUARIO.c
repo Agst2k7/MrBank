@@ -1,8 +1,8 @@
 #include <stdio.h>
-#include "utilidades.h"
-#include "movimentacao.h"
-#include "conta.h"
-#include "usuario.h"
+#include "UTILIDADES.h"
+#include "MOVIMENTACAO.h"
+#include "CONTA.h"
+#include "USUARIO.h"
 
 void Inicializar_BancoUsuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){

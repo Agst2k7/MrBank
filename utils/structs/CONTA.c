@@ -1,7 +1,7 @@
 #include <stdio.h>
-#include "usuario.h"
-#include "movimentacao.h"
-#include "conta.h"
+#include "USUARIO.h"
+#include "MOVIMENTACAO.h"
+#include "CONTA.h"
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
     if(banco_contas != NULL){

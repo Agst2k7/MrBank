@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "utilidades.h"
+#include "UTILIDADES.h"
 
 void limpabuffer() {
     int c;
