@@ -81,7 +81,11 @@ int carregar_usuarios(struct BANCO_USUARIOS *banco){
         ++index;
     }
 
+    banco->total_usuarios = index;
+
     fclose(file);
+
+    return 0;
 
     error:{
         puts("Error -> carregar_usuarios(struct BANCO_USUARIOS banco)\n");

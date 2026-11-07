@@ -8,4 +8,6 @@
 
 int init_contas(void);
 
+int carregar_contas(struct BANCO_CONTAS *banco);
+
 #endif
