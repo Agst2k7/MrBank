@@ -377,7 +377,7 @@ void MostrarContas(const struct BANCO_CONTAS* banco_contas){
     }
 
     else{
-        printf("\nNao ha usuarios em nosso banco de dados. Retornando...\n");
+        printf("\nNao ha contas em nosso banco de dados. Retornando...\n");
     }
 
     return;
