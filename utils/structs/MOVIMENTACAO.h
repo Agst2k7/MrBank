@@ -33,6 +33,8 @@ struct BANCO_MOVIMENTACOES
     int ID_atual_movimentacoes;
 };
 
+void Inicializar_Banco_Movimentacoes(struct BANCO_MOVIMENTACOES* banco_movimentacoes);
+
 //--------------------------------------------------------------------------------------------------------------------------------------------//
 
 //CRIACAO DAS FUNCOES DE BUSCA (POR ID)

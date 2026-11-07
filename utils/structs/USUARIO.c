@@ -1,10 +1,11 @@
 #include <stdio.h>
+#include <math.h>
 #include "../utilitades/UTILIDADES.h"
 #include "MOVIMENTACAO.h"
 #include "CONTA.h"
 #include "USUARIO.h"
 
-void Inicializar_BancoUsuarios(struct BANCO_USUARIOS* banco_usuarios){
+void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
         banco_usuarios->total_usuarios = 0;
         banco_usuarios->ID_atual_usuarios = 1;

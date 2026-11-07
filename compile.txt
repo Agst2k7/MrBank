@@ -12,4 +12,4 @@ gcc main.c \
 ./utils/file_manager/fileManagerContas.c \
 ./utils/file_manager/fileManagerMovimentacoes.c \
 ./utils/file_manager/fileManagerUsuarios.c \
--o MrBank
+-o MrBank -lm
