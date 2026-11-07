@@ -33,8 +33,8 @@ int UsuarioTemConta(const struct BANCO_CONTAS* banco_contas, const int* ID_Desej
     return 0;
 }
 
-void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios, const int max_usuarios){
-    if((banco_usuarios->total_usuarios) < max_usuarios){
+void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
+    if((banco_usuarios->total_usuarios) < MAX_USUARIOS){
         int i = (banco_usuarios->total_usuarios);
 
         limpabuffer();

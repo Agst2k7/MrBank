@@ -25,7 +25,7 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios);
 int BuscaIndiceUsuarioPorID(const struct BANCO_USUARIOS* banco_usuarios, const int* ID_Desejado);
 int UsuarioTemConta(const struct BANCO_CONTAS* banco_contas, const int* ID_Desejado);
 
-void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios, const int max_usuarios);
+void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios);
 void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios);
 void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas);
 void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas);

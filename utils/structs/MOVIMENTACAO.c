@@ -1,4 +1,5 @@
 #include "MOVIMENTACAO.h"
+#include "UTILIDADES.h"
 #include <stdio.h>
 
 int BuscarMovimentacaoPorId(int ID_Movimentacao, struct MOVIMENTACAO *array, int tamanho_array)
@@ -118,12 +119,6 @@ int CriarMovimentacao(struct BANCO_MOVIMENTACOES *banco)
     return 1;
 }
 
-// Descarta o que sobrou no buffer do teclado (inclusive o \n)
-static void limpar_buffer(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
-
 // Devolve o nome do tipo para exibir na tela
 static const char *nome_tipo(TIPO_MOVIMENTACAO tipo) {
     switch (tipo) {
@@ -162,10 +157,10 @@ void buscar_movimentacao(struct BANCO_MOVIMENTACOES *banco) {
 
     printf("ID da movimentação: ");
     while (scanf("%d", &id) != 1 || id <= 0) {
-        limpar_buffer();
+        limpabuffer();
         printf("ID inválido. Digite um número inteiro positivo: ");
     }
-    limpar_buffer();
+    limpabuffer();
 
     int indice = BuscarMovimentacaoPorId(id, banco->movimentacoes,
                                          banco->total_movimentacoes);
@@ -188,10 +183,10 @@ int atualizar_movimentacao(struct BANCO_MOVIMENTACOES *banco) {
     int id;
     printf("ID da movimentação que deseja alterar: ");
     while (scanf("%d", &id) != 1 || id <= 0) {
-        limpar_buffer();
+        limpabuffer();
         printf("ID inválido. Digite um número inteiro positivo: ");
     }
-    limpar_buffer();
+    limpabuffer();
 
     int indice = BuscarMovimentacaoPorId(id, banco->movimentacoes,
                                          banco->total_movimentacoes);
@@ -228,10 +223,10 @@ int remover_movimentacao(struct BANCO_MOVIMENTACOES *banco) {
     int id;
     printf("ID da movimentação que deseja remover: ");
     while (scanf("%d", &id) != 1 || id <= 0) {
-        limpar_buffer();
+        limpabuffer();
         printf("ID inválido. Digite um número inteiro positivo: ");
     }
-    limpar_buffer();
+    limpabuffer();
 
     int indice = BuscarMovimentacaoPorId(id, banco->movimentacoes,
                                          banco->total_movimentacoes);
@@ -247,7 +242,7 @@ int remover_movimentacao(struct BANCO_MOVIMENTACOES *banco) {
     do {
         printf("Tem certeza que deseja remover? (s/n): ");
         scanf(" %c", &resp);
-        limpar_buffer();
+        limpabuffer();
 
         if (resp != 's' && resp != 'S' && resp != 'n' && resp != 'N') {
             printf("Resposta inválida. Digite s ou n.\n");
