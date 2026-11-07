@@ -32,5 +32,6 @@ int ContaTemMovimentacao(const struct BANCO_MOVIMENTACOES* banco_movimentacoes, 
 void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARIOS* banco_usuarios);
 void ConsultarConta(struct BANCO_CONTAS* banco_contas);
 void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENTACOES* banco_movimentacoes, const struct BANCO_USUARIOS* banco_usuarios);
+void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENTACOES* banco_movimentacoes);
 
 #endif
