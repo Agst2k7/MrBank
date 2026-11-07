@@ -8,7 +8,8 @@ typedef enum{
     DIVIDA = 4
 } TIPO_MOVIMENTACAO;
 
-struct MOVIMENTACAO{
+struct MOVIMENTACAO
+{
     int ID_Movimentacao;
     int ID_ContaOrigem;
     int ID_ContaDestino;
@@ -16,4 +17,13 @@ struct MOVIMENTACAO{
     TIPO_MOVIMENTACAO tipo_movimentacao;
 };
 
+int BuscarMovimentacaoPorId(int ID_Movimentacao, struct MOVIMENTACAO *array, int tamanho_array);
+
+int BuscarMovimentacaoPorIdOrigem(int ID_ContaOrigem, struct MOVIMENTACAO *array, int tamanho_array);
+
+int BuscarMovimentacaoPorIdContaDestino(int ID_ContaDestino, struct MOVIMENTACAO *array, int tamanho_array);
+
+int BuscarMovimentacaoPorValor(long long int valor, struct MOVIMENTACAO *array, int tamanho_array);
+
+int BuscarMovimentacaoPorTipo(TIPO_MOVIMENTACAO tipo_movimentacao, struct MOVIMENTACAO *array, int tamanho_array);
 #endif
