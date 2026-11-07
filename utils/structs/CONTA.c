@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "CONTA.h"
-#include "MOVIMENTACAO.H"
+#include "MOVIMENTACAO.h"
 
 int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID){
     int indice;
