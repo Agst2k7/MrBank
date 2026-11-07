@@ -108,9 +108,6 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
         // Incrementa o total de contas cadastradas
         (banco_contas->total_contas)++;
 
-        limpabuffer();
-        printf("\nPressione ENTER para avançar...");
-        limpabuffer();
     }
     
     else{

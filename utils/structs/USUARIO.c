@@ -71,11 +71,20 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
         printf("\nNao ha usuarios registrados. Retornando...\n");
         return;
     }
+    // Valida a leitura do ID desejado
     int ID_Desejado;
-    printf("\nDigite o ID do USUARIO que deseja CONSULTAR: ");
-    limpabuffer();
-    scanf("%d", &ID_Desejado);
-    limpabuffer();
+    while(1){
+        printf("\nDigite o ID do USUARIO que deseja CONSULTAR (apenas numeros): ");
+        limpabuffer();
+        int LeituraValida = scanf("%d", &ID_Desejado);
+
+        if(LeituraValida != 1){
+            printf("\nErro! Digite apenas numeros.\n");
+        }
+        else{
+            break;
+        }
+    }
 
     int i = BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Desejado);
 
@@ -91,6 +100,10 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
         else{
             printf("Tipo de Usuario: Gerente\n");
         }
+
+        limpabuffer();
+        printf("\nPressione ENTER para avançar...");
+        limpabuffer();
     }
 
     else{
@@ -200,7 +213,7 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
     // Valida a leitura do ID desejado
     int ID_Desejado;
     while(1){
-        printf("\nDigite o ID do USUARIO que deseja ALTERAR (apenas numeros): ");
+        printf("\nDigite o ID do USUARIO que deseja DELETAR (apenas numeros): ");
         limpabuffer();
         int LeituraValida = scanf("%d", &ID_Desejado);
 
@@ -236,7 +249,6 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
             int opcao;
             limpabuffer();
             scanf("%d", &opcao);
-            limpabuffer();
             if(opcao == 1){
                 for(int j=i; j<((banco_usuarios->total_usuarios) - 1); j++){
                     *(banco_usuarios->usuario+j) = *(banco_usuarios->usuario+j+1);
