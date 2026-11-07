@@ -21,7 +21,13 @@
 typedef enum{
     LOGIN_PAGE,
     MAIN_MENU,
+    VER_CONTA,
+    VER_USUARIO,
     LISTAR_USUARIOS,
+    CRIAR_USUARIO,
+    CRIAR_CONTA,
+    EDITAR_CONTA,
+    EDITAR_USUARIO,
     EXIT
 }STEP;
 
@@ -39,6 +45,9 @@ int main(){
     //struct BANCO_MOVIMENTACOES banco_movimentacoes = {0};
     
     carregar_usuarios(&banco_usuarios);
+
+    struct USUARIO *pUsr;
+    struct CONTA *pCnt;
     
     int logged = 0;
 
@@ -99,11 +108,22 @@ int main(){
             case LISTAR_USUARIOS:{
                 clearScr();
                 for(int i=0; i<banco_usuarios.total_usuarios; ++i){
-                    printf("%s\n", banco_usuarios.usuario[i].nome);
+                    printf("[%d]- %s\n", i+1, banco_usuarios.usuario[i].nome);
                 }
-                pressEnterToContinue();
+                puts("Insira o indice do usuario para seleciona-lo / 0 para voltar");
+                int inputInt;
+                scanf("%d", &inputInt);
+                limpabuffer();
+                if(inputInt != 0){
+                    pUsr = &banco_usuarios.usuario[inputInt-1];
+                    step = VER_USUARIO;
+                }
                 step = MAIN_MENU;
                 break;
+            }
+
+            case VER_USUARIO:{
+                
             }
 
             case EXIT:
