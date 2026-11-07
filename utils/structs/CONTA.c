@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <math.h>
-#include "UTILIDADES.h"
+#include "../utilitades/UTILIDADES.h"
 #include "USUARIO.h"
 #include "MOVIMENTACAO.h"
 #include "CONTA.h"

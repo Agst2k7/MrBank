@@ -12,6 +12,10 @@
 #include "./utils/file_manager/fileManagerMovimentacoes.h"
 #include "./utils/file_manager/fileManagerUsuarios.h"
 
+#include "./utils/structs/CONTA.h"
+#include "./utils/structs/USUARIO.h"
+#include "./utils/structs/MOVIMENTACAO.h"
+
 
 
 typedef enum{
@@ -25,6 +29,16 @@ int main(){
     init_contas();
     init_movimentacoes();
     init_usuarios();
+
+    struct BANCO_CONTAS banco_contas= {0};
+    Inicializar_Banco_Contas(&banco_contas);
+    struct BANCO_USUARIOS banco_usuarios = {0};
+    Inicializar_Banco_Usuarios(&banco_usuarios);
+    //struct BANCO_MOVIMENTACOES banco_movimentacoes = {0};
+
+    carregar_usuarios(&banco_usuarios);
+
+
 
     int logged = 0;
 

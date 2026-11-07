@@ -69,3 +69,22 @@ int init_usuarios(void){
         return 1;
     }
 }
+
+int carregar_usuarios(struct BANCO_USUARIOS *banco){
+    FILE *file = fopen("./data/USUARIOS.dat", "rb");
+
+    if(file == NULL){
+        goto error;
+    }
+    int index = 0;
+    while(fread(&banco->usuario[index], sizeof(struct USUARIO), 1, file) == 1 && index < MAX_USUARIOS){
+        ++index;
+    }
+
+    fclose(file);
+
+    error:{
+        puts("Error -> carregar_usuarios(struct BANCO_USUARIOS banco)\n");
+        return 1;
+    }
+}

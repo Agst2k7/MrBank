@@ -10,4 +10,6 @@
 
 int init_usuarios(void);
 
+int carregar_usuarios(struct BANCO_USUARIOS *banco);
+
 #endif
