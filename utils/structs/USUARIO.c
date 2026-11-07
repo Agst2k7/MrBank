@@ -40,17 +40,18 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
 
         limpabuffer();
         scanf(" %255[^\n]", (banco_usuarios->usuario+i)->nome);
+
         limpabuffer();
         scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
+
         limpabuffer();
         scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
+
         limpabuffer();
-        
         scanf("%hd", &((banco_usuarios->usuario+i)->isAdmin));
-        limpabuffer();
         if(((banco_usuarios->usuario+i)->isAdmin) != 0){
-            scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
             limpabuffer();
+            scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
         }
 
         (banco_usuarios->usuario+i)->ID = banco_usuarios->ID_atual_usuarios;
