@@ -47,21 +47,4 @@ struct BANCO_MOVIMENTACOES
 
 //--------------------------------------------------------------------------------------------------------------------------------------------//
 
-// CREATE
-
-int criar_movimentacao(struct BANCO_MOVIMENTACOES *banco);
-
-// READ
-
-void listar_movimentacoes(const struct BANCO_MOVIMENTACOES *banco);
-void buscar_movimentacao(struct BANCO_MOVIMENTACOES *banco);
-
-// UPDATE
-
-int atualizar_movimentacao(struct BANCO_MOVIMENTACOES *banco);
-
-// DELETE
-
-int remover_movimentacao(struct BANCO_MOVIMENTACOES *banco);
-
 #endif
