@@ -8,6 +8,9 @@
 #include "./utils/encrypt/encryption.h"
 #include "./utils/file_manager/fileManager.h"
 #include "./utils/utilitades/UTILIDADES.h"
+#include "./utils/file_manager/fileManagerContas.h"
+#include "./utils/file_manager/fileManagerMovimentacoes.h"
+#include "./utils/file_manager/fileManagerUsuarios.h"
 
 
 
@@ -18,6 +21,10 @@ typedef enum{
 }STEP;
 
 int main(){
+
+    init_contas();
+    init_movimentacoes();
+    init_usuarios();
 
     int logged = 0;
 
