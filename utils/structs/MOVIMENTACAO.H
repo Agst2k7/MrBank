@@ -1,6 +1,8 @@
 #ifndef MOVIMENTACAO_H
 #define MOVIMENTACAO_H
 
+#define MAX_MOVIMENTACOES 5
+
 typedef enum{
     PIX = 1,
     BOLETO = 2,
@@ -14,6 +16,12 @@ struct MOVIMENTACAO{
     int ID_ContaDestino;
     long long int valor;
     TIPO_MOVIMENTACAO tipo_movimentacao;
+};
+
+struct BANCO_MOVIMENTACOES{
+    struct MOVIMENTACAO movimentacoes[MAX_MOVIMENTACOES];
+    int total_movimentacoes;
+    int ID_atual_movimentacoes;
 };
 
 #endif
