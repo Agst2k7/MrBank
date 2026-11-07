@@ -75,7 +75,7 @@ int carregar_movimentacoes(struct BANCO_MOVIMENTACOES *banco){
     while(fread(&banco->movimentacoes[index], sizeof(struct MOVIMENTACAO), 1, file) == 1 && index < MAX_MOVIMENTACOES){
         ++index;
     }
-    banco->ID_atual_movimentacoes = index-1;
+    banco->ID_atual_movimentacoes = index;
     banco->total_movimentacoes = index;
 
     fclose(file);
