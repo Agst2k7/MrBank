@@ -40,7 +40,7 @@ int main(){
                 int inputInt;
                 printLoginPage();
                 scanf("%d", &inputInt);
-                limpaBuffer();
+                limpabuffer();
                 clearScr();
                 if(inputInt == 0){ return 0; }
                 
@@ -76,7 +76,7 @@ int main(){
                 printMainMenu();
                 int inputInt;
                 scanf("%d", &inputInt);
-                limpaBuffer();
+                limpabuffer();
                 if(inputInt == 0){ logged = 0; }
                 break;
 
