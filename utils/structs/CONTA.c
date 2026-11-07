@@ -358,3 +358,27 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
 
     return;
 }
+
+void MostrarContas(const struct BANCO_CONTAS* banco_contas){
+    if((banco_contas->total_contas) > 0){
+        for(int i=0; i<(banco_contas->total_contas); i++){
+            printf("\nID da Conta: %d\n", (banco_contas->contas+i)->ID_Conta);
+            printf("ID do Titular da Conta: %d\n", (banco_contas->contas+i)->ID_Usuario);
+            switch((banco_contas->contas+i)->tipo_conta){
+                case CORRENTE: printf("Tipo de Conta: Corrente\n"); break;
+                case POUPANÇA: printf("Tipo de Conta: Poupança\n"); break;
+                case MISTA: printf("Tipo de Conta: MISTA\n"); break;
+            }
+            long long int reais = ((banco_contas->contas+i)->saldo)/100;
+            long long int centavos = ((banco_contas->contas+i)->saldo)%100;
+            printf("Saldo da Conta: R$%lld.%02lld\n", reais, centavos);
+        }
+            
+    }
+
+    else{
+        printf("\nNao ha usuarios em nosso banco de dados. Retornando...\n");
+    }
+
+    return;
+}
