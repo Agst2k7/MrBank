@@ -6,6 +6,8 @@ gcc main.c \
 ./utils/encrypt/sha256.c \
 ./utils/file_manager/fileManager.c \
 ./utils/utilitades/UTILIDADES.c \
+./utils/structs/USUARIO.c \
+./utils/structs/CONTA.c \
 ./utils/structs/MOVIMENTACAO.c \
 ./utils/file_manager/fileManagerContas.c \
 ./utils/file_manager/fileManagerMovimentacoes.c \
