@@ -371,7 +371,7 @@ void MostrarContas(const struct BANCO_CONTAS* banco_contas){
             }
             long long int reais = ((banco_contas->contas+i)->saldo)/100;
             long long int centavos = ((banco_contas->contas+i)->saldo)%100;
-            printf("Saldo da Conta: R$%lld.%02lld\n", reais, centavos);
+            printf("Saldo da Conta: R$ %lld.%02lld\n", reais, centavos);
         }
             
     }
