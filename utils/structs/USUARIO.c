@@ -240,7 +240,7 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                 for(int j=i; j<((banco_usuarios->total_usuarios) - 1); j++){
                     *(banco_usuarios->usuario+j) = *(banco_usuarios->usuario+j+1);
                 }
-                if((banco_usuarios->total_usuarios) >= 1){
+                if((banco_usuarios->total_usuarios) > 0){
                     (banco_usuarios->total_usuarios)--;
                 }
 
