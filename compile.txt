@@ -7,7 +7,10 @@ gcc main.c \
 ./utils/file_manager/fileManager.c \
 ./utils/utilitades/UTILIDADES.c \
 ./utils/structs/MOVIMENTACAO.c \
+./utils/structs/CONTA.c \
+./utils/structs/USUARIO.c \
 ./utils/file_manager/fileManagerContas.c \
 ./utils/file_manager/fileManagerMovimentacoes.c \
 ./utils/file_manager/fileManagerUsuarios.c \
+-lm \
 -o MrBank
