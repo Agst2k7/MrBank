@@ -32,4 +32,7 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
 void MostrarUsuarios(const struct BANCO_USUARIOS* banco_usuarios);
 
+void ValidarCPF(const char *cpf);
+void ValidarTelefone(const char *telefone);
+
 #endif
