@@ -6,6 +6,7 @@
 #include "CONTA.h"
 #include "USUARIO.h"
 #include "../../CLI/CLI.h"
+#include "../encrypt/encryption.h"
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
@@ -224,21 +225,28 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
         (banco_usuarios->usuario+i)->isAdmin = isAdmin_temp;
 
         // Cadastro senha caso usuario = gerente
+        
         if(((banco_usuarios->usuario+i)->isAdmin) == 1){
-            scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
+            puts("Crie uma senha:\n");
+            char temp_senha[1000];
+            scanf("%999s", temp_senha);
+            limpabuffer();
+            stringToSHA256(temp_senha, (banco_usuarios->usuario+i)->hash_senha);
         }
+        
 
         (banco_usuarios->usuario+i)->ID = banco_usuarios->ID_atual_usuarios;
         (banco_usuarios->ID_atual_usuarios)++;
 
         (banco_usuarios->total_usuarios)++;
+
+        clearScr();
+        puts("Usuario criado com sucesso!\n");
     }
     
     else{
         printf("\nMaximo de usuarios atingido! Retornando...\n");
-        pressEnterToContinue();
     }
-
 
     return;
 }
