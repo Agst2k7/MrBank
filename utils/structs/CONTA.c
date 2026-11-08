@@ -48,11 +48,11 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
         int ID_Usuario_temp;
         while(1){
             printf("\nDigite o ID do titular da conta (apenas numeros): ");
-            limpabuffer();
             int LeituraValida = scanf("%d", &ID_Usuario_temp);
 
             if(LeituraValida != 1){
                 printf("\nID invalido! Digite apenas numeros.\n");
+                limpabuffer();
             }
             else if(BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Usuario_temp) == -1){
                 printf("\nUsuario inexistente! Digite novamente.\n");
@@ -298,11 +298,11 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
     int ID_Desejado;
     while(1){
         printf("\nDigite o ID da CONTA que deseja DELETAR (apenas numeros): ");
-        limpabuffer();
         int LeituraValida = scanf("%d", &ID_Desejado);
 
         if(LeituraValida != 1){
             printf("\nErro! Digite apenas numeros.\n");
+            limpabuffer();
         }
         else{
             break;
@@ -331,7 +331,6 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
             printf("\nTEM CERTEZA QUE DESEJA DELETAR ESSA CONTA?\n");
             printf("(1) - Sim; deletar e sair || (*) - Nao; cancelar e sair (Digite outra opcao)\nDigite a opcao desejada: ");
             int opcao;
-            limpabuffer();
             scanf("%d", &opcao);
             if(opcao == 1){
                 for(int j=i; j<((banco_contas->total_contas) - 1); j++){

@@ -1,6 +1,8 @@
 //verifique compile.txt para compilar o programa corretamente
 
 #include <stdio.h>
+#include <math.h>
+#include <string.h>
 
 #include "./authentification/auth.h"
 #include "./CLI/CLI.h"
