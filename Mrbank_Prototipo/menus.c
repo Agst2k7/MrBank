@@ -1,0 +1,113 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "utilidades.h"
+
+void MenuInicial(int* popcao){
+
+    limpatela();
+    int leitura;
+    printf("-- Bem vindo(a) ao MrBank! --\n");
+    printf("Essas são as ações disponíveis:\n");
+    printf("\n1 - Menu CRUD USUARIO\n");
+    printf("2 - Menu CRUD CONTA\n");
+    printf("3 - Menu CRUD MOVIMENTACOES\n");
+    printf("4 - Mostrar USUARIOS\n");
+    printf("5 - Mostrar CONTAS\n");
+    printf("0 - Sair\n");
+    printf("\n------------------------------\n");
+
+    printf("Digite o número da opção desejada: ");
+    leitura = scanf("%d", popcao);
+
+    if(leitura!=1 || (*popcao)<0 || (*popcao)>5){
+        do{
+            limpatela();
+            printf("Essas são as ações disponíveis:\n");
+            printf("\n1 - Menu CRUD USUARIO\n");
+            printf("2 - Menu CRUD CONTA\n");
+            printf("3 - Menu CRUD MOVIMENTACOES\n");
+            printf("4 - Mostrar USUARIOS\n");
+            printf("5 - Mostrar CONTAS\n");
+            printf("0 - Sair\n");
+            printf("\n------------------------------\n");
+
+            printf("Opção inválida! Digite novamente: ");
+            limpabuffer();
+            leitura = scanf("%d", popcao);
+        } while(leitura!=1 || (*popcao)<0 || (*popcao)>5);
+    }
+
+    return;
+}
+
+void MenuCRUDusuario(int* popcao){
+
+    limpatela();
+    int leitura;
+    printf("-- < CRUD USUARIO > --\n");
+    printf("Essas são as ações disponíveis:\n\n");
+    printf("1 - Cadastrar USUARIO (Create)\n");
+    printf("2 - Consultar USUARIO (Read)\n");
+    printf("3 - Alterar USUARIO (Update)\n");
+    printf("4 - Deletar USUARIO (Delete)\n");
+    printf("0 - Sair\n");
+    printf("\n------------------------------\n");
+
+    printf("Digite o número da opção desejada: ");
+    leitura = scanf("%d", popcao);
+
+    if(leitura!=1 || (*popcao)<0 || (*popcao)>4){
+        do{
+            limpatela();
+            printf("-- < CRUD USUARIO > --\n");
+            printf("Essas são as ações disponíveis:\n\n");
+            printf("1 - Cadastrar USUARIO (Create)\n");
+            printf("2 - Consultar USUARIO (Read)\n");
+            printf("3 - Alterar USUARIO (Update)\n");
+            printf("4 - Deletar USUARIO (Delete)\n");
+            printf("0 - Sair\n");
+            printf("\n------------------------------\n");
+            printf("Opção inválida! Digite novamente: ");
+            limpabuffer();
+            leitura = scanf("%d", popcao);
+        } while(leitura!=1 || (*popcao)<0 || (*popcao)>4);
+    }
+
+    return;
+}
+
+void MenuCRUDconta(int* popcao){
+
+    limpatela();
+    int leitura;
+    printf("-- < CRUD CONTA > --\n");
+    printf("Essas são as ações disponíveis:\n\n");
+    printf("1 - Cadastrar CONTA (Create)\n");
+    printf("2 - Consultar CONTA (Read)\n");
+    printf("3 - Alterar CONTA (Update)\n");
+    printf("4 - Deletar CONTA (Delete)\n");
+    printf("0 - Sair\n");
+    printf("\n------------------------------\n");
+
+    printf("Digite o número da opção desejada: ");
+    leitura = scanf("%d", popcao);
+
+    if(leitura!=1 || (*popcao)<0 || (*popcao)>4){
+        do{
+            limpatela();
+            printf("-- < CRUD CONTA > --\n");
+            printf("Essas são as ações disponíveis:\n\n");
+            printf("1 - Cadastrar CONTA (Create)\n");
+            printf("2 - Consultar CONTA (Read)\n");
+            printf("3 - Alterar CONTA (Update)\n");
+            printf("4 - Deletar CONTA (Delete)\n");
+            printf("0 - Sair\n");
+            printf("\n------------------------------\n");
+            printf("Opção inválida! Digite novamente: ");
+            limpabuffer();
+            leitura = scanf("%d", popcao);
+        } while(leitura!=1 || (*popcao)<0 || (*popcao)>4);
+    }
+
+    return;
+}
