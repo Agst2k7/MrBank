@@ -365,7 +365,8 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     while(1){
                         printf("\nDigite o novo CPF do usuario (apenas numeros): ");
                         
-                        scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
+                        scanf("%11s", (banco_usuarios->usuario+i)->cpf);
+                        break;
                         limpabuffer();
                         if(ValidarCPF((banco_usuarios->usuario+i)->cpf, banco_usuarios)){
                             break;
@@ -382,6 +383,7 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                         printf("\nDigite o novo telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
                         scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
                         limpabuffer();
+                        break;
                         if(ValidarTelefone((banco_usuarios->usuario+i)->telefone, banco_usuarios)){
                             break;
                         }

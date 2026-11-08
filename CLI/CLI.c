@@ -1,5 +1,11 @@
 //RESPONSAVEL PELA PARTE GRÁFICA 'FRONTEND'
 
+#define GREEN   "\033[32m"
+#define RED     "\033[31m"
+#define YELLOW  "\033[33m"
+#define BLUE    "\033[34m"
+#define RESET   "\033[0m"
+
 #include "CLI.h"
 
 #include <stdio.h>
@@ -29,6 +35,7 @@ void pressEnterToContinue(void){
 }
 
 void printLogo() {
+    printf(GREEN);
     printf(" __       __            _______                       __       \n");
     printf("/  \\     /  |          /       \\                     /  |      \n");
     printf("$$  \\   /$$ |  ______  $$$$$$$  |  ______   _______  $$ |   __ \n");
@@ -40,6 +47,7 @@ void printLogo() {
     printf("$$/      $$/ $$/       $$$$$$$/   $$$$$$$/ $$/   $$/ $$/   $$/ \n");
     printf("                                                               \n");
     printf("                                                               \n");
+    printf(RESET);
 }
 
 void printLoginPage(){
@@ -52,11 +60,11 @@ void printLoginPage(){
 void printMainMenu(void){
     clearScr();
 
-    puts("===========================");
-    puts("\nMENU PRINCIPAL\n");
-    puts("===========================");
+    puts(BLUE"===========================");
+    puts(YELLOW"\nMENU PRINCIPAL\n");
+    puts(BLUE"==========================="RESET);
 
-    puts("[1]- Listar usuários ");
+    puts(YELLOW"[1]- Listar usuários ");
     puts("[2]- Listar contas ");
     puts("[3]- Listar movimentações\n");
     puts("[4]- Consultar usuário ");
@@ -71,7 +79,7 @@ void printMainMenu(void){
     puts("[13]- Deletar usuário ");
     puts("[14]- Deletar conta ");
     puts("[15]- Deletar movimentação\n");
-    puts("[0]- Encerrar sessão\n");
+    puts("[0]- Encerrar sessão\n"RESET);
     puts("Escolha uma opção:\n");
 }
 
