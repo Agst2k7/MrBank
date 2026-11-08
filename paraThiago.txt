@@ -1,0 +1,23 @@
+->Nessa etapa do desenvolvimento utilize apenas o login padrão:
+    usuário: admin
+    senha: admin
+
+
+->Especificando cada objetivo da entrega:
+
+-As 3 Estruturas:
+    struct USUARIO
+    struct CONTA
+    struct MOVIMENTACAO
+
+-1 Vetor para cada Estrutura contendo apenas 5 elementos;
+    cada vetor está dentro de seu respectivo banco, ex.: banco_contas possui um vetor de 5 CONTAS.
+
+-Menus;
+    implementamos o menu principal, menus dos CRUDs e o login.
+
+-Funções iniciais;
+    Além das funções relacionadas ao CRUD implementamos funções de login, limpaBuffer, CLI, etc...
+
+-CRUDs, pelo menos, das Estruturas 1 e 2 (Ver nota de rodapé 1).
+    estão prontos os CRUDs das structs USUARIO e CONTA.
