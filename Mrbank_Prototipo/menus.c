@@ -2,11 +2,25 @@
 #include <stdlib.h>
 #include "utilidades.h"
 
+void printLogo(){
+    printf(" __       __            _______                       __       \n");
+    printf("/  \\     /  |          /       \\                     /  |      \n");
+    printf("$$  \\   /$$ |  ______  $$$$$$$  |  ______   _______  $$ |   __ \n");
+    printf("$$$  \\ /$$$ | /      \\ $$ |__$$ | /      \\ /       \\ $$ |  /  |\n");
+    printf("$$$$  /$$$$ |/$$$$$$  |$$    $$<  $$$$$$  |$$$$$$$  |$$ |_/$$/ \n");
+    printf("$$ $$ $$/$$ |$$ |  $$/ $$$$$$$  | /    $$ |$$ |  $$ |$$   $$<  \n");
+    printf("$$ |$$$/ $$ |$$ |      $$ |__$$ |/$$$$$$$ |$$ |  $$ |$$$$$$  \\ \n");
+    printf("$$ | $/  $$ |$$ |      $$    $$/ $$    $$ |$$ |  $$ |$$ | $$  |\n");
+    printf("$$/      $$/ $$/       $$$$$$$/   $$$$$$$/ $$/   $$/ $$/   $$/ \n");
+    printf("                                                               \n");
+    printf("                                                               \n");
+}
+
 void MenuInicial(int* popcao){
 
     limpatela();
     int leitura;
-    printf("-- Bem vindo(a) ao MrBank! --\n");
+    printLogo();
     printf("Essas são as ações disponíveis:\n");
     printf("\n1 - Menu CRUD USUARIO\n");
     printf("2 - Menu CRUD CONTA\n");
@@ -22,6 +36,7 @@ void MenuInicial(int* popcao){
     if(leitura!=1 || (*popcao)<0 || (*popcao)>5){
         do{
             limpatela();
+            printLogo();
             printf("Essas são as ações disponíveis:\n");
             printf("\n1 - Menu CRUD USUARIO\n");
             printf("2 - Menu CRUD CONTA\n");

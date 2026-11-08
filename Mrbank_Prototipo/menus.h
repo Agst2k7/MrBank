@@ -4,5 +4,6 @@
 void MenuInicial(int* popcao);
 void MenuCRUDusuario(int* popcao);
 void MenuCRUDconta(int* popcao);
+void printLogo();
 
 #endif
