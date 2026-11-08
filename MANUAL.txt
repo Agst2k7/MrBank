@@ -1,3 +1,15 @@
 Para fazer login utilize o gerente padrão:
 usuário: admin
 senha: admin
+
+Criação usuário:
+    é necessário que o cpf seja válido e não tenha sido utilizado por outro usuário.
+    é necessário que o DDD seja válido
+
+Criação conta:
+    é necessário que um usuário titular esteja registrado.
+
+Deleção usuário:
+    não é possível deletar um usuário com conta ativa.
+
+
