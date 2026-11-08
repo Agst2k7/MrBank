@@ -53,6 +53,7 @@ int init_usuarios(void){
     strcpy(user4.nome, "Isaac Newton");
     user4.ID = 4;
     user4.isAdmin = 0;
+    strcpy(user4.cpf, "12112813617");
     strcpy(user4.telefone, "551250502020");
 
     if(fwrite(&user4, sizeof(user4), 1, file) != 1){
@@ -77,11 +78,13 @@ int carregar_usuarios(struct BANCO_USUARIOS *banco){
         goto error;
     }
     int index = 0;
-    while(fread(&banco->usuario[index], sizeof(struct USUARIO), 1, file) == 1 && index < MAX_USUARIOS){
+    while(index < MAX_USUARIOS &&
+      fread(&banco->usuario[index], sizeof(struct USUARIO), 1, file) == 1)
+    {
         ++index;
     }
 
-    banco->ID_atual_usuarios = index;
+    banco->ID_atual_usuarios = index+1;
     banco->total_usuarios = index;
 
     fclose(file);

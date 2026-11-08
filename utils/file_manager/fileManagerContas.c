@@ -70,11 +70,13 @@ int carregar_contas(struct BANCO_CONTAS *banco){
         goto error;
     }
     int index = 0;
-    while(fread(&banco->contas[index], sizeof(struct CONTA), 1, file) == 1 && index < MAX_CONTAS){
+    while(index < MAX_CONTAS &&
+      fread(&banco->contas[index], sizeof(struct CONTA), 1, file) == 1)
+    {
         ++index;
     }
 
-    banco->ID_atual_contas = index;
+    banco->ID_atual_contas = index+1;
     banco->total_contas =index;
 
     fclose(file);

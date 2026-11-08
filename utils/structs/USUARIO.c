@@ -5,6 +5,7 @@
 #include "MOVIMENTACAO.h"
 #include "CONTA.h"
 #include "USUARIO.h"
+#include "../../CLI/CLI.h"
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
@@ -170,32 +171,35 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
             }
             else{
                 printf("\nNome invalido! Digite novamente seguindo as normas exigidas.");
+                pressEnterToContinue();
             }
         }
 
         // Valida o CPF
         while(1){
             printf("\nDigite o CPF do usuario (apenas numeros): ");
+            scanf("%11s", (banco_usuarios->usuario+i)->cpf);
             limpabuffer();
-            scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
             if(ValidarCPF((banco_usuarios->usuario+i)->cpf, banco_usuarios)){
                 break;
             }
             else{
                 printf("\nCPF invalido! Digite novamente seguindo as normas exigidas.");
+                pressEnterToContinue();
             }
         }
 
         // Valida o Telefone
         while(1){
             printf("\nDigite o telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
-            limpabuffer();
             scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
+            limpabuffer();
             if(ValidarTelefone((banco_usuarios->usuario+i)->telefone, banco_usuarios)){
                 break;
             }
             else{
                 printf("\nTelefone invalido! Digite novamente seguindo as normas exigidas.");
+                pressEnterToContinue();
             }
         }
 
@@ -203,14 +207,15 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
         short int isAdmin_temp;
         while(1){
             printf("\nTipo de usuario:\n(0) - Cliente || (1) - Gerente\nDigite o tipo de usuario: ");
-            limpabuffer();
             int LeituraValida = scanf("%hd", &isAdmin_temp);
+            limpabuffer();
             if(LeituraValida != 1){
                 printf("\nErro! Digite apenas numeros.");
-                limpabuffer();
+                pressEnterToContinue();
             }
             else if(isAdmin_temp != 0 && isAdmin_temp != 1){
                 printf("\nTipo inexistente! Digite novamente.");
+                pressEnterToContinue();
             }
             else{
                 break;
@@ -220,7 +225,6 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
 
         // Cadastro senha caso usuario = gerente
         if(((banco_usuarios->usuario+i)->isAdmin) == 1){
-            limpabuffer();
             scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
         }
 
@@ -232,7 +236,9 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
     
     else{
         printf("\nMaximo de usuarios atingido! Retornando...\n");
+        pressEnterToContinue();
     }
+
 
     return;
 }
@@ -246,8 +252,8 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
     int ID_Desejado;
     while(1){
         printf("\nDigite o ID do USUARIO que deseja CONSULTAR (apenas numeros): ");
-        limpabuffer();
         int LeituraValida = scanf("%d", &ID_Desejado);
+        limpabuffer();
 
         if(LeituraValida != 1){
             printf("\nErro! Digite apenas numeros.");
@@ -271,10 +277,6 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
         else{
             printf("Tipo de Usuario: Gerente\n");
         }
-
-        limpabuffer();
-        printf("\nPressione ENTER para avançar...");
-        limpabuffer();
     }
 
     else{
@@ -293,7 +295,9 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
     int ID_Desejado;
     while(1){
         printf("\nDigite o ID do USUARIO que deseja ALTERAR (apenas numeros): ");
+
         int LeituraValida = scanf("%d", &ID_Desejado);
+        limpabuffer();
 
         if(LeituraValida != 1){
             printf("\nErro! Digite apenas numeros.");
@@ -327,16 +331,18 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
                 printf("\nCampos disponiveis para alteracao:\n");
                 printf("(1) - Nome || (2) - CPF || (3) - Telefone || (4) - Tipo de Usuario || (*) - Sair (Digite outra opcao)\nDigite a opcao desejada: ");
-                limpabuffer();
+
                 scanf("%d", &opcao);
+                limpabuffer();
 
                 switch(opcao){
                     case 1:
                     // Valida o Nome
                     while(1){
                         printf("\nDigite o novo nome do usuario (sem acentos e numeros): ");
-                        limpabuffer();
+                        
                         scanf(" %255[^\n]", (banco_usuarios->usuario+i)->nome);
+                        
                         if(ValidarNomeUsuario((banco_usuarios->usuario+i)->nome)){
                             break;
                         }
@@ -350,8 +356,9 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     // Valida o CPF
                     while(1){
                         printf("\nDigite o novo CPF do usuario (apenas numeros): ");
-                        limpabuffer();
+                        
                         scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
+                        limpabuffer();
                         if(ValidarCPF((banco_usuarios->usuario+i)->cpf, banco_usuarios)){
                             break;
                         }
@@ -365,8 +372,8 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     // Valida o Telefone
                     while(1){
                         printf("\nDigite o novo telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
-                        limpabuffer();
                         scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
+                        limpabuffer();
                         if(ValidarTelefone((banco_usuarios->usuario+i)->telefone, banco_usuarios)){
                             break;
                         }
@@ -381,8 +388,8 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     short int isAdmin_temp;
                     while(1){
                         printf("\nTipo de usuario:\n(0) - Cliente || (1) - Gerente\nDigite o tipo de usuario: ");
-                        limpabuffer();
                         int LeituraValida = scanf("%hd", &isAdmin_temp);
+                        limpabuffer();
                         if(LeituraValida != 1){
                             printf("\nErro! Digite apenas numeros.\n");
                             limpabuffer();
@@ -398,7 +405,6 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
                     // Cadastro senha caso usuario = gerente
                     if(((banco_usuarios->usuario+i)->isAdmin) == 1){
-                        limpabuffer();
                         scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
                     }
                     printf("Essa alteracao surtira efeito no login apenas apos reiniciar o programa.\n");
@@ -438,12 +444,11 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios,const struct BANCO_CON
 
     while(1){
         printf("\nDigite o ID do USUARIO que deseja DELETAR (apenas numeros): ");
-
         int LeituraValida = scanf("%d", &ID_Desejado);
+        limpabuffer();
 
         if(LeituraValida != 1){
-            printf("\nErro! Digite apenas numeros.\n");
-            limpabuffer();
+            printf("\nErro! Digite apenas numeros.\n"); 
         }
         else{
             break;
@@ -455,7 +460,7 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios,const struct BANCO_CON
     if(i != -1){
 
         if(UsuarioTemConta(banco_contas, &ID_Desejado)){
-            printf("Nao e permitido deletar USUARIOS com conta ativa.\nRetornando...\n");
+            printf("Nao e permitido deletar USUARIOS com conta ativa.\nRetornando...\n");            
             return;
         }
 
@@ -485,7 +490,6 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios,const struct BANCO_CON
             printf("Digite a opcao desejada: ");
 
             int opcao = 0;
-
             if(scanf("%d", &opcao) != 1){
                 limpabuffer();
                 printf("\nEntrada invalida. Acao cancelada.\n");
