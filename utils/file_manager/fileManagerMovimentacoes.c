@@ -72,10 +72,12 @@ int carregar_movimentacoes(struct BANCO_MOVIMENTACOES *banco){
         goto error;
     }
     int index = 0;
-    while(fread(&banco->movimentacoes[index], sizeof(struct MOVIMENTACAO), 1, file) == 1 && index < MAX_MOVIMENTACOES){
+    while(index < MAX_MOVIMENTACOES &&
+      fread(&banco->movimentacoes[index], sizeof(struct MOVIMENTACAO), 1, file) == 1)
+    {
         ++index;
     }
-    banco->ID_atual_movimentacoes = index;
+    banco->ID_atual_movimentacoes = index+1;
     banco->total_movimentacoes = index;
 
     fclose(file);

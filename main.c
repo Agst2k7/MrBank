@@ -56,10 +56,14 @@ int main(){
 
     struct BANCO_MOVIMENTACOES banco_movimentacoes;
     Inicializar_Banco_Movimentacoes(&banco_movimentacoes);
+
+    carregar_usuarios(&banco_usuarios);
+    carregar_contas(&banco_contas);
+    //carregar_movimentacoes(&banco_movimentacoes);
     
     int logged = 0;
 
-    STEP step = LOGIN_PAGE;
+    STEP step = MAIN_MENU;
 
     while(1){
         clearScr();
@@ -108,6 +112,7 @@ int main(){
                 int inputInt;
                 scanf("%d", &inputInt);
                 limpabuffer();
+
                 if(inputInt == 0){ logged = 0; }
                 else if(inputInt == 1){ step = LISTAR_USUARIOS; }
                 else if(inputInt == 2){ step = LISTAR_CONTAS; }
@@ -124,6 +129,7 @@ int main(){
                 else if(inputInt == 13){ step = DELETAR_USUARIO; }
                 else if(inputInt == 14){ step = DELETAR_CONTA; }
                 else if(inputInt == 15){ step = DELETAR_MOVIMENTACAO; }
+                
                 break;
             }
             

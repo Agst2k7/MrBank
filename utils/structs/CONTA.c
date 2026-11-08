@@ -3,6 +3,7 @@
 #include "../utilitades/UTILIDADES.h"
 #include "USUARIO.h"
 #include "MOVIMENTACAO.h"
+#include "../../CLI/CLI.h"
 #include "CONTA.h"
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
@@ -49,10 +50,10 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
         while(1){
             printf("\nDigite o ID do titular da conta (apenas numeros): ");
             int LeituraValida = scanf("%d", &ID_Usuario_temp);
+            limpabuffer();
 
             if(LeituraValida != 1){
                 printf("\nID invalido! Digite apenas numeros.\n");
-                limpabuffer();
             }
             else if(BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Usuario_temp) == -1){
                 printf("\nUsuario inexistente! Digite novamente.\n");
@@ -67,8 +68,9 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
         int tipo_conta_temp;
         while(1){
             printf("\nTipos de conta disponiveis:\n(1) = Corrente || (2) = Poupança || (3) = Mista\nDigite o tipo de conta (apenas numeros): ");
-            limpabuffer();
+
             int LeituraValida = scanf("%d", &tipo_conta_temp);
+            limpabuffer();
 
             if(LeituraValida != 1){
                 printf("\nErro! Digite apenas numeros.\n");
@@ -86,8 +88,9 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
         double saldo_temp;
         while(1){
             printf("\nDigite o saldo da conta (no formato RR.CC): ");
-            limpabuffer();
+
             int LeituraValida = scanf("%lf", &saldo_temp);
+            limpabuffer();
 
             if(LeituraValida != 1){
                 printf("\nErro!\nDigite apenas numeros.\n");
@@ -126,8 +129,9 @@ void ConsultarConta(struct BANCO_CONTAS* banco_contas){
     int ID_Desejado;
     while(1){
         printf("\nDigite o ID da CONTA que deseja CONSULTAR (apenas numeros): ");
-        limpabuffer();
+
         int LeituraValida = scanf("%d", &ID_Desejado);
+        limpabuffer();
 
         if(LeituraValida != 1){
             printf("\nErro! Digite apenas numeros.\n");
@@ -150,10 +154,6 @@ void ConsultarConta(struct BANCO_CONTAS* banco_contas){
         long long int reais = ((banco_contas->contas+i)->saldo)/100;
         long long int centavos = ((banco_contas->contas+i)->saldo)%100;
         printf("Saldo da Conta: R$%lld.%02lld\n", reais, centavos);
-
-        limpabuffer();
-        printf("\nPressione ENTER para avançar...");
-        limpabuffer();
     }
 
     else{
@@ -172,8 +172,9 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
     int ID_Desejado;
     while(1){
         printf("\nDigite o ID da CONTA que deseja ALTERAR (apenas numeros): ");
-        limpabuffer();
+
         int LeituraValida = scanf("%d", &ID_Desejado);
+        limpabuffer();
 
         if(LeituraValida != 1){
             printf("\nErro! Digite apenas numeros.\n");
@@ -206,8 +207,9 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
 
                 printf("\nCampos disponiveis para alteracao:\n");
                 printf("(1) - ID Titular || (2) - Tipo de Conta || (3) - Saldo || (*) - Sair (Digite outra opcao)\nDigite a opcao desejada: ");
-                limpabuffer();
+
                 scanf("%d", &opcao);
+                limpabuffer();
 
                 switch(opcao){
                     case 1:
@@ -215,8 +217,9 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                     int ID_Usuario_temp;
                     while(1){
                         printf("\nDigite o ID do novo titular da conta (apenas numeros): ");
-                        limpabuffer();
+
                         int LeituraValida = scanf("%d", &ID_Usuario_temp);
+                        limpabuffer();
 
                         if(LeituraValida != 1){
                             printf("\nID invalido! Digite apenas numeros.\n");
@@ -236,8 +239,9 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                     int tipo_conta_temp;
                     while(1){
                         printf("\nTipos de conta disponiveis:\n(1) = Corrente || (2) = Poupança || (3) = Mista\nDigite o tipo de conta (apenas numeros): ");
-                        limpabuffer();
+
                         int LeituraValida = scanf("%d", &tipo_conta_temp);
+                        limpabuffer();
 
                         if(LeituraValida != 1){
                             printf("\nErro! Digite apenas numeros.\n");
@@ -257,8 +261,9 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                     double saldo_temp;
                     while(1){
                         printf("\nDigite o saldo da conta (no formato RR.CC): ");
-                        limpabuffer();
+
                         int LeituraValida = scanf("%lf", &saldo_temp);
+                        limpabuffer();
 
                         if(LeituraValida != 1){
                             printf("\nErro!\nDigite apenas numeros.\n");
@@ -299,10 +304,10 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
     while(1){
         printf("\nDigite o ID da CONTA que deseja DELETAR (apenas numeros): ");
         int LeituraValida = scanf("%d", &ID_Desejado);
+        limpabuffer();
 
         if(LeituraValida != 1){
             printf("\nErro! Digite apenas numeros.\n");
-            limpabuffer();
         }
         else{
             break;
@@ -331,7 +336,9 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
             printf("\nTEM CERTEZA QUE DESEJA DELETAR ESSA CONTA?\n");
             printf("(1) - Sim; deletar e sair || (*) - Nao; cancelar e sair (Digite outra opcao)\nDigite a opcao desejada: ");
             int opcao;
+
             scanf("%d", &opcao);
+            limpabuffer();
             if(opcao == 1){
                 for(int j=i; j<((banco_contas->total_contas) - 1); j++){
                     *(banco_contas->contas+j) = *(banco_contas->contas+j+1);
