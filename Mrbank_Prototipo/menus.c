@@ -16,6 +16,28 @@ void printLogo(){
     printf("                                                               \n");
 }
 
+void Login(int* popcao){
+    limpatela();
+    int leitura;
+    printLogo();
+    printf("[1] - Entrar || [0] Sair\n");
+    printf("\nDigite o numero da opcao desejada: ");
+    leitura = scanf("%d", popcao);
+    if(leitura != 1 || (*popcao) < 0 || (*popcao) > 1){
+        do{
+            limpatela();
+            printLogo();
+            printf("[1] - Entrar || [0] Sair\n");
+            printf("\nOpcao invalida! Digite novamente: ");
+            limpabuffer();
+            leitura = scanf("%d", popcao);
+        } while(leitura != 1 || (*popcao) < 0 || (*popcao) > 1);
+
+        return;
+    }
+
+}
+
 void MenuInicial(int* popcao){
 
     limpatela();

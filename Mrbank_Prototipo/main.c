@@ -16,53 +16,66 @@ int main(){
     Inicializar_Banco_Contas(&banco_contas);
     Inicializar_Banco_Movimentacoes(&banco_movimentacoes);
 
+    int opcaologin;
     int opcao;
     int opcaoCRUD;
-    do{
-        MenuInicial(&opcao);
-
-        switch(opcao){
-            case 1:
-            MenuCRUDusuario(&opcaoCRUD);
-            switch(opcaoCRUD){
-                case 1: CadastrarUsuario(&banco_usuarios); break;
-                case 2: ConsultarUsuario(&banco_usuarios); break;
-                case 3: AlterarUsuario(&banco_usuarios, &banco_contas); break;
-                case 4: DeletarUsuario(&banco_usuarios, &banco_contas); break;
-                default: break;
-            }
-            break;
-
-            case 2:
-            MenuCRUDconta(&opcaoCRUD);
-            switch(opcaoCRUD){
-                case 1: CadastrarConta(&banco_contas, &banco_usuarios); break;
-                case 2: ConsultarConta(&banco_contas); break;
-                case 3: AlterarConta(&banco_contas, &banco_movimentacoes, &banco_usuarios); break;
-                case 4: DeletarConta(&banco_contas, &banco_movimentacoes); break;
-                default: break;
-            }
-            break;
-
-            case 3:
+    
+    Login(&opcaologin);
+    if(opcaologin == 1){
+        limpabuffer();
+        do{
             limpatela();
-            printf("Essa opcao esta em desenvolvimento.");
-            aperteENTER();
-            break;
+            MenuInicial(&opcao);
 
-            case 4:
-            MostrarUsuarios(&banco_usuarios);
-            break;
+            switch(opcao){
+                case 1:
+                MenuCRUDusuario(&opcaoCRUD);
+                switch(opcaoCRUD){
+                    case 1: CadastrarUsuario(&banco_usuarios); break;
+                    case 2: ConsultarUsuario(&banco_usuarios); break;
+                    case 3: AlterarUsuario(&banco_usuarios, &banco_contas); break;
+                    case 4: DeletarUsuario(&banco_usuarios, &banco_contas); break;
+                    default:
+                    limpatela();
+                    aperteENTER();
+                    break;
+                }
+                break;
 
-            case 5:
-            MostrarContas(&banco_contas);
-            break;
+                case 2:
+                MenuCRUDconta(&opcaoCRUD);
+                switch(opcaoCRUD){
+                    case 1: CadastrarConta(&banco_contas, &banco_usuarios); break;
+                    case 2: ConsultarConta(&banco_contas); break;
+                    case 3: AlterarConta(&banco_contas, &banco_movimentacoes, &banco_usuarios); break;
+                    case 4: DeletarConta(&banco_contas, &banco_movimentacoes); break;
+                    default:
+                    limpatela();
+                    aperteENTER();
+                    break;
+                }
+                break;
+
+                case 3:
+                limpatela();
+                printf("Essa opcao esta em desenvolvimento.");
+                aperteENTER();
+                break;
+
+                case 4:
+                MostrarUsuarios(&banco_usuarios);
+                break;
+
+                case 5:
+                MostrarContas(&banco_contas);
+                break;
+                
+                default:
+                break;
+            }
             
-            default:
-            break;
-        }
-        
-    } while(opcao != 0);
+        } while(opcao != 0);
+    }
 
     limpatela();
     return 0;
