@@ -43,6 +43,7 @@ void MenuInicial(int* popcao){
 void MenuCRUDusuario(int* popcao){
 
     limpatela();
+    limpabuffer();
     int leitura;
     printf("-- < CRUD USUARIO > --\n");
     printf("Essas são as ações disponíveis:\n\n");
@@ -79,6 +80,7 @@ void MenuCRUDusuario(int* popcao){
 void MenuCRUDconta(int* popcao){
 
     limpatela();
+    limpabuffer();
     int leitura;
     printf("-- < CRUD CONTA > --\n");
     printf("Essas são as ações disponíveis:\n\n");
