@@ -74,7 +74,10 @@ int main(){
             case LOGIN_PAGE: {
                 int inputInt;
                 printLoginPage();
-                scanf("%d", &inputInt);
+                while (scanf("%d", &inputInt) != 1 || inputInt >1 || inputInt <0) {
+                    limpabuffer();
+                }
+
                 limpabuffer();
                 clearScr();
                 if(inputInt == 0){ return 0; }
@@ -110,7 +113,10 @@ int main(){
             case MAIN_MENU:{
                 printMainMenu();
                 int inputInt;
-                scanf("%d", &inputInt);
+                while (scanf("%d", &inputInt) != 1 || inputInt > 15 || inputInt < 0) {
+                    limpabuffer();
+                }
+
                 limpabuffer();
 
                 if(inputInt == 0){ logged = 0; }
@@ -129,7 +135,8 @@ int main(){
                 else if(inputInt == 13){ step = DELETAR_USUARIO; }
                 else if(inputInt == 14){ step = DELETAR_CONTA; }
                 else if(inputInt == 15){ step = DELETAR_MOVIMENTACAO; }
-                
+                else{ step = MAIN_MENU; }
+
                 break;
             }
             
