@@ -46,68 +46,86 @@ int ValidarNomeUsuario(char* pNomeUsuario){
 }
 
 int ValidarCPF(const char *pCPF, const struct BANCO_USUARIOS* banco_usuarios){
+
     int digitos, digitos_iguais;
     int D1, D2;
     int soma=0, resto=0;
 
     // Tamanho e Composição CPF
-    for(int i=0, digitos=0; *(pCPF+i) != '\0'; i++){
+    digitos = 0;
+
+    for(int i=0; *(pCPF+i) != '\0'; i++){
         if((*(pCPF+i)) < '0' || (*(pCPF+i)) > '9'){
-        return 0;
+            return 0;
         }
         digitos++;
     }
+
     if(digitos != 11){
         return 0;
     }
 
     // Digitos iguais do CPF
-    for(int i=1, digitos_iguais=1; i<11; i++){
+    digitos_iguais = 1;
+
+    for(int i=1; i<11; i++){
         if((*(pCPF+i)) != (*(pCPF))){
             break;
         }
         digitos_iguais++;
     }
+
     if(digitos_iguais == 11){
         return 0;
     }
 
     // D1 válido
-    for(int i=0, soma=0; i<9; i++){
+    soma = 0;
+
+    for(int i=0; i<9; i++){
         soma += ((*(pCPF+i)) - '0') * (10 - i);
     }
+
     resto = soma % 11;
+
     if(resto == 0 || resto == 1){
         D1 = 0;
     }
     else{
         D1 = 11 - resto;
     }
+
     if(D1 != (*(pCPF+9)) - '0'){
         return 0;
     }
 
     // D2 válido
-    for(int i=0, soma=0; i < 10; i++){
+    soma = 0;
+
+    for(int i=0; i<10; i++){
         soma += ((*(pCPF+i)) - '0') * (11 - i);
     }
+
     resto = soma % 11;
+
     if(resto == 0 || resto == 1){
-        resto = 0;
+        D2 = 0;
     }
     else{
         D2 = 11 - resto;
     }
+
     if(D2 != (*(pCPF+10)) - '0'){
         return 0;
     }
 
     // Verifica se não há outros CPFs iguais cadastrados
     for(int i=0; i<(banco_usuarios->total_usuarios); i++){
-        if(strcmp((pCPF), ((banco_usuarios->usuario+i)->cpf)) == 0){
+        if(strcmp(pCPF, (banco_usuarios->usuario+i)->cpf) == 0){
             return 0;
         }
     }
+
     return 1;
 }
 
