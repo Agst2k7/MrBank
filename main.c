@@ -48,15 +48,14 @@ int main(){
     init_movimentacoes();
     init_usuarios();
 
-    struct BANCO_CONTAS banco_contas= {0};
+    struct BANCO_CONTAS banco_contas;
+    Inicializar_Banco_Contas(&banco_contas);
 
-    struct BANCO_USUARIOS banco_usuarios = {0};
+    struct BANCO_USUARIOS banco_usuarios;
+    Inicializar_Banco_Usuarios(&banco_usuarios);
 
-    struct BANCO_MOVIMENTACOES banco_movimentacoes = {0};
-    
-    carregar_usuarios(&banco_usuarios);
-    carregar_contas(&banco_contas);
-    carregar_movimentacoes(&banco_movimentacoes);
+    struct BANCO_MOVIMENTACOES banco_movimentacoes;
+    Inicializar_Banco_Movimentacoes(&banco_movimentacoes);
     
     int logged = 0;
 
