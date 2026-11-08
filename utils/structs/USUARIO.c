@@ -46,88 +46,110 @@ int ValidarNomeUsuario(char* pNomeUsuario){
 }
 
 int ValidarCPF(const char *pCPF, const struct BANCO_USUARIOS* banco_usuarios){
+
     int digitos, digitos_iguais;
     int D1, D2;
     int soma=0, resto=0;
 
     // Tamanho e Composição CPF
-    for(int i=0, digitos=0; *(pCPF+i) != '\0'; i++){
+    digitos = 0;
+
+    for(int i=0; *(pCPF+i) != '\0'; i++){
         if((*(pCPF+i)) < '0' || (*(pCPF+i)) > '9'){
-        return 0;
+            return 0;
         }
         digitos++;
     }
+
     if(digitos != 11){
         return 0;
     }
 
     // Digitos iguais do CPF
-    for(int i=1, digitos_iguais=1; i<11; i++){
+    digitos_iguais = 1;
+
+    for(int i=1; i<11; i++){
         if((*(pCPF+i)) != (*(pCPF))){
             break;
         }
         digitos_iguais++;
     }
+
     if(digitos_iguais == 11){
         return 0;
     }
 
     // D1 válido
-    for(int i=0, soma=0; i<9; i++){
+    soma = 0;
+
+    for(int i=0; i<9; i++){
         soma += ((*(pCPF+i)) - '0') * (10 - i);
     }
+
     resto = soma % 11;
+
     if(resto == 0 || resto == 1){
         D1 = 0;
     }
     else{
         D1 = 11 - resto;
     }
+
     if(D1 != (*(pCPF+9)) - '0'){
         return 0;
     }
 
     // D2 válido
-    for(int i=0, soma=0; i < 10; i++){
+    soma = 0;
+
+    for(int i=0; i<10; i++){
         soma += ((*(pCPF+i)) - '0') * (11 - i);
     }
+
     resto = soma % 11;
+
     if(resto == 0 || resto == 1){
-        resto = 0;
+        D2 = 0;
     }
     else{
         D2 = 11 - resto;
     }
+
     if(D2 != (*(pCPF+10)) - '0'){
         return 0;
     }
 
     // Verifica se não há outros CPFs iguais cadastrados
     for(int i=0; i<(banco_usuarios->total_usuarios); i++){
-        if(strcmp((pCPF), ((banco_usuarios->usuario+i)->cpf)) == 0){
+        if(strcmp(pCPF, (banco_usuarios->usuario+i)->cpf) == 0){
             return 0;
         }
     }
+
     return 1;
 }
 
 int ValidarTelefone(const char *pTelefone, const struct BANCO_USUARIOS* banco_usuarios){
+
     int digitos;
 
     // Tamanho e Composição Telefone
-    for(int i=0, digitos=0; (*(pTelefone+i)) != '\0'; i++){
+    digitos = 0;
+
+    for(int i=0; (*(pTelefone+i)) != '\0'; i++){
         if((*(pTelefone+i)) < '0' || (*(pTelefone+i)) > '9'){
             return 0;
         }
         digitos++;
     }
+
     if(digitos != 11){
         return 0;
     }
 
     // Verifica se não há outros Telefones iguais cadastrados
     for(int i=0; i<(banco_usuarios->total_usuarios); i++){
-        if(strcmp((pTelefone), ((banco_usuarios->usuario+i)->telefone)) == 0){
+        if(strcmp(pTelefone, (banco_usuarios->usuario+i)->telefone) == 0){
             return 0;
         }
     }
@@ -404,19 +426,23 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
 
 
-void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CONTAS* banco_contas){
-    if((banco_usuarios->total_usuarios) == 0){
+void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios,const struct BANCO_CONTAS* banco_contas){
+
+    if(banco_usuarios->total_usuarios == 0){
         printf("\nNao ha usuarios registrados. Retornando...\n");
         return;
     }
+
     // Valida a leitura do ID desejado
     int ID_Desejado;
+
     while(1){
         printf("\nDigite o ID do USUARIO que deseja DELETAR (apenas numeros): ");
+
         int LeituraValida = scanf("%d", &ID_Desejado);
 
         if(LeituraValida != 1){
-            printf("\nErro! Digite apenas numeros.");
+            printf("\nErro! Digite apenas numeros.\n");
             limpabuffer();
         }
         else{
@@ -425,17 +451,27 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
     }
 
     int i = BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Desejado);
+
     if(i != -1){
+
         if(UsuarioTemConta(banco_contas, &ID_Desejado)){
             printf("Nao e permitido deletar USUARIOS com conta ativa.\nRetornando...\n");
             return;
         }
-        
+
         else{
-            printf("\n- Dados do Usuario de ID < %d > -\n", (banco_usuarios->usuario+i)->ID);
-            printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
-            printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
-            printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
+
+            printf("\n- Dados do Usuario de ID < %d > -\n",
+                   (banco_usuarios->usuario+i)->ID);
+
+            printf("Nome do Usuario: %s\n",
+                   (banco_usuarios->usuario+i)->nome);
+
+            printf("CPF do Usuario: %s\n",
+                   (banco_usuarios->usuario+i)->cpf);
+
+            printf("Telefone do Usuario: %s\n",
+                   (banco_usuarios->usuario+i)->telefone);
 
             if((banco_usuarios->usuario+i)->isAdmin == 0){
                 printf("Tipo de Usuario: Cliente\n");
@@ -445,26 +481,33 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
             }
 
             printf("\nTEM CERTEZA QUE DESEJA DELETAR ESSE USUARIO?\n");
-            printf("(1) - Sim; deletar e sair || (*) - Nao; cancelar e sair (Digite outra opcao)\nDigite a opcao desejada: ");
-            int opcao;
-            scanf("%d", &opcao);
+            printf("(1) - Sim; deletar || (*) - Nao; cancelar\n");
+            printf("Digite a opcao desejada: ");
+
+            int opcao = 0;
+
+            if(scanf("%d", &opcao) != 1){
+                limpabuffer();
+                printf("\nEntrada invalida. Acao cancelada.\n");
+                return;
+            }
+
             if(opcao == 1){
-                for(int j=i; j<((banco_usuarios->total_usuarios) - 1); j++){
-                    *(banco_usuarios->usuario+j) = *(banco_usuarios->usuario+j+1);
+
+                for(int j=i; j<(banco_usuarios->total_usuarios - 1); j++){
+                    *(banco_usuarios->usuario+j) =
+                    *(banco_usuarios->usuario+j+1);
                 }
-                if((banco_usuarios->total_usuarios) > 0){
-                    (banco_usuarios->total_usuarios)--;
-                }
+
+                banco_usuarios->total_usuarios--;
 
                 printf("Usuario deletado. Saindo...\n");
             }
             else{
                 printf("\nAcao cancelada. Saindo...\n");
             }
-            
         }
     }
-
     else{
         printf("\nUsuario nao encontrado. Retornando...\n");
         return;
