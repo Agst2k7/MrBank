@@ -130,22 +130,26 @@ int ValidarCPF(const char *pCPF, const struct BANCO_USUARIOS* banco_usuarios){
 }
 
 int ValidarTelefone(const char *pTelefone, const struct BANCO_USUARIOS* banco_usuarios){
+
     int digitos;
 
     // Tamanho e Composição Telefone
-    for(int i=0, digitos=0; (*(pTelefone+i)) != '\0'; i++){
+    digitos = 0;
+
+    for(int i=0; (*(pTelefone+i)) != '\0'; i++){
         if((*(pTelefone+i)) < '0' || (*(pTelefone+i)) > '9'){
             return 0;
         }
         digitos++;
     }
+
     if(digitos != 11){
         return 0;
     }
 
     // Verifica se não há outros Telefones iguais cadastrados
     for(int i=0; i<(banco_usuarios->total_usuarios); i++){
-        if(strcmp((pTelefone), ((banco_usuarios->usuario+i)->telefone)) == 0){
+        if(strcmp(pTelefone, (banco_usuarios->usuario+i)->telefone) == 0){
             return 0;
         }
     }
