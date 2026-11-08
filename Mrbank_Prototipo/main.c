@@ -58,7 +58,8 @@ int main(){
             MostrarContas(&banco_contas);
             break;
             
-            default: break;
+            default:
+            break;
         }
         
     } while(opcao != 0);
