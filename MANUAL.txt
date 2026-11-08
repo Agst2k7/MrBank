@@ -1,0 +1,3 @@
+Para fazer login utilize o gerente padrão:
+usuário: admin
+senha: admin

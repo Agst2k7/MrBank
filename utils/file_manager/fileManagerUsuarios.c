@@ -12,6 +12,8 @@ int init_usuarios(void){
 
     stringToSHA256(temp1, temp2);
     strcpy(user.hash_senha, temp2);
+    strcpy(user.telefone, "00000000000");
+    strcpy(user.cpf, "00000000000");
 
     FILE *file = fopen("./data/USUARIOS.dat", "wb");
 
@@ -30,6 +32,7 @@ int init_usuarios(void){
     user2.ID = 2;
     user2.isAdmin = 0;
     strcpy(user2.telefone, "553440028922");
+    strcpy(user2.cpf, "17621647019");
 
     if(fwrite(&user2, sizeof(user2), 1, file) != 1){
         fclose(file);
@@ -42,6 +45,7 @@ int init_usuarios(void){
     user3.ID = 3;
     user3.isAdmin = 0;
     strcpy(user3.telefone, "553467676767");
+    strcpy(user3.cpf, "51427771073");
 
     if(fwrite(&user3, sizeof(user3), 1, file) != 1){
         fclose(file);
@@ -53,7 +57,7 @@ int init_usuarios(void){
     strcpy(user4.nome, "Isaac Newton");
     user4.ID = 4;
     user4.isAdmin = 0;
-    strcpy(user4.cpf, "12112813617");
+    strcpy(user4.cpf, "44055591047");
     strcpy(user4.telefone, "551250502020");
 
     if(fwrite(&user4, sizeof(user4), 1, file) != 1){
