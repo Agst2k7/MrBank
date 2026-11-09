@@ -1,5 +1,5 @@
-#include "MOVIMENTACAO.h"
-#include "../utilitades/UTILIDADES.h"
+#include "movimentacao.h"
+#include "../utilidades/utilidades.h"
 #include <stdio.h>
 #include <math.h>
 

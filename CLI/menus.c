@@ -1,28 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "utilidades.h"
-
-#define GREEN   "\033[32m"
-#define RED     "\033[31m"
-#define YELLOW  "\033[33m"
-#define BLUE    "\033[34m"
-#define RESET   "\033[0m"
-
-void printLogo(){
-    printf(GREEN);
-    printf(" __       __            _______                       __       \n");
-    printf("/  \\     /  |          /       \\                     /  |      \n");
-    printf("$$  \\   /$$ |  ______  $$$$$$$  |  ______   _______  $$ |   __ \n");
-    printf("$$$  \\ /$$$ | /      \\ $$ |__$$ | /      \\ /       \\ $$ |  /  |\n");
-    printf("$$$$  /$$$$ |/$$$$$$  |$$    $$<  $$$$$$  |$$$$$$$  |$$ |_/$$/ \n");
-    printf("$$ $$ $$/$$ |$$ |  $$/ $$$$$$$  | /    $$ |$$ |  $$ |$$   $$<  \n");
-    printf("$$ |$$$/ $$ |$$ |      $$ |__$$ |/$$$$$$$ |$$ |  $$ |$$$$$$  \\ \n");
-    printf("$$ | $/  $$ |$$ |      $$    $$/ $$    $$ |$$ |  $$ |$$ | $$  |\n");
-    printf("$$/      $$/ $$/       $$$$$$$/   $$$$$$$/ $$/   $$/ $$/   $$/ \n");
-    printf("                                                               \n");
-    printf("                                                               \n");
-    printf(RESET);
-}
+#include "../utils/utilidades/utilidades.h"
+#include "CLI.h"
 
 void Login(int* popcao){
     limpatela();
