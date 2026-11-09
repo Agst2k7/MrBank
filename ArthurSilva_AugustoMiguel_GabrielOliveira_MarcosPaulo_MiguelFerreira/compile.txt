@@ -1,8 +1,0 @@
-gcc main.c \
-./CLI/CLI.c \
-./CLI/menus.c \
-./utils/utilidades/utilidades.c \
-./utils/structs/usuario.c \
-./utils/structs/conta.c \
-./utils/structs/movimentacao.c \
--oMrBank -lm
