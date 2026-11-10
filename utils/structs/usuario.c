@@ -132,7 +132,7 @@ int ValidarTelefone(const char *pTelefone, const struct BANCO_USUARIOS* banco_us
 
     // Verifica se não há outros Telefones iguais cadastrados
     for(int i=0; i<(banco_usuarios->total_usuarios); i++){
-        if(strcmp((pTelefone), ((banco_usuarios->usuario+i)->telefone)) == 0){
+        if(strcmp(pTelefone, (banco_usuarios->usuario+i)->telefone) == 0){
             return 0;
         }
     }
@@ -360,37 +360,41 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     case 2:
                     // Valida o CPF
                     char cpf_antigo[12];
+                    char cpf_temp[12];
                     strcpy(cpf_antigo, (banco_usuarios->usuario+i)->cpf);
                     while(1){
                         printf("Digite o novo CPF do usuario (apenas numeros): ");
                         limpabuffer();
-                        scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
+                        scanf(" %11s", cpf_temp);
                         limpatela();
-                        if((ValidarCPF((banco_usuarios->usuario+i)->cpf, banco_usuarios)) || (strcmp(cpf_antigo, (banco_usuarios->usuario+i)->cpf)) == 0){
+                        if((ValidarCPF(cpf_temp, banco_usuarios)) || ((strcmp(cpf_antigo, cpf_temp)) == 0)){
                             break;
                         }
                         else{
                             printf("CPF invalido! Digite novamente seguindo as normas exigidas.\n");
                         }
                     }
+                    strcpy((banco_usuarios->usuario+i)->cpf, cpf_temp);
                     break;
 
                     case 3:
                     // Valida o Telefone
                     char telefone_antigo[12];
+                    char telefone_temp[12];
                     strcpy(telefone_antigo, (banco_usuarios->usuario+i)->telefone);
                     while(1){
                         printf("Digite o novo telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
                         limpabuffer();
-                        scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
+                        scanf(" %11s", telefone_temp);
                         limpatela();
-                        if((ValidarTelefone((banco_usuarios->usuario+i)->telefone, banco_usuarios)) || (strcmp(telefone_antigo, (banco_usuarios->usuario+i)->telefone)) == 0){
+                        if((ValidarTelefone(telefone_temp, banco_usuarios)) || ((strcmp(telefone_antigo, telefone_temp) == 0))){
                             break;
                         }
                         else{
                             printf("Telefone invalido! Digite novamente seguindo as normas exigidas.\n");
                         }
                     }
+                    strcpy((banco_usuarios->usuario+i)->telefone, telefone_temp);
                     break;
 
                     case 4:
