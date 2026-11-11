@@ -6,6 +6,7 @@
 #include "movimentacao.h"
 #include "conta.h"
 #include "usuario.h"
+#include "../encrypt/encryption.h"
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
@@ -223,9 +224,12 @@ void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
 
     // Cadastro senha caso usuario = gerente
     if((usuario_atual->isAdmin) == 1){
+        char temp[999];
         limpabuffer();
         printf("Digite a senha do gerente: ");
-        scanf(" %999s", usuario_atual->hash_senha);
+        scanf(" %999s", temp);
+        generateSalt(usuario_atual->hash_pwd.salt);
+        stringToSHA256_SALT(temp, usuario_atual->hash_pwd.salt, usuario_atual->hash_pwd.hash);
     }
 
     usuario_atual->ID = banco_usuarios->ID_atual_usuarios;
@@ -445,9 +449,12 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
                     // Cadastro senha caso usuario = gerente
                     if((usuario_escolhido->isAdmin) == 1 && isAdmin_antigo != (usuario_escolhido->isAdmin)){
-                        limpabuffer();
-                        printf("Digite a senha do gerente: ");
-                        scanf(" %999s", usuario_escolhido->hash_senha);
+                        char temp[999];
+                    limpabuffer();
+                    printf("Digite a senha do gerente: ");
+                    scanf(" %999s", temp);
+                    generateSalt(usuario_escolhido->hash_pwd.salt);
+                    stringToSHA256_SALT(temp, usuario_escolhido->hash_pwd.salt, usuario_escolhido->hash_pwd.hash);
                     }
                     break;
 

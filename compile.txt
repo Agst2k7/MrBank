@@ -5,4 +5,6 @@ gcc main.c \
 ./utils/structs/usuario.c \
 ./utils/structs/conta.c \
 ./utils/structs/movimentacao.c \
+./utils/encrypt/encryption.c \
+./utils/encrypt/sha256.c \
 -oMrBank -lm

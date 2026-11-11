@@ -1,6 +1,8 @@
 #ifndef USUARIO_H
 #define USUARIO_H
 
+#include "../encrypt/hash.h"
+
 struct BANCO_CONTAS;
 
 struct USUARIO{
@@ -10,7 +12,7 @@ struct USUARIO{
     char telefone[12];
 
     short int isAdmin;
-    unsigned char hash_senha[65];
+    struct Hash hash_pwd;
 };
 
 struct BANCO_USUARIOS{
