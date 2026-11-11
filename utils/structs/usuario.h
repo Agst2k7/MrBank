@@ -1,8 +1,6 @@
 #ifndef USUARIO_H
 #define USUARIO_H
 
-#define MAX_USUARIOS 5
-
 struct BANCO_CONTAS;
 
 struct USUARIO{
@@ -16,9 +14,10 @@ struct USUARIO{
 };
 
 struct BANCO_USUARIOS{
-    struct USUARIO usuario[MAX_USUARIOS];
+    struct USUARIO* usuario;
     int total_usuarios;
     int ID_atual_usuarios;
+    unsigned int tamanho_vetor;
 };
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios);

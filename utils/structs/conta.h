@@ -1,8 +1,6 @@
 #ifndef CONTA_H
 #define CONTA_H
 
-#define MAX_CONTAS 5
-
 struct BANCO_USUARIOS;
 struct BANCO_MOVIMENTACOES;
 
@@ -20,9 +18,10 @@ struct CONTA{
 };
 
 struct BANCO_CONTAS{
-    struct CONTA contas[MAX_CONTAS];
+    struct CONTA* contas;
     int total_contas;
     int ID_atual_contas;
+    unsigned int tamanho_vetor;
 };
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas);

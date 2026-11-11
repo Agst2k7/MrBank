@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <math.h>
+#include <stdlib.h>
 #include "../utilidades/utilidades.h"
 #include "usuario.h"
 #include "movimentacao.h"
@@ -9,6 +10,19 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
     if(banco_contas != NULL){
         banco_contas->total_contas = 0;
         banco_contas->ID_atual_contas = 1;
+
+        banco_contas->tamanho_vetor = (banco_contas->total_contas) + 5;
+
+        struct CONTA* ponteiro_temp = (struct CONTA*) malloc((banco_contas->tamanho_vetor) * sizeof(struct CONTA));
+
+        if(ponteiro_temp == NULL){
+            limpatela();
+            printf("ERRO! NAO FOI POSSIVEL ALOCAR MEMORIA PARA CONTAS!\n");
+            exit(1);
+        }
+        else{
+            banco_contas->contas = ponteiro_temp;
+        }
     }
 
     return;
@@ -41,90 +55,95 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
         aperteENTER();
         return;
     }
-    // Verifica se há espaço no vetor
-    if((banco_contas->total_contas) < MAX_CONTAS){
-        // Define a posição atual do vetor
-        int i = (banco_contas->total_contas);
+    // Define a posição atual do vetor
+    int i = (banco_contas->total_contas);
+    struct CONTA* conta_atual = (banco_contas->contas+i);
 
-        // Valida a leitura do ID do usuario titular da conta e atribui no final
-        limpabuffer();
-        int ID_Usuario_temp;
-        while(1){
-            printf("Digite o ID do titular da conta (apenas numeros): ");
-            int LeituraValida = scanf("%d", &ID_Usuario_temp);
-            limpatela();
-
-            if(LeituraValida != 1){
-                printf("ID invalido! Digite apenas numeros.\n");
-                limpabuffer();
-            }
-            else if(BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Usuario_temp) == -1){
-                printf("Usuario inexistente! Digite novamente.\n");
-                limpabuffer();
-            }
-            else{
-                break;
-            }
-        }
-        (banco_contas->contas+i)->ID_Usuario = ID_Usuario_temp;
-
-        // Valida a leitura do tipo da conta e atribui no final, convertendo o int para enum
-        limpabuffer();
-        int tipo_conta_temp;
-        while(1){
-            printf("Tipos de conta disponiveis:\n(1) = CORRENTE || (2) = POUPANÇA || (3) = MISTA\nDigite o tipo de conta (apenas numeros): ");
-            int LeituraValida = scanf("%d", &tipo_conta_temp);
-            limpatela();
-
-            if(LeituraValida != 1){
-                printf("Erro! Digite apenas numeros.\n");
-                limpabuffer();
-            }
-            else if(tipo_conta_temp < 1 || tipo_conta_temp > 3){
-                printf("Opcao indisponivel. Digite novamente.\n");
-                limpabuffer();
-            }
-            else{
-                break;
-            }
-        }
-        (banco_contas->contas+i)->tipo_conta = (TIPO_CONTA)tipo_conta_temp;
-
-        // Valida a leitura do saldo da conta e atribui no final, convertendo de reais para centavos (para minimizar erros)
-        limpabuffer();
-        double saldo_temp;
-        while(1){
-            printf("Digite o saldo da conta (no formato RR.CC): ");
-            int LeituraValida = scanf("%lf", &saldo_temp);
-            limpatela();
-
-            if(LeituraValida != 1){
-                printf("Erro! Digite apenas numeros.\n");
-                limpabuffer();
-            }
-            else if(saldo_temp < 0.0){
-                printf("Erro! Nao aceitamos saldo negativo. Digite novamente.\n");
-                limpabuffer();
-            }
-            else{
-                break;
-            }
-        }
-        (banco_contas->contas+i)->saldo = (long long int) (round(saldo_temp * 100.00));
-
-        // Atribui o ID atual e o incrementa
-        (banco_contas->contas+i)->ID_Conta = banco_contas->ID_atual_contas;
-        (banco_contas->ID_atual_contas)++;
-
-        // Incrementa o total de contas cadastradas
-        (banco_contas->total_contas)++;
-
-    }
-    
-    else{
+    // Valida a leitura do ID do usuario titular da conta e atribui no final
+    limpabuffer();
+    int ID_Usuario_temp;
+    while(1){
+        printf("Digite o ID do titular da conta (apenas numeros): ");
+        int LeituraValida = scanf("%d", &ID_Usuario_temp);
         limpatela();
-        printf("Maximo de contas atingido!");
-        aperteENTER();
+
+        if(LeituraValida != 1){
+            printf("ID invalido! Digite apenas numeros.\n");
+            limpabuffer();
+        }
+        else if(BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Usuario_temp) == -1){
+            printf("Usuario inexistente! Digite novamente.\n");
+            limpabuffer();
+        }
+        else{
+            break;
+        }
+    }
+    conta_atual->ID_Usuario = ID_Usuario_temp;
+
+    // Valida a leitura do tipo da conta e atribui no final, convertendo o int para enum
+    limpabuffer();
+    int tipo_conta_temp;
+    while(1){
+        printf("Tipos de conta disponiveis:\n(1) = CORRENTE || (2) = POUPANÇA || (3) = MISTA\nDigite o tipo de conta (apenas numeros): ");
+        int LeituraValida = scanf("%d", &tipo_conta_temp);
+        limpatela();
+
+        if(LeituraValida != 1){
+            printf("Erro! Digite apenas numeros.\n");
+            limpabuffer();
+        }
+        else if(tipo_conta_temp < 1 || tipo_conta_temp > 3){
+            printf("Opcao indisponivel. Digite novamente.\n");
+            limpabuffer();
+        }
+        else{
+            break;
+        }
+    }
+    conta_atual->tipo_conta = (TIPO_CONTA)tipo_conta_temp;
+
+    // Valida a leitura do saldo da conta e atribui no final, convertendo de reais para centavos (para minimizar erros)
+    limpabuffer();
+    double saldo_temp;
+    while(1){
+        printf("Digite o saldo da conta (no formato RR.CC): ");
+        int LeituraValida = scanf("%lf", &saldo_temp);
+        limpatela();
+
+        if(LeituraValida != 1){
+            printf("Erro! Digite apenas numeros.\n");
+            limpabuffer();
+        }
+        else if(saldo_temp < 0.0){
+            printf("Erro! Nao aceitamos saldo negativo. Digite novamente.\n");
+            limpabuffer();
+        }
+        else{
+            break;
+        }
+    }
+    conta_atual->saldo = (long long int) (round(saldo_temp * 100.00));
+
+    // Atribui o ID atual e o incrementa
+    conta_atual->ID_Conta = banco_contas->ID_atual_contas;
+    (banco_contas->ID_atual_contas)++;
+
+    // Incrementa o total de contas cadastradas
+    (banco_contas->total_contas)++;
+
+    if((banco_contas->total_contas) == (banco_contas->tamanho_vetor)){
+        struct CONTA* ponteiro_temp = (struct CONTA*) realloc(banco_contas->contas, ((banco_contas->tamanho_vetor)+5) * sizeof(struct CONTA));
+
+        if(ponteiro_temp == NULL){
+            limpatela();
+            printf("ERRO! NAO FOI POSSIVEL AUMENTAR O NUMERO DE CONTAS!\n");
+            exit(2);
+        }
+        else{
+            banco_contas->contas = ponteiro_temp;
+            banco_contas->tamanho_vetor += 5;
+        }
     }
 
     limpatela();
@@ -160,15 +179,18 @@ void ConsultarConta(struct BANCO_CONTAS* banco_contas){
     int i = BuscaIndiceContaPorID(banco_contas, &ID_Desejado);
     if(i != -1){
         limpatela();
-        printf("ID da Conta: %d\n", (banco_contas->contas+i)->ID_Conta);
-        printf("ID do Titular da Conta: %d\n", (banco_contas->contas+i)->ID_Usuario);
-        switch((banco_contas->contas+i)->tipo_conta){
+
+        const struct CONTA* conta_escolhida = (banco_contas->contas+i);
+
+        printf("ID da Conta: %d\n", conta_escolhida->ID_Conta);
+        printf("ID do Titular da Conta: %d\n", conta_escolhida->ID_Usuario);
+        switch(conta_escolhida->tipo_conta){
             case CORRENTE: printf("Tipo de Conta: CORRENTE\n"); break;
             case POUPANÇA: printf("Tipo de Conta: POUPANÇA\n"); break;
             case MISTA: printf("Tipo de Conta: MISTA\n"); break;
         }
-        long long int reais = ((banco_contas->contas+i)->saldo)/100;
-        long long int centavos = ((banco_contas->contas+i)->saldo)%100;
+        long long int reais = (conta_escolhida->saldo)/100;
+        long long int centavos = (conta_escolhida->saldo)%100;
         printf("Saldo da Conta: R$%lld.%02lld\n", reais, centavos);
 
         aperteENTER();
@@ -219,18 +241,19 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
 
         else{
             int opcao;
+            struct CONTA* conta_escolhida = (banco_contas->contas+i);
             do{
                 limpatela();
                 limpabuffer();
-                printf("Dados da Conta de ID < %d > -\n", (banco_contas->contas+i)->ID_Conta);
-                printf("ID do Titular da Conta: %d\n", (banco_contas->contas+i)->ID_Usuario);
-                switch((banco_contas->contas+i)->tipo_conta){
+                printf("Dados da Conta de ID < %d > -\n", conta_escolhida->ID_Conta);
+                printf("ID do Titular da Conta: %d\n", conta_escolhida->ID_Usuario);
+                switch(conta_escolhida->tipo_conta){
                     case CORRENTE: printf("Tipo de Conta: CORRENTE\n"); break;
                     case POUPANÇA: printf("Tipo de Conta: POUPANÇA\n"); break;
                     case MISTA: printf("Tipo de Conta: MISTA\n"); break;
                 }
-                long long int reais = ((banco_contas->contas+i)->saldo)/100;
-                long long int centavos = ((banco_contas->contas+i)->saldo)%100;
+                long long int reais = (conta_escolhida->saldo)/100;
+                long long int centavos = (conta_escolhida->saldo)%100;
                 printf("Saldo da Conta: R$%lld.%02lld\n", reais, centavos);
 
                 printf("\nCampos disponiveis para alteracao:\n");
@@ -264,7 +287,7 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                             break;
                         }
                     }
-                    (banco_contas->contas+i)->ID_Usuario = ID_Usuario_temp;
+                    conta_escolhida->ID_Usuario = ID_Usuario_temp;
                     break;
 
                     case 2:
@@ -288,7 +311,7 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                             break;
                         }
                     }
-                    (banco_contas->contas+i)->tipo_conta = (TIPO_CONTA)tipo_conta_temp;
+                    conta_escolhida->tipo_conta = (TIPO_CONTA)tipo_conta_temp;
                     break;
 
                     case 3:
@@ -312,7 +335,7 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                             break;
                         }
                     }
-                    (banco_contas->contas+i)->saldo = (long long int) (round(saldo_temp * 100.00));
+                    conta_escolhida->saldo = (long long int) (round(saldo_temp * 100.00));
                     break;
 
                     default:
@@ -371,15 +394,18 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
         else{
             limpatela();
             limpabuffer();
-            printf("Dados da Conta de ID < %d > -\n", (banco_contas->contas+i)->ID_Conta);
-            printf("ID do Titular da Conta: %d\n", (banco_contas->contas+i)->ID_Usuario);
-            switch((banco_contas->contas+i)->tipo_conta){
+
+            struct CONTA* conta_escolhida = (banco_contas->contas+i);
+
+            printf("Dados da Conta de ID < %d > -\n", conta_escolhida->ID_Conta);
+            printf("ID do Titular da Conta: %d\n", conta_escolhida->ID_Usuario);
+            switch(conta_escolhida->tipo_conta){
                 case CORRENTE: printf("Tipo de Conta: CORRENTE\n"); break;
                 case POUPANÇA: printf("Tipo de Conta: POUPANÇA\n"); break;
                 case MISTA: printf("Tipo de Conta: MISTA\n"); break;
             }
-            long long int reais = ((banco_contas->contas+i)->saldo)/100;
-            long long int centavos = ((banco_contas->contas+i)->saldo)%100;
+            long long int reais = (conta_escolhida->saldo)/100;
+            long long int centavos = (conta_escolhida->saldo)%100;
             printf("Saldo da Conta: R$%lld.%02lld\n", reais, centavos);
 
             printf("\nTEM CERTEZA QUE DESEJA DELETAR ESSA CONTA?\n");
@@ -393,6 +419,21 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                 }
                 if((banco_contas->total_contas) > 0){
                     (banco_contas->total_contas)--;
+                }
+
+                int espacos_vazios = ((banco_contas->tamanho_vetor) - (banco_contas->total_contas));
+                if(espacos_vazios > 5){
+                    struct CONTA* ponteiro_temp = (struct CONTA*) realloc(banco_contas->contas, ((banco_contas->total_contas)+5) * sizeof(struct CONTA));
+
+                    if(ponteiro_temp == NULL){
+                        limpatela();
+                        printf("ERRO! NAO FOI POSSIVEL DELETAR A CONTA!\n");
+                        exit(3);
+                    }
+                    else{
+                        banco_contas->contas = ponteiro_temp;
+                        banco_contas->tamanho_vetor = ((banco_contas->total_contas) + 5);
+                    }
                 }
 
                 printf("Conta deletada.");
@@ -419,17 +460,19 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
 void MostrarContas(const struct BANCO_CONTAS* banco_contas){
     limpatela();
     if((banco_contas->total_contas) > 0){
+        const struct CONTA* conta_atual = (banco_contas->contas);
+
         for(int i=0; i<(banco_contas->total_contas); i++){
-            printf("ID da Conta: %d\n", (banco_contas->contas+i)->ID_Conta);
-            printf("ID do Titular da Conta: %d\n", (banco_contas->contas+i)->ID_Usuario);
-            switch((banco_contas->contas+i)->tipo_conta){
+            printf("ID da Conta: %d\n", (conta_atual+i)->ID_Conta);
+            printf("ID do Titular da Conta: %d\n", (conta_atual+i)->ID_Usuario);
+            switch((conta_atual+i)->tipo_conta){
                 case CORRENTE: printf("Tipo de Conta: CORRENTE\n"); break;
                 case POUPANÇA: printf("Tipo de Conta: POUPANÇA\n"); break;
                 case MISTA: printf("Tipo de Conta: MISTA\n"); break;
             }
-            long long int reais = ((banco_contas->contas+i)->saldo)/100;
-            long long int centavos = ((banco_contas->contas+i)->saldo)%100;
-            printf("Saldo da Conta: R$ %lld.%02lld\n", reais, centavos);
+            long long int reais = ((conta_atual+i)->saldo)/100;
+            long long int centavos = ((conta_atual+i)->saldo)%100;
+            printf("Saldo da Conta: R$ %lld.%02lld\n\n", reais, centavos);
         }
 
         aperteENTER();

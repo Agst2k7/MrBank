@@ -11,6 +11,19 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
         banco_usuarios->total_usuarios = 0;
         banco_usuarios->ID_atual_usuarios = 1;
+
+        banco_usuarios->tamanho_vetor = (banco_usuarios->total_usuarios) + 5;
+
+        struct USUARIO* ponteiro_temp = (struct USUARIO*) malloc((banco_usuarios->tamanho_vetor) * sizeof(struct USUARIO));
+
+        if(ponteiro_temp == NULL){
+            limpatela();
+            printf("ERRO! NAO FOI POSSIVEL ALOCAR MEMORIA PARA USUARIOS!\n");
+            exit(1);
+        }
+        else{
+            banco_usuarios->usuario = ponteiro_temp;
+        }
     }
 
     return;
@@ -142,89 +155,96 @@ int ValidarTelefone(const char *pTelefone, const struct BANCO_USUARIOS* banco_us
 
 void CadastrarUsuario(struct BANCO_USUARIOS* banco_usuarios){
     limpatela();
-    if((banco_usuarios->total_usuarios) < MAX_USUARIOS){
-        int i = (banco_usuarios->total_usuarios);
+    int i = (banco_usuarios->total_usuarios);
+    struct USUARIO* usuario_atual = (banco_usuarios->usuario+i);
 
-        // Valida o Nome
-        while(1){
-            limpabuffer();
-            printf("Digite o nome do usuario (sem acentos e numeros): ");
-            scanf(" %255[^\n]", (banco_usuarios->usuario+i)->nome);
-            limpatela();
-            if(ValidarNomeUsuario((banco_usuarios->usuario+i)->nome)){
-                break;
-            }
-            else{
-                printf("Nome invalido! Digite novamente seguindo as normas exigidas.\n");
-            }
-        }
-
-        // Valida o CPF
-        while(1){
-            limpabuffer();
-            printf("Digite o CPF do usuario (apenas numeros): ");
-            scanf(" %11s", (banco_usuarios->usuario+i)->cpf);
-            limpatela();
-            if(ValidarCPF((banco_usuarios->usuario+i)->cpf, banco_usuarios)){
-                break;
-            }
-            else{
-                printf("CPF invalido! Digite novamente seguindo as normas exigidas.\n");
-            }
-        }
-
-        // Valida o Telefone
-        while(1){
-            limpabuffer();
-            printf("Digite o telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
-            scanf(" %11s", (banco_usuarios->usuario+i)->telefone);
-            limpatela();
-            if(ValidarTelefone((banco_usuarios->usuario+i)->telefone, banco_usuarios)){
-                break;
-            }
-            else{
-                printf("Telefone invalido! Digite novamente seguindo as normas exigidas.\n");
-            }
-        }
-
-        // Valida o isAdmin
+    // Valida o Nome
+    while(1){
         limpabuffer();
-        short int isAdmin_temp;
-        while(1){
-            printf("Tipo de usuario:\n(0) - Cliente || (1) - Gerente\nDigite o tipo de usuario: ");
-            int LeituraValida = scanf("%hd", &isAdmin_temp);
-            limpatela();
-            if(LeituraValida != 1){
-                printf("Erro! Digite apenas numeros.\n");
-                limpabuffer();
-            }
-            else if(isAdmin_temp != 0 && isAdmin_temp != 1){
-                printf("Tipo inexistente! Digite novamente.\n");
-                limpabuffer();
-            }
-            else{
-                break;
-            }
-        }
-        ((banco_usuarios->usuario+i)->isAdmin) = isAdmin_temp;
-
-        // Cadastro senha caso usuario = gerente
-        if(((banco_usuarios->usuario+i)->isAdmin) == 1){
-            limpabuffer();
-            printf("Digite a senha do gerente: ");
-            scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
-        }
-
-        (banco_usuarios->usuario+i)->ID = banco_usuarios->ID_atual_usuarios;
-        (banco_usuarios->ID_atual_usuarios)++;
-
-        (banco_usuarios->total_usuarios)++;
-    }
-    
-    else{
+        printf("Digite o nome do usuario (sem acentos e numeros): ");
+        scanf(" %255[^\n]", usuario_atual->nome);
         limpatela();
-        printf("Maximo de usuarios atingido!");
-        aperteENTER();
+        if(ValidarNomeUsuario(usuario_atual->nome)){
+            break;
+        }
+        else{
+            printf("Nome invalido! Digite novamente seguindo as normas exigidas.\n");
+        }
+    }
+
+    // Valida o CPF
+    while(1){
+        limpabuffer();
+        printf("Digite o CPF do usuario (apenas numeros): ");
+        scanf(" %11s", usuario_atual->cpf);
+        limpatela();
+        if(ValidarCPF(usuario_atual->cpf, banco_usuarios)){
+            break;
+        }
+        else{
+            printf("CPF invalido! Digite novamente seguindo as normas exigidas.\n");
+        }
+    }
+
+    // Valida o Telefone
+    while(1){
+        limpabuffer();
+        printf("Digite o telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
+        scanf(" %11s", usuario_atual->telefone);
+        limpatela();
+        if(ValidarTelefone(usuario_atual->telefone, banco_usuarios)){
+            break;
+        }
+        else{
+            printf("Telefone invalido! Digite novamente seguindo as normas exigidas.\n");
+        }
+    }
+
+    // Valida o isAdmin
+    limpabuffer();
+    short int isAdmin_temp;
+    while(1){
+        printf("Tipo de usuario:\n(0) - Cliente || (1) - Gerente\nDigite o tipo de usuario: ");
+        int LeituraValida = scanf("%hd", &isAdmin_temp);
+        limpatela();
+        if(LeituraValida != 1){
+            printf("Erro! Digite apenas numeros.\n");
+            limpabuffer();
+        }
+        else if(isAdmin_temp != 0 && isAdmin_temp != 1){
+            printf("Tipo inexistente! Digite novamente.\n");
+            limpabuffer();
+        }
+        else{
+            break;
+        }
+    }
+    (usuario_atual->isAdmin) = isAdmin_temp;
+
+    // Cadastro senha caso usuario = gerente
+    if((usuario_atual->isAdmin) == 1){
+        limpabuffer();
+        printf("Digite a senha do gerente: ");
+        scanf(" %999s", usuario_atual->hash_senha);
+    }
+
+    usuario_atual->ID = banco_usuarios->ID_atual_usuarios;
+    (banco_usuarios->ID_atual_usuarios)++;
+
+    (banco_usuarios->total_usuarios)++;
+
+    if((banco_usuarios->total_usuarios) == (banco_usuarios->tamanho_vetor)){
+        struct USUARIO* ponteiro_temp = (struct USUARIO*) realloc(banco_usuarios->usuario, ((banco_usuarios->tamanho_vetor)+5) * sizeof(struct USUARIO));
+
+        if(ponteiro_temp == NULL){
+            limpatela();
+            printf("ERRO! NAO FOI POSSIVEL AUMENTAR O NUMERO DE USUARIOS!\n");
+            exit(2);
+        }
+        else{
+            banco_usuarios->usuario = ponteiro_temp;
+            banco_usuarios->tamanho_vetor += 5;
+        }
     }
 
     limpatela();
@@ -259,12 +279,14 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
     int i = BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Desejado);
 
     if(i != -1){
-        printf("ID do Usuario: %d\n", (banco_usuarios->usuario+i)->ID);
-        printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
-        printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
-        printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
+        const struct USUARIO* usuario_escolhido = (banco_usuarios->usuario+i);
 
-        if((banco_usuarios->usuario+i)->isAdmin == 0){
+        printf("ID do Usuario: %d\n", usuario_escolhido->ID);
+        printf("Nome do Usuario: %s\n", usuario_escolhido->nome);
+        printf("CPF do Usuario: %s\n", usuario_escolhido->cpf);
+        printf("Telefone do Usuario: %s\n", usuario_escolhido->telefone);
+
+        if(usuario_escolhido->isAdmin == 0){
             printf("Tipo de Usuario: Cliente\n");
         }
         else{
@@ -317,15 +339,16 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
         }
         else{
             int opcao;
+            struct USUARIO* usuario_escolhido = (banco_usuarios->usuario+i);
             do{
                 limpatela();
                 limpabuffer();
-                printf("Dados atuais do Usuario de ID < %d >:\n", (banco_usuarios->usuario+i)->ID);
-                printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
-                printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
-                printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
+                printf("Dados atuais do Usuario de ID < %d >:\n", usuario_escolhido->ID);
+                printf("Nome do Usuario: %s\n", usuario_escolhido->nome);
+                printf("CPF do Usuario: %s\n", usuario_escolhido->cpf);
+                printf("Telefone do Usuario: %s\n", usuario_escolhido->telefone);
 
-                if((banco_usuarios->usuario+i)->isAdmin == 0){
+                if(usuario_escolhido->isAdmin == 0){
                     printf("Tipo de Usuario: Cliente\n");
                 }
                 else{
@@ -346,9 +369,9 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     while(1){
                         printf("Digite o novo nome do usuario (sem acentos e numeros): ");
                         limpabuffer();
-                        scanf(" %255[^\n]", (banco_usuarios->usuario+i)->nome);
+                        scanf(" %255[^\n]", usuario_escolhido->nome);
                         limpatela();
-                        if(ValidarNomeUsuario((banco_usuarios->usuario+i)->nome)){
+                        if(ValidarNomeUsuario(usuario_escolhido->nome)){
                             break;
                         }
                         else{
@@ -361,7 +384,7 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                     // Valida o CPF
                     char cpf_antigo[12];
                     char cpf_temp[12];
-                    strcpy(cpf_antigo, (banco_usuarios->usuario+i)->cpf);
+                    strcpy(cpf_antigo, usuario_escolhido->cpf);
                     while(1){
                         printf("Digite o novo CPF do usuario (apenas numeros): ");
                         limpabuffer();
@@ -374,14 +397,14 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                             printf("CPF invalido! Digite novamente seguindo as normas exigidas.\n");
                         }
                     }
-                    strcpy((banco_usuarios->usuario+i)->cpf, cpf_temp);
+                    strcpy(usuario_escolhido->cpf, cpf_temp);
                     break;
 
                     case 3:
                     // Valida o Telefone
                     char telefone_antigo[12];
                     char telefone_temp[12];
-                    strcpy(telefone_antigo, (banco_usuarios->usuario+i)->telefone);
+                    strcpy(telefone_antigo, usuario_escolhido->telefone);
                     while(1){
                         printf("Digite o novo telefone do usuario (apenas numeros e no formato YY9XXXXXXXX [Y simboliza os digitos do DDD]): ");
                         limpabuffer();
@@ -394,7 +417,7 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                             printf("Telefone invalido! Digite novamente seguindo as normas exigidas.\n");
                         }
                     }
-                    strcpy((banco_usuarios->usuario+i)->telefone, telefone_temp);
+                    strcpy(usuario_escolhido->telefone, telefone_temp);
                     break;
 
                     case 4:
@@ -417,14 +440,14 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                             break;
                         }
                     }
-                    short int isAdmin_antigo = (banco_usuarios->usuario+i)->isAdmin;
-                    (banco_usuarios->usuario+i)->isAdmin = isAdmin_temp;
+                    short int isAdmin_antigo = usuario_escolhido->isAdmin;
+                    usuario_escolhido->isAdmin = isAdmin_temp;
 
                     // Cadastro senha caso usuario = gerente
-                    if(((banco_usuarios->usuario+i)->isAdmin) == 1 && isAdmin_antigo != ((banco_usuarios->usuario+i)->isAdmin)){
+                    if((usuario_escolhido->isAdmin) == 1 && isAdmin_antigo != (usuario_escolhido->isAdmin)){
                         limpabuffer();
                         printf("Digite a senha do gerente: ");
-                        scanf(" %999s", (banco_usuarios->usuario+i)->hash_senha);
+                        scanf(" %999s", usuario_escolhido->hash_senha);
                     }
                     break;
 
@@ -489,12 +512,15 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
         else{
             limpabuffer();
             limpatela();
-            printf("Dados do Usuario de ID < %d > -\n", (banco_usuarios->usuario+i)->ID);
-            printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
-            printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
-            printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
 
-            if((banco_usuarios->usuario+i)->isAdmin == 0){
+            struct USUARIO* usuario_escolhido = (banco_usuarios->usuario+i);
+
+            printf("Dados do Usuario de ID < %d > -\n", usuario_escolhido->ID);
+            printf("Nome do Usuario: %s\n", usuario_escolhido->nome);
+            printf("CPF do Usuario: %s\n", usuario_escolhido->cpf);
+            printf("Telefone do Usuario: %s\n", usuario_escolhido->telefone);
+
+            if(usuario_escolhido->isAdmin == 0){
                 printf("Tipo de Usuario: Cliente\n");
             }
             else{
@@ -516,6 +542,21 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                 }
                 if((banco_usuarios->total_usuarios) > 0){
                     (banco_usuarios->total_usuarios)--;
+                }
+
+                int espacos_vazios = ((banco_usuarios->tamanho_vetor) - (banco_usuarios->total_usuarios));
+                if(espacos_vazios > 5){
+                    struct USUARIO* ponteiro_temp = (struct USUARIO*) realloc(banco_usuarios->usuario, ((banco_usuarios->total_usuarios)+5) * sizeof(struct USUARIO));
+
+                    if(ponteiro_temp == NULL){
+                        limpatela();
+                        printf("ERRO! NAO FOI POSSIVEL DELETAR O USUARIO!\n");
+                        exit(3);
+                    }
+                    else{
+                        banco_usuarios->usuario = ponteiro_temp;
+                        banco_usuarios->tamanho_vetor = ((banco_usuarios->total_usuarios) + 5);
+                    }
                 }
                 limpatela();
                 printf("Usuario deletado.");
@@ -543,13 +584,15 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 void MostrarUsuarios(const struct BANCO_USUARIOS* banco_usuarios){
     limpatela();
     if((banco_usuarios->total_usuarios) > 0){
-        for(int i=0; i<(banco_usuarios->total_usuarios); i++){
-            printf("ID do Usuario: %d\n", (banco_usuarios->usuario+i)->ID);
-            printf("Nome do Usuario: %s\n", (banco_usuarios->usuario+i)->nome);
-            printf("CPF do Usuario: %s\n", (banco_usuarios->usuario+i)->cpf);
-            printf("Telefone do Usuario: %s\n", (banco_usuarios->usuario+i)->telefone);
+        const struct USUARIO* usuario_atual = banco_usuarios->usuario;
 
-            if((banco_usuarios->usuario+i)->isAdmin == 0){
+        for(int i=0; i<(banco_usuarios->total_usuarios); i++){
+            printf("ID do Usuario: %d\n", (usuario_atual+i)->ID);
+            printf("Nome do Usuario: %s\n", (usuario_atual+i)->nome);
+            printf("CPF do Usuario: %s\n", (usuario_atual+i)->cpf);
+            printf("Telefone do Usuario: %s\n", (usuario_atual+i)->telefone);
+
+            if((usuario_atual+i)->isAdmin == 0){
                 printf("Tipo de Usuario: Cliente\n\n");
             }
             else{
