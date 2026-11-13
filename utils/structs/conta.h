@@ -25,6 +25,8 @@ struct BANCO_CONTAS{
 };
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas);
+void Salvar_Banco_Contas(const struct BANCO_CONTAS* banco_contas);
+
 int BuscaIndiceContaPorID(const struct BANCO_CONTAS* banco_contas, const int* ID_Desejado);
 int ContaTemMovimentacao(const struct BANCO_MOVIMENTACOES* banco_movimentacoes, const int* ID_Desejado);
 

@@ -13,6 +13,7 @@
 #include "./utils/structs/movimentacao.h"
 
 int main(){
+    
     struct BANCO_USUARIOS banco_usuarios;
     struct BANCO_CONTAS banco_contas;
     struct BANCO_MOVIMENTACOES banco_movimentacoes;
@@ -80,6 +81,9 @@ int main(){
             
         } while(opcao != 0);
     }
+
+    Salvar_Banco_Usuarios(&banco_usuarios);
+    Salvar_Banco_Contas(&banco_contas);
 
     limpatela();
     return 0;

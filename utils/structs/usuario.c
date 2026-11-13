@@ -9,8 +9,18 @@
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
+        FILE* bin_banco_usuarios = fopen("./binarios/banco_usuarios.bin", "rb");
+        if(bin_banco_usuarios == NULL){
+            limpatela();
+            printf("ERRO AO CARREGAR O BANCO DE USUARIOS!\n");
+            exit(5);
+        }
+
         banco_usuarios->total_usuarios = 0;
         banco_usuarios->ID_atual_usuarios = 1;
+
+        fread(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios);
+        fread(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios);
 
         banco_usuarios->tamanho_vetor = (banco_usuarios->total_usuarios) + 5;
 
@@ -23,7 +33,10 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
         }
         else{
             banco_usuarios->usuario = ponteiro_temp;
+            fread(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios);
         }
+
+        fclose(bin_banco_usuarios);
     }
 
     return;
@@ -610,5 +623,25 @@ void MostrarUsuarios(const struct BANCO_USUARIOS* banco_usuarios){
         aperteENTER();
     }
 
+    return;
+}
+
+void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios){
+    FILE* bin_banco_usuarios = fopen("./binarios/banco_usuarios.bin", "wb");
+
+    if(bin_banco_usuarios == NULL){
+        limpatela();
+        printf("ERRO AO SALVAR O BANCO DE USUARIOS!\n");
+        exit(5);
+    }
+
+    fwrite(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios);
+    fwrite(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios);
+
+    if((banco_usuarios->total_usuarios) > 0){
+        fwrite(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios);
+    }
+
+    fclose(bin_banco_usuarios);
     return;
 }

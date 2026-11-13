@@ -8,8 +8,18 @@
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
     if(banco_contas != NULL){
+        FILE* bin_banco_contas = fopen("./binarios/banco_contas.bin", "rb");
+        if(bin_banco_contas == NULL){
+            limpatela();
+            printf("ERRO AO CARREGAR O BANCO DE CONTAS!\n");
+            exit(5);
+        }
+
         banco_contas->total_contas = 0;
         banco_contas->ID_atual_contas = 1;
+
+        fread(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas);
+        fread(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas);
 
         banco_contas->tamanho_vetor = (banco_contas->total_contas) + 5;
 
@@ -22,7 +32,10 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
         }
         else{
             banco_contas->contas = ponteiro_temp;
+            fread(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas);
         }
+
+        fclose(bin_banco_contas);
     }
 
     return;
@@ -483,6 +496,25 @@ void MostrarContas(const struct BANCO_CONTAS* banco_contas){
         limpatela();
         printf("Nao ha contas em nosso banco de dados.");
         aperteENTER();
+    }
+
+    return;
+}
+
+void Salvar_Banco_Contas(const struct BANCO_CONTAS* banco_contas){
+    FILE* bin_banco_contas = fopen("./binarios/banco_contas.bin", "wb");
+    
+    if(bin_banco_contas == NULL){
+        limpatela();
+        printf("ERRO AO SALVAR O BANCO DE CONTAS!\n");
+        exit(5);
+    }
+
+    fwrite(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas);
+    fwrite(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas);
+
+    if((banco_contas->total_contas) > 0){
+        fwrite(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas);
     }
 
     return;
