@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
+#include <time.h>
 
 #include "./CLI/CLI.h"
 #include "./CLI/menus.h"
@@ -13,6 +14,9 @@
 #include "./utils/structs/movimentacao.h"
 
 int main(){
+
+    srand((unsigned int)time(NULL)); //inicializa uma seed para gerar valores pseudoaleatorios
+
     
     struct BANCO_USUARIOS banco_usuarios;
     struct BANCO_CONTAS banco_contas;
