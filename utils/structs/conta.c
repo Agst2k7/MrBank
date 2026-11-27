@@ -11,7 +11,7 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
         FILE* bin_banco_contas = fopen("./binarios/banco_contas.bin", "rb");
         if(bin_banco_contas == NULL){
             limpatela();
-            printf("ERRO AO CARREGAR O BANCO DE CONTAS!\n");
+            printf("ERRO AO ABRIR O BANCO DE CONTAS!\n");
             exit(5);
         }
 
@@ -32,7 +32,11 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
         }
         else{
             banco_contas->contas = ponteiro_temp;
-            fread(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas);
+            if((fread(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas)) != banco_contas->total_contas){
+                limpatela();
+                printf("ERRO! NAO FOI POSSIVEL CARREGAR A QUANTIDADE CORRETA DE CONTAS!\n");
+                exit(6);
+            }
         }
 
         fclose(bin_banco_contas);
@@ -175,13 +179,18 @@ void ConsultarConta(struct BANCO_CONTAS* banco_contas){
     limpabuffer();
     int ID_Desejado;
     while(1){
-        printf("Digite o ID da CONTA que deseja CONSULTAR (apenas numeros): ");
+        printf("Digite o ID da CONTA que deseja CONSULTAR (apenas numeros positivos | digite um negativo para encerrar): ");
         int LeituraValida = scanf("%d", &ID_Desejado);
         limpatela();
 
         if(LeituraValida != 1){
             printf("Erro! Digite apenas numeros.\n");
             limpabuffer();
+        }
+        else if(ID_Desejado < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
         }
         else{
             break;
@@ -192,7 +201,6 @@ void ConsultarConta(struct BANCO_CONTAS* banco_contas){
     int i = BuscaIndiceContaPorID(banco_contas, &ID_Desejado);
     if(i != -1){
         limpatela();
-
         const struct CONTA* conta_escolhida = (banco_contas->contas+i);
 
         printf("ID da Conta: %d\n", conta_escolhida->ID_Conta);
@@ -236,6 +244,11 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
         if(LeituraValida != 1){
             printf("Erro! Digite apenas numeros.\n");
             limpabuffer();
+        }
+        else if(ID_Desejado < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
         }
         else{
             break;
@@ -389,6 +402,11 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
             printf("Erro! Digite apenas numeros.\n");
             limpabuffer();
         }
+        else if(ID_Desejado < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
+        }
         else{
             break;
         }
@@ -506,7 +524,7 @@ void Salvar_Banco_Contas(const struct BANCO_CONTAS* banco_contas){
     
     if(bin_banco_contas == NULL){
         limpatela();
-        printf("ERRO AO SALVAR O BANCO DE CONTAS!\n");
+        printf("ERRO AO ABRIR O BANCO DE CONTAS!\n");
         exit(5);
     }
 
@@ -514,8 +532,13 @@ void Salvar_Banco_Contas(const struct BANCO_CONTAS* banco_contas){
     fwrite(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas);
 
     if((banco_contas->total_contas) > 0){
-        fwrite(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas);
+        if((fwrite(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas)) != banco_contas->total_contas){
+            limpatela();
+            printf("ERRO! NAO FOI POSSIVEL SALVAR A QUANTIDADE CORRETA DE CONTAS!\n");
+            exit(7);
+        }
     }
 
+    fclose(bin_banco_contas);
     return;
 }

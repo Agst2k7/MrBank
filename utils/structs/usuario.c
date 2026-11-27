@@ -13,7 +13,7 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
         FILE* bin_banco_usuarios = fopen("./binarios/banco_usuarios.bin", "rb");
         if(bin_banco_usuarios == NULL){
             limpatela();
-            printf("ERRO AO CARREGAR O BANCO DE USUARIOS!\n");
+            printf("ERRO AO ABRIR O BANCO DE USUARIOS!\n");
             exit(5);
         }
 
@@ -34,7 +34,12 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
         }
         else{
             banco_usuarios->usuario = ponteiro_temp;
-            fread(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios);
+            if((fread(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios)) != banco_usuarios->total_usuarios){
+                limpatela();
+                printf("ERRO! NAO FOI POSSIVEL CARREGAR A QUANTIDADE CORRETA DE USUARIOS!\n");
+                exit(6);
+            }
+
         }
 
         fclose(bin_banco_usuarios);
@@ -280,13 +285,18 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
     limpabuffer();
     int ID_Desejado;
     while(1){
-        printf("Digite o ID do USUARIO que deseja CONSULTAR (apenas numeros): ");
+        printf("Digite o ID do USUARIO que deseja CONSULTAR (apenas numeros positivos | digite um negativo para encerrar): ");
         int LeituraValida = scanf("%d", &ID_Desejado);
         limpatela();
 
         if(LeituraValida != 1){
             printf("Erro! Digite apenas numeros.\n");
             limpabuffer();
+        }
+        else if(ID_Desejado < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
         }
         else{
             break;
@@ -296,6 +306,7 @@ void ConsultarUsuario(const struct BANCO_USUARIOS* banco_usuarios){
     int i = BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Desejado);
 
     if(i != -1){
+        limpatela();
         const struct USUARIO* usuario_escolhido = (banco_usuarios->usuario+i);
 
         printf("ID do Usuario: %d\n", usuario_escolhido->ID);
@@ -333,13 +344,18 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
     limpabuffer();
     int ID_Desejado;
     while(1){
-        printf("Digite o ID do USUARIO que deseja ALTERAR (apenas numeros): ");
+        printf("Digite o ID do USUARIO que deseja ALTERAR (apenas numeros positivos | digite um negativo para encerrar): ");
         int LeituraValida = scanf("%d", &ID_Desejado);
         limpatela();
 
         if(LeituraValida != 1){
             printf("Erro! Digite apenas numeros.\n");
             limpabuffer();
+        }
+        else if(ID_Desejado < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
         }
         else{
             break;
@@ -360,6 +376,7 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
             do{
                 limpatela();
                 limpabuffer();
+
                 printf("Dados atuais do Usuario de ID < %d >:\n", usuario_escolhido->ID);
                 printf("Nome do Usuario: %s\n", usuario_escolhido->nome);
                 printf("CPF do Usuario: %s\n", usuario_escolhido->cpf);
@@ -507,13 +524,18 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
     limpabuffer();
     int ID_Desejado;
     while(1){
-        printf("Digite o ID do USUARIO que deseja DELETAR (apenas numeros): ");
+        printf("Digite o ID do USUARIO que deseja DELETAR (apenas numeros positivos | digite um negativo para encerrar): ");
         int LeituraValida = scanf("%d", &ID_Desejado);
         limpatela();
 
         if(LeituraValida != 1){
             printf("Erro! Digite apenas numeros.\n");
             limpabuffer();
+        }
+        else if(ID_Desejado < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
         }
         else{
             break;
@@ -570,7 +592,7 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
                     if(ponteiro_temp == NULL){
                         limpatela();
-                        printf("ERRO! NAO FOI POSSIVEL DELETAR O USUARIO!\n");
+                        printf("ERRO! NAO FOI POSSIVEL REALOCAR O BANCO USUARIO!\n");
                         exit(3);
                     }
                     else{
@@ -638,7 +660,7 @@ void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios){
 
     if(bin_banco_usuarios == NULL){
         limpatela();
-        printf("ERRO AO SALVAR O BANCO DE USUARIOS!\n");
+        printf("ERRO AO ABRIR O BANCO DE USUARIOS!\n");
         exit(5);
     }
 
@@ -646,7 +668,11 @@ void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios){
     fwrite(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios);
 
     if((banco_usuarios->total_usuarios) > 0){
-        fwrite(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios);
+        if((fwrite(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios)) != banco_usuarios->total_usuarios){
+            limpatela();
+            printf("ERRO! NAO POSSIVEL SALVAR A QUANTIDADE CORRETA DE USUARIOS!\n");
+            exit(7);
+        }
     }
 
     fclose(bin_banco_usuarios);
