@@ -1,3 +1,5 @@
+Ao compilar o projeto, o arquivo para execução se encontra em ./builds/
+
 Para fazer login utilize o gerente padrão:
 usuário: admin
 senha: admin
