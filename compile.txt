@@ -1,10 +1,11 @@
 gcc main.c \
-./CLI/CLI.c \
-./CLI/menus.c \
+./utils/CLI/CLI.c \
+./utils/CLI/menus.c \
 ./utils/utilidades/utilidades.c \
 ./utils/structs/usuario.c \
 ./utils/structs/conta.c \
 ./utils/structs/movimentacao.c \
 ./utils/encrypt/encryption.c \
 ./utils/encrypt/sha256.c \
--oMrBank -lm
+-lm \
+-o ./builds/MrBank

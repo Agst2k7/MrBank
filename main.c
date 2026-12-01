@@ -4,8 +4,8 @@
 #include <string.h>
 #include <time.h>
 
-#include "./CLI/CLI.h"
-#include "./CLI/menus.h"
+#include "./utils/CLI/CLI.h"
+#include "./utils/CLI/menus.h"
 
 #include "./utils/utilidades/utilidades.h"
 

@@ -2,7 +2,7 @@
 #define CLI_H
 
 #include <stdlib.h>
-#include "../utils/structs/usuario.h"
+#include "../structs/usuario.h"
 
 #define GREEN   "\033[32m"
 #define RED     "\033[31m"
