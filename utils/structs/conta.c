@@ -8,7 +8,7 @@
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
     if(banco_contas != NULL){
-        FILE* bin_banco_contas = fopen("./binarios/banco_contas.bin", "rb");
+        FILE* bin_banco_contas = fopen("./data/banco_contas.bin", "rb");
         if(bin_banco_contas == NULL){
             limpatela();
             printf("ERRO AO ABRIR O BANCO DE CONTAS!\n");
@@ -520,8 +520,7 @@ void MostrarContas(const struct BANCO_CONTAS* banco_contas){
 }
 
 void Salvar_Banco_Contas(const struct BANCO_CONTAS* banco_contas){
-    FILE* bin_banco_contas = fopen("./binarios/banco_contas.bin", "wb");
-    
+    FILE* bin_banco_contas = fopen("./data/banco_contas.bin", "wb");
     if(bin_banco_contas == NULL){
         limpatela();
         printf("ERRO AO ABRIR O BANCO DE CONTAS!\n");
