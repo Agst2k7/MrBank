@@ -10,7 +10,7 @@
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
-        FILE* bin_banco_usuarios = fopen("./binarios/banco_usuarios.bin", "rb");
+        FILE* bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
         if(bin_banco_usuarios == NULL){
             limpatela();
             printf("ERRO AO ABRIR O BANCO DE USUARIOS!\n");
@@ -656,7 +656,7 @@ void MostrarUsuarios(const struct BANCO_USUARIOS* banco_usuarios){
 }
 
 void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios){
-    FILE* bin_banco_usuarios = fopen("./binarios/banco_usuarios.bin", "wb");
+    FILE* bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "wb");
 
     if(bin_banco_usuarios == NULL){
         limpatela();
