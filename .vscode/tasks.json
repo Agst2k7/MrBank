@@ -1,0 +1,38 @@
+
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: gcc build MrBank",
+            "command": "/usr/bin/gcc",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "main.c",
+                "./utils/CLI/CLI.c",
+                "./utils/CLI/menus.c",
+                "./utils/utilidades/utilidades.c",
+                "./utils/structs/usuario.c",
+                "./utils/structs/conta.c",
+                "./utils/structs/movimentacao.c",
+                "./utils/encrypt/encryption.c",
+                "./utils/encrypt/sha256.c",
+                "-lm",
+                "-o",
+                "./builds/MrBank"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build MrBank"
+        }
+    ],
+    "version": "2.0.0"
+}
