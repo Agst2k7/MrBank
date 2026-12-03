@@ -10,9 +10,36 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
     if(banco_contas != NULL){
         FILE* bin_banco_contas = fopen("./data/banco_contas.bin", "rb");
         if(bin_banco_contas == NULL){
+            int opcao = 0;
             limpatela();
             printf("ERRO AO ABRIR O BANCO DE CONTAS!\n");
-            exit(5);
+            printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
+            printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
+            scanf("%d", &opcao);
+
+            if(opcao == 1){
+                bin_banco_contas = fopen("./data/banco_contas.bin", "wb");
+                if(bin_banco_contas == NULL){
+                    limpatela();
+                    printf("ERRO AO TENTAR CRIAR O BANCO DE CONTAS!\n");
+                    exit(10);
+                }
+                else{
+                    fclose(bin_banco_contas);
+                    bin_banco_contas = fopen("./data/banco_contas.bin", "rb");
+                }
+            }
+            else{
+                limpatela();
+                printf("PROGRAMA ENCERRADO!\n");
+                exit(11);
+            }
+            
+            if(bin_banco_contas == NULL){
+                limpatela();
+                printf("ERRO NOVAMENTE AO ABRIR O BANCO DE CONTAS!\n");
+                exit(5);
+            }
         }
 
         banco_contas->total_contas = 0;

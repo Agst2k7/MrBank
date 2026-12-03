@@ -11,10 +11,38 @@
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
     if(banco_usuarios != NULL){
         FILE* bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
+
         if(bin_banco_usuarios == NULL){
+            int opcao = 0;
             limpatela();
             printf("ERRO AO ABRIR O BANCO DE USUARIOS!\n");
-            exit(5);
+            printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
+            printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
+            scanf("%d", &opcao);
+
+            if(opcao == 1){
+                bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "wb");
+                if(bin_banco_usuarios == NULL){
+                    limpatela();
+                    printf("ERRO AO TENTAR CRIAR O BANCO DE USUARIOS!\n");
+                    exit(10);
+                }
+                else{
+                    fclose(bin_banco_usuarios);
+                    bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
+                }
+            }
+            else{
+                limpatela();
+                printf("PROGRAMA ENCERRADO!\n");
+                exit(11);
+            }
+
+            if(bin_banco_usuarios == NULL){
+                limpatela();
+                printf("ERRO NOVAMENTE AO ABRIR O BANCO DE USUARIOS!\n");
+                exit(5);
+            }
         }
 
         banco_usuarios->total_usuarios = 0;
