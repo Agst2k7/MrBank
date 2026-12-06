@@ -108,12 +108,21 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
     limpabuffer();
     int ID_Usuario_temp;
     while(1){
-        printf("Digite o ID do titular da conta (apenas numeros): ");
+        printf("Digite o ID do titular da conta (apenas numeros positivos || digite um negativo para cancelar): ");
         int LeituraValida = scanf("%d", &ID_Usuario_temp);
         limpatela();
 
         if(LeituraValida != 1){
             printf("ID invalido! Digite apenas numeros.\n");
+            limpabuffer();
+        }
+        else if(ID_Usuario_temp < 0){
+            printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
+        }
+        else if(ID_Usuario_temp == 0){
+            printf("Erro! O admin padrao nao e um usuario valido! Digite novamente.\n");
             limpabuffer();
         }
         else if(BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Usuario_temp) == -1){
@@ -265,7 +274,7 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
     limpabuffer();
     int ID_Desejado;
     while(1){
-        printf("Digite o ID da CONTA que deseja ALTERAR (apenas numeros): ");
+        printf("Digite o ID da CONTA que deseja ALTERAR (apenas numeros positivos || digite um negativo para cancelar): ");
         int LeituraValida = scanf("%d", &ID_Desejado);
         limpatela();
 
@@ -325,12 +334,21 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                     // Valida a leitura do ID do usuario titular da conta e atribui no final
                     int ID_Usuario_temp;
                     while(1){
-                        printf("Digite o novo ID do titular da conta (apenas numeros): ");
+                        printf("Digite o novo ID do titular da conta (apenas numeros positivos || digite um negativo para cancelar): ");
                         int LeituraValida = scanf("%d", &ID_Usuario_temp);
                         limpatela();
 
                         if(LeituraValida != 1){
                             printf("ID invalido! Digite apenas numeros.\n");
+                            limpabuffer();
+                        }
+                        else if(ID_Desejado < 0){
+                            printf("Numero negativo digitado.");
+                            aperteENTER();
+                            break;
+                        }
+                        else if(ID_Usuario_temp == 0){
+                            printf("Erro! O admin padrao nao e um usuario valido! Digite novamente.\n");
                             limpabuffer();
                         }
                         else if(BuscaIndiceUsuarioPorID(banco_usuarios, &ID_Usuario_temp) == -1){

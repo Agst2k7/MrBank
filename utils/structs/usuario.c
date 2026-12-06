@@ -414,6 +414,11 @@ void AlterarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
             aperteENTER();
             return;
         }
+        else if(ID_Desejado == 0){
+            printf("Erro! Nao e permitido alterar o admin padrao!\n");
+            aperteENTER();
+            return;
+        }
         else{
             break;
         }
@@ -591,6 +596,11 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
         }
         else if(ID_Desejado < 0){
             printf("Numero negativo digitado.");
+            aperteENTER();
+            return;
+        }
+        else if(ID_Desejado == 0){
+            printf("Erro! Nao e permitido deletar o admin padrao!\n");
             aperteENTER();
             return;
         }
