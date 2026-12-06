@@ -13,7 +13,7 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
             int opcao = 0;
             limpatela();
             printf("ERRO AO ABRIR O BANCO DE CONTAS!\n");
-            printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
+            printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados e relacionados serao apagados!)\n");
             printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
             scanf("%d", &opcao);
 
@@ -26,6 +26,7 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
                 }
                 else{
                     fclose(bin_banco_contas);
+                    remove("./data/banco_movimentacoes.bin");
                     bin_banco_contas = fopen("./data/banco_contas.bin", "rb");
                 }
             }
@@ -485,7 +486,7 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
 
                     if(ponteiro_temp == NULL){
                         limpatela();
-                        printf("ERRO! NAO FOI POSSIVEL DELETAR A CONTA!\n");
+                        printf("ERRO! NAO FOI POSSIVEL REALOCAR O BANCO DE CONTAS!\n");
                         exit(3);
                     }
                     else{
@@ -499,6 +500,7 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                 return;
             }
             else{
+                limpatela();
                 printf("Acao cancelada.");
                 aperteENTER();
                 return;
@@ -510,6 +512,7 @@ void DeletarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
         limpatela();
         printf("Conta nao encontrada.");
         aperteENTER();
+        return;
     }
 
     return;

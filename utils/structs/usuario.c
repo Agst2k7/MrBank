@@ -42,7 +42,7 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banc
             int opcao = 0;
             limpatela();
             printf("ERRO AO ABRIR O BANCO DE USUARIOS!\n");
-            printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
+            printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados e relacionados serao apagados!)\n");
             printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
             scanf("%d", &opcao);
 
@@ -55,6 +55,8 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banc
                 }
                 else{
                     fclose(bin_banco_usuarios);
+                    remove("./data/banco_contas.bin");
+                    remove("./data/banco_movimentacoes.bin");
                     bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
                     *banco_existe = 0;
                 }
@@ -647,7 +649,7 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
 
                     if(ponteiro_temp == NULL){
                         limpatela();
-                        printf("ERRO! NAO FOI POSSIVEL REALOCAR O BANCO USUARIO!\n");
+                        printf("ERRO! NAO FOI POSSIVEL REALOCAR O BANCO DE USUARIOS!\n");
                         exit(3);
                     }
                     else{
@@ -658,11 +660,13 @@ void DeletarUsuario(struct BANCO_USUARIOS* banco_usuarios, const struct BANCO_CO
                 limpatela();
                 printf("Usuario deletado.");
                 aperteENTER();
+                return;
             }
             else{
                 limpatela();
                 printf("Acao cancelada.");
                 aperteENTER();
+                return;
             }
             
         }
@@ -725,7 +729,7 @@ void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios){
     if((banco_usuarios->total_usuarios) > 0){
         if((fwrite(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios)) != banco_usuarios->total_usuarios){
             limpatela();
-            printf("ERRO! NAO POSSIVEL SALVAR A QUANTIDADE CORRETA DE USUARIOS!\n");
+            printf("ERRO! NAO FOI POSSIVEL SALVAR A QUANTIDADE CORRETA DE USUARIOS!\n");
             exit(7);
         }
     }

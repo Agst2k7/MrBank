@@ -91,8 +91,6 @@ int main(){
                     case 2: ConsultarMovimentacao(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
                     case 3: AlterarMovimentacao(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
                     case 4: DeletarMovimentacao(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
-                    case 5: MostrarMovimentacoes(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
-                    case 6: RelatorioMovimentacoes(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
                     default:
                     limpatela();
                     aperteENTER();
@@ -106,6 +104,14 @@ int main(){
 
                 case 5:
                 MostrarContas(&banco_contas);
+                break;
+
+                case 6:
+                MostrarMovimentacoes(&banco_movimentacoes, &banco_contas, &banco_usuarios);
+                break;
+
+                case 7:
+                RelatorioMovimentacoes(&banco_movimentacoes, &banco_contas, &banco_usuarios);
                 break;
                 
                 default:

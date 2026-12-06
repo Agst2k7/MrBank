@@ -176,15 +176,43 @@ void Inicializar_Banco_Movimentacoes(struct BANCO_MOVIMENTACOES* banco_movimenta
     int ID_atual = 1;
 
     FILE* bin_banco_movimentacoes = fopen(ARQUIVO_MOVIMENTACOES, "rb");
-    if(bin_banco_movimentacoes != NULL){
-        if(fread(&total, sizeof(int), 1, bin_banco_movimentacoes) != 1 ||
-           fread(&ID_atual, sizeof(int), 1, bin_banco_movimentacoes) != 1 ||
-           total < 0){
-            total = 0;
-            ID_atual = 1;
+    if(bin_banco_movimentacoes == NULL){
+        int opcao = 0;
+        limpatela();
+        printf("ERRO AO ABRIR O BANCO DE MOVIMENTACOES!\n");
+        printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
+        printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
+        scanf("%d", &opcao);
+
+        if(opcao == 1){
+            bin_banco_movimentacoes = fopen("./data/banco_movimentacoes.bin", "wb");
+            if(bin_banco_movimentacoes == NULL){
+                limpatela();
+                printf("ERRO AO TENTAR CRIAR O BANCO DE MOVIMENTACOES!\n");
+                exit(10);
+            }
+            else{
+                fclose(bin_banco_movimentacoes);
+                bin_banco_movimentacoes = fopen("./data/banco_movimentacoes.bin", "rb");
+            }
+        }
+        else{
+            limpatela();
+            printf("PROGRAMA ENCERRADO!\n");
+            exit(11);
+        }
+
+        if(bin_banco_movimentacoes == NULL){
+            limpatela();
+            printf("ERRO NOVAMENTE AO ABRIR O BANCO DE MOVIMENTACOES!\n");
+            exit(5);
         }
     }
-    // Se o arquivo ainda nao existe, comeca vazio; ele sera criado em Salvar_Banco_Movimentacoes
+    
+    if(fread(&total, sizeof(int), 1, bin_banco_movimentacoes) != 1 || fread(&ID_atual, sizeof(int), 1, bin_banco_movimentacoes) != 1 || total < 0){
+        total = 0;
+        ID_atual = 1;
+    }
 
     banco_movimentacoes->tamanho_vetor = total + 5;
     banco_movimentacoes->movimentacoes = (struct MOVIMENTACAO*) malloc((banco_movimentacoes->tamanho_vetor) * sizeof(struct MOVIMENTACAO));
@@ -303,12 +331,13 @@ void CadastrarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, stru
     nova.ID_Movimentacao = banco_movimentacoes->ID_atual_movimentacoes;
     (banco_movimentacoes->ID_atual_movimentacoes)++;
 
-    *(banco_movimentacoes->movimentacoes + banco_movimentacoes->total_movimentacoes) = nova;
+    int i = banco_movimentacoes->total_movimentacoes;
+    *(banco_movimentacoes->movimentacoes+i) = nova;
     (banco_movimentacoes->total_movimentacoes)++;
 
     MovimentarSaldo(banco_contas, indice_origem, indice_destino, nova.valor);
 
-    if((banco_movimentacoes->total_movimentacoes) == (int)(banco_movimentacoes->tamanho_vetor)){
+    if((banco_movimentacoes->total_movimentacoes) == (banco_movimentacoes->tamanho_vetor)){
         struct MOVIMENTACAO* ponteiro_temp = (struct MOVIMENTACAO*) realloc(banco_movimentacoes->movimentacoes, ((banco_movimentacoes->tamanho_vetor)+5) * sizeof(struct MOVIMENTACAO));
 
         if(ponteiro_temp == NULL){
@@ -503,8 +532,8 @@ void DeletarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, struct
     }
 
     const struct MOVIMENTACAO* mov = (banco_movimentacoes->movimentacoes+i);
-    int indice_origem = BuscaIndiceContaPorID(banco_contas, &mov->ID_ContaOrigem);
-    int indice_destino = BuscaIndiceContaPorID(banco_contas, &mov->ID_ContaDestino);
+    int indice_origem = BuscaIndiceContaPorID(banco_contas, &(mov->ID_ContaOrigem));
+    int indice_destino = BuscaIndiceContaPorID(banco_contas, &(mov->ID_ContaDestino));
 
     limpatela();
     printf("Dados da Movimentacao de ID < %d > -\n", mov->ID_Movimentacao);
@@ -547,7 +576,7 @@ void DeletarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, struct
 
             if(ponteiro_temp == NULL){
                 limpatela();
-                printf("ERRO! NAO FOI POSSIVEL DELETAR A MOVIMENTACAO!\n");
+                printf("ERRO! NAO FOI POSSIVEL REALOCAR O BANCO DE MOVIMENTACOES!\n");
                 exit(3);
             }
             else{
