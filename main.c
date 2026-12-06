@@ -85,9 +85,19 @@ int main(){
                 break;
 
                 case 3:
-                limpatela();
-                printf("Essa opcao esta em desenvolvimento.");
-                aperteENTER();
+                MenuCRUDmovimentacao(&opcaoCRUD);
+                switch(opcaoCRUD){
+                    case 1: CadastrarMovimentacao(&banco_movimentacoes, &banco_contas); break;
+                    case 2: ConsultarMovimentacao(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
+                    case 3: AlterarMovimentacao(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
+                    case 4: DeletarMovimentacao(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
+                    case 5: MostrarMovimentacoes(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
+                    case 6: RelatorioMovimentacoes(&banco_movimentacoes, &banco_contas, &banco_usuarios); break;
+                    default:
+                    limpatela();
+                    aperteENTER();
+                    break;
+                }
                 break;
 
                 case 4:
@@ -107,6 +117,7 @@ int main(){
 
     Salvar_Banco_Usuarios(&banco_usuarios);
     Salvar_Banco_Contas(&banco_contas);
+    Salvar_Banco_Movimentacoes(&banco_movimentacoes);
 
     limpatela();
     return 0;

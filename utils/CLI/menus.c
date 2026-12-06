@@ -161,3 +161,52 @@ void MenuCRUDconta(int* popcao){
 
     return;
 }
+
+void MenuCRUDmovimentacao(int* popcao){
+
+    limpatela();
+    limpabuffer();
+    int leitura;
+    printf(BLUE);
+    printf("-- < CRUD MOVIMENTACAO > --\n\n");
+    printf(RESET);
+    printf("Essas são as ações disponíveis:\n\n");
+    printf(YELLOW);
+    printf("1 - Cadastrar MOVIMENTACAO (Create)\n");
+    printf("2 - Consultar MOVIMENTACAO (Read)\n");
+    printf("3 - Alterar MOVIMENTACAO (Update)\n");
+    printf("4 - Deletar MOVIMENTACAO (Delete)\n");
+    printf("5 - Mostrar MOVIMENTACOES\n");
+    printf("6 - Relatorio de MOVIMENTACOES (tela e .txt)\n");
+    printf("0 - Sair\n");
+    printf(RESET);
+    printf("\n------------------------------\n");
+
+    printf("Digite o número da opção desejada: ");
+    leitura = scanf("%d", popcao);
+
+    if(leitura!=1 || (*popcao)<0 || (*popcao)>6){
+        do{
+            limpatela();
+            printf(BLUE);
+            printf("-- < CRUD MOVIMENTACAO > --\n\n");
+            printf(RESET);
+            printf("Essas são as ações disponíveis:\n\n");
+            printf(YELLOW);
+            printf("1 - Cadastrar MOVIMENTACAO (Create)\n");
+            printf("2 - Consultar MOVIMENTACAO (Read)\n");
+            printf("3 - Alterar MOVIMENTACAO (Update)\n");
+            printf("4 - Deletar MOVIMENTACAO (Delete)\n");
+            printf("5 - Mostrar MOVIMENTACOES\n");
+            printf("6 - Relatorio de MOVIMENTACOES (tela e .txt)\n");
+            printf("0 - Sair\n");
+            printf(RESET);
+            printf("\n------------------------------\n");
+            printf("Opção inválida! Digite novamente: ");
+            limpabuffer();
+            leitura = scanf("%d", popcao);
+        } while(leitura!=1 || (*popcao)<0 || (*popcao)>6);
+    }
+
+    return;
+}
