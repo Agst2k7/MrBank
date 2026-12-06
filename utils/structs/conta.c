@@ -108,7 +108,7 @@ void CadastrarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_USUARI
     limpabuffer();
     int ID_Usuario_temp;
     while(1){
-        printf("Digite o ID do titular da conta (apenas numeros positivos || digite um negativo para cancelar): ");
+        printf("Digite o ID do titular da conta (apenas numeros positivos | digite um negativo para cancelar): ");
         int LeituraValida = scanf("%d", &ID_Usuario_temp);
         limpatela();
 
@@ -334,7 +334,7 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                     // Valida a leitura do ID do usuario titular da conta e atribui no final
                     int ID_Usuario_temp;
                     while(1){
-                        printf("Digite o novo ID do titular da conta (apenas numeros positivos || digite um negativo para cancelar): ");
+                        printf("Digite o novo ID do titular da conta (apenas numeros positivos | digite um negativo para cancelar): ");
                         int LeituraValida = scanf("%d", &ID_Usuario_temp);
                         limpatela();
 
@@ -359,7 +359,9 @@ void AlterarConta(struct BANCO_CONTAS* banco_contas, const struct BANCO_MOVIMENT
                             break;
                         }
                     }
-                    conta_escolhida->ID_Usuario = ID_Usuario_temp;
+                    if(ID_Desejado > 0){
+                        conta_escolhida->ID_Usuario = ID_Usuario_temp;
+                    }
                     break;
 
                     case 2:
