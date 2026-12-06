@@ -17,13 +17,18 @@ int main(){
 
     srand((unsigned int)time(NULL)); //inicializa uma seed para gerar valores pseudoaleatorios
 
+    int banco_usuarios_existe = 1;
     
     struct BANCO_USUARIOS banco_usuarios;
     struct BANCO_CONTAS banco_contas;
     struct BANCO_MOVIMENTACOES banco_movimentacoes;
-    Inicializar_Banco_Usuarios(&banco_usuarios);
+    Inicializar_Banco_Usuarios(&banco_usuarios, &banco_usuarios_existe);
     Inicializar_Banco_Contas(&banco_contas);
     Inicializar_Banco_Movimentacoes(&banco_movimentacoes);
+
+    if(banco_usuarios_existe == 0){
+        criarDefaultAdmin(&banco_usuarios);
+    }
 
     int opcaologin;
     int opcao;

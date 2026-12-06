@@ -8,7 +8,33 @@
 #include "usuario.h"
 #include "../encrypt/encryption.h"
 
-void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
+void criarDefaultAdmin(struct BANCO_USUARIOS* banco){
+    struct USUARIO user = {0};
+
+    user.isAdmin = 1;
+    user.ID = 0;
+
+    strcpy(user.cpf, "00000000000");
+    strcpy(user.telefone, "00000000000");
+    strcpy(user.nome, "admin");
+
+    char input[] = "admin";
+    unsigned char salt[16];
+    unsigned char hash[32];
+
+    generateSalt(salt);
+    stringToSHA256_SALT(input, salt, hash);
+
+    memcpy(user.hash_pwd.salt, salt, 16);
+    memcpy(user.hash_pwd.hash, hash, 32);
+
+    banco->usuario[banco->total_usuarios] = user;
+
+    banco->total_usuarios++;
+    banco->ID_atual_usuarios = 1;
+}
+
+void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banco_existe){
     if(banco_usuarios != NULL){
         FILE* bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
 
@@ -30,6 +56,7 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios){
                 else{
                     fclose(bin_banco_usuarios);
                     bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
+                    *banco_existe = 0;
                 }
             }
             else{

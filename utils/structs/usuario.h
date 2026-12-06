@@ -22,7 +22,9 @@ struct BANCO_USUARIOS{
     unsigned int tamanho_vetor;
 };
 
-void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios);
+void criarDefaultAdmin(struct BANCO_USUARIOS* banco);
+
+void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banco_existe);
 void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios);
 
 int BuscaIndiceUsuarioPorID(const struct BANCO_USUARIOS* banco_usuarios, const int* ID_Desejado);

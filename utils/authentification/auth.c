@@ -11,3 +11,44 @@ int authUser(const struct USUARIO *user, const char *pwd_input){
     return !memcmp(user->hash_pwd.hash, result, 32);
 }
 
+struct USUARIO* findUserToLogin(
+    struct BANCO_USUARIOS *banco,
+    char *username,
+    int *id
+)
+{
+    for(size_t i=0; i<banco->total_usuarios; ++i){
+        if(
+          !strcmp(username, banco->usuario[i].nome) &&
+          id == banco->usuario[i].ID  
+        ){
+            return banco->usuario;
+        }
+    }
+    return NULL;
+}
+
+int login(
+    struct BANCO_USUARIOS *banco
+)
+{
+
+    char input_username[256];
+    char input_pwd[1000];
+    int input_ID;
+    puts("Username:");
+    scanf("%s", input_username);
+    puts("ID:");
+    scanf("%d", input_ID);
+    limpabuffer();
+    puts("Senha:");
+    scanf("%s", input_pwd);
+
+    struct USUARIO *selected_user = findUserToLogin(banco, input_username, input_ID);
+
+    if(selected_user == NULL){ return 0; }
+
+    authUser(selected_user, input_pwd);
+
+    
+}
