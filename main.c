@@ -13,6 +13,8 @@
 #include "./utils/structs/conta.h"
 #include "./utils/structs/movimentacao.h"
 
+#include "./utils/authentification/auth.h"
+
 int main(){
 
     srand((unsigned int)time(NULL)); //inicializa uma seed para gerar valores pseudoaleatorios
@@ -34,9 +36,21 @@ int main(){
     int opcao;
     int opcaoCRUD;
     
-    Login(&opcaologin);
+    LoginCLI(&opcaologin);
+    
     if(opcaologin == 1){
         limpabuffer();
+        while(1){
+            if(login(&banco_usuarios)){
+                puts(GREEN"Acesso liberado."RESET);
+                sleep(2);
+                break;
+            }
+            sleep(1);
+            puts(RED"Acesso Negado."RESET);
+            sleep(2);
+        }
+        
         do{
             limpatela();
             MenuInicial(&opcao);

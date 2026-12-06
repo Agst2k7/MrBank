@@ -7,5 +7,6 @@ gcc main.c \
 ./utils/structs/movimentacao.c \
 ./utils/encrypt/encryption.c \
 ./utils/encrypt/sha256.c \
+./utils/authentification/auth.c \
 -lm \
 -o ./builds/MrBank

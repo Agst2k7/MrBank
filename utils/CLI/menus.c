@@ -3,7 +3,7 @@
 #include "../utilidades/utilidades.h"
 #include "CLI.h"
 
-void Login(int* popcao){
+void LoginCLI(int* popcao){
     limpatela();
     int leitura;
     printLogo();
