@@ -42,7 +42,7 @@ void MenuInicial(int* popcao, struct USUARIO *admin_logado){
     printf("5 - Mostrar CONTAS\n");
     printf("6 - Mostrar MOVIMENTACOES\n");
     printf("7 - Relatorio de MOVIMENTACOES (tela e .txt)\n");
-    printf("0 - Sair\n");
+    printf("0 - Sair e Salvar\n");
     printf(RESET);
     printf("\n------------------------------\n");
 
@@ -62,7 +62,9 @@ void MenuInicial(int* popcao, struct USUARIO *admin_logado){
             printf("3 - Menu CRUD MOVIMENTACOES\n");
             printf("4 - Mostrar USUARIOS\n");
             printf("5 - Mostrar CONTAS\n");
-            printf("0 - Sair\n");
+            printf("6 - Mostrar MOVIMENTACOES\n");
+            printf("7 - Relatorio de MOVIMENTACOES (tela e .txt)\n");
+            printf("0 - Sair e Salvar\n");
             printf(RESET);
             printf("\n------------------------------\n");
 
