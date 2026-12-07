@@ -7,7 +7,6 @@
             "command": "/usr/bin/gcc",
             "args": [
                 "-fdiagnostics-color=always",
-                "-g",
                 "main.c",
                 "./utils/CLI/CLI.c",
                 "./utils/CLI/menus.c",

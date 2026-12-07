@@ -85,11 +85,13 @@ void login(struct BANCO_USUARIOS *banco, struct USUARIO **admin_logado){
         }
 
             if(auth(banco, admin_logado)){
+                limpatela();
                 puts(GREEN"Acesso liberado."RESET);
                 sleep(2);
                 break;
             }
             sleep(1);
+            limpatela();
             puts(RED"Acesso Negado."RESET);
             sleep(2);
         }
