@@ -36,6 +36,8 @@ void criarDefaultAdmin(struct BANCO_USUARIOS* banco){
 
 void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banco_existe){
     if(banco_usuarios != NULL){
+        banco_usuarios->total_usuarios = 0;
+        banco_usuarios->ID_atual_usuarios = 1;
         FILE* bin_banco_usuarios = fopen("./data/banco_usuarios.bin", "rb");
 
         if(bin_banco_usuarios == NULL){
@@ -54,6 +56,11 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banc
                     exit(10);
                 }
                 else{
+                    if((fwrite(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios) != 1) || (fwrite(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios) != 1)){
+                        limpatela();
+                        printf("ERRO NA ESCRITA INICIAL DO TOTAL E ID DE USUARIOS!\n");
+                        exit(12);
+                    }
                     fclose(bin_banco_usuarios);
                     remove("./data/banco_contas.bin");
                     remove("./data/banco_movimentacoes.bin");
@@ -74,11 +81,11 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banc
             }
         }
 
-        banco_usuarios->total_usuarios = 0;
-        banco_usuarios->ID_atual_usuarios = 1;
-
-        fread(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios);
-        fread(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios);
+        if((fread(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios) != 1) || (fread(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios) != 1)){
+            limpatela();
+            printf("ERRO NA LEITURA INICIAL DO TOTAL E ID DE USUARIOS!\n");
+            exit(13);
+        }
 
         banco_usuarios->tamanho_vetor = (banco_usuarios->total_usuarios) + 5;
 
@@ -91,10 +98,12 @@ void Inicializar_Banco_Usuarios(struct BANCO_USUARIOS* banco_usuarios, int* banc
         }
         else{
             banco_usuarios->usuario = ponteiro_temp;
-            if((fread(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios)) != banco_usuarios->total_usuarios){
-                limpatela();
-                printf("ERRO! NAO FOI POSSIVEL CARREGAR A QUANTIDADE CORRETA DE USUARIOS!\n");
-                exit(6);
+            if(banco_usuarios->total_usuarios > 0){
+                if((fread(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios)) != banco_usuarios->total_usuarios){
+                    limpatela();
+                    printf("ERRO! NAO FOI POSSIVEL CARREGAR A QUANTIDADE CORRETA DE USUARIOS!\n");
+                    exit(6);
+                }
             }
 
         }
@@ -733,8 +742,11 @@ void Salvar_Banco_Usuarios(const struct BANCO_USUARIOS* banco_usuarios){
         exit(5);
     }
 
-    fwrite(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios);
-    fwrite(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios);
+    if((fwrite(&(banco_usuarios->total_usuarios), sizeof(int), 1, bin_banco_usuarios) != 1) || (fwrite(&(banco_usuarios->ID_atual_usuarios), sizeof(int), 1, bin_banco_usuarios) != 1)){
+        limpatela();
+        printf("ERRO NA ESCRITA FINAL DO TOTAL E ID DE USUARIOS!\n");
+        exit(14);
+    }
 
     if((banco_usuarios->total_usuarios) > 0){
         if((fwrite(banco_usuarios->usuario, sizeof(struct USUARIO), banco_usuarios->total_usuarios, bin_banco_usuarios)) != banco_usuarios->total_usuarios){

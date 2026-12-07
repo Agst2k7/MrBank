@@ -8,6 +8,8 @@
 
 void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
     if(banco_contas != NULL){
+        banco_contas->total_contas = 0;
+        banco_contas->ID_atual_contas = 1;
         FILE* bin_banco_contas = fopen("./data/banco_contas.bin", "rb");
         if(bin_banco_contas == NULL){
             int opcao = 0;
@@ -25,6 +27,11 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
                     exit(10);
                 }
                 else{
+                    if((fwrite(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas) != 1) || (fwrite(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas) != 1)){
+                        limpatela();
+                        printf("ERRO NA ESCRITA INICIAL DO TOTAL E ID DE CONTAS!\n");
+                        exit(12);
+                    }
                     fclose(bin_banco_contas);
                     remove("./data/banco_movimentacoes.bin");
                     bin_banco_contas = fopen("./data/banco_contas.bin", "rb");
@@ -43,11 +50,11 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
             }
         }
 
-        banco_contas->total_contas = 0;
-        banco_contas->ID_atual_contas = 1;
-
-        fread(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas);
-        fread(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas);
+        if((fread(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas) != 1) || (fread(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas) != 1)){
+            limpatela();
+            printf("ERRO NA LEITURA INICIAL DO TOTAL E ID DE CONTAS!\n");
+            exit(13);
+        }
 
         banco_contas->tamanho_vetor = (banco_contas->total_contas) + 5;
 
@@ -60,10 +67,12 @@ void Inicializar_Banco_Contas(struct BANCO_CONTAS* banco_contas){
         }
         else{
             banco_contas->contas = ponteiro_temp;
-            if((fread(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas)) != banco_contas->total_contas){
-                limpatela();
-                printf("ERRO! NAO FOI POSSIVEL CARREGAR A QUANTIDADE CORRETA DE CONTAS!\n");
-                exit(6);
+            if(banco_contas->total_contas > 0){
+                if((fread(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas)) != banco_contas->total_contas){
+                    limpatela();
+                    printf("ERRO! NAO FOI POSSIVEL CARREGAR A QUANTIDADE CORRETA DE CONTAS!\n");
+                    exit(6);
+                }
             }
         }
 
@@ -577,8 +586,11 @@ void Salvar_Banco_Contas(const struct BANCO_CONTAS* banco_contas){
         exit(5);
     }
 
-    fwrite(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas);
-    fwrite(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas);
+    if((fwrite(&(banco_contas->total_contas), sizeof(int), 1, bin_banco_contas) != 1) || (fwrite(&(banco_contas->ID_atual_contas), sizeof(int), 1, bin_banco_contas) != 1)){
+        limpatela();
+        printf("ERRO NA ESCRITA FINAL DO TOTAL E ID DE CONTAS!\n");
+        exit(14);
+    }
 
     if((banco_contas->total_contas) > 0){
         if((fwrite(banco_contas->contas, sizeof(struct CONTA), banco_contas->total_contas, bin_banco_contas)) != banco_contas->total_contas){

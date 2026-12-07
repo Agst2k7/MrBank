@@ -192,6 +192,11 @@ void Inicializar_Banco_Movimentacoes(struct BANCO_MOVIMENTACOES* banco_movimenta
                 exit(10);
             }
             else{
+                if((fwrite(&(total), sizeof(int), 1, bin_banco_movimentacoes) != 1) || (fwrite(&(ID_atual), sizeof(int), 1, bin_banco_movimentacoes) != 1)){
+                    limpatela();
+                    printf("ERRO NA ESCRITA INICIAL DO TOTAL E ID DE MOVIMENTACOES!\n");
+                    exit(12);
+                }
                 fclose(bin_banco_movimentacoes);
                 bin_banco_movimentacoes = fopen("./data/banco_movimentacoes.bin", "rb");
             }
@@ -209,9 +214,10 @@ void Inicializar_Banco_Movimentacoes(struct BANCO_MOVIMENTACOES* banco_movimenta
         }
     }
     
-    if(fread(&total, sizeof(int), 1, bin_banco_movimentacoes) != 1 || fread(&ID_atual, sizeof(int), 1, bin_banco_movimentacoes) != 1 || total < 0){
-        total = 0;
-        ID_atual = 1;
+    if((fread(&(total), sizeof(int), 1, bin_banco_movimentacoes) != 1) || (fread(&(ID_atual), sizeof(int), 1, bin_banco_movimentacoes) != 1)){
+        limpatela();
+        printf("ERRO NA LEITURA INICIAL DO TOTAL E ID DE MOVIMENTACOES!\n");
+        exit(13);
     }
 
     banco_movimentacoes->tamanho_vetor = total + 5;
@@ -246,8 +252,11 @@ void Salvar_Banco_Movimentacoes(const struct BANCO_MOVIMENTACOES* banco_moviment
         exit(5);
     }
 
-    fwrite(&(banco_movimentacoes->total_movimentacoes), sizeof(int), 1, bin_banco_movimentacoes);
-    fwrite(&(banco_movimentacoes->ID_atual_movimentacoes), sizeof(int), 1, bin_banco_movimentacoes);
+    if((fwrite(&(banco_movimentacoes->total_movimentacoes), sizeof(int), 1, bin_banco_movimentacoes) != 1) || (fwrite(&(banco_movimentacoes->ID_atual_movimentacoes), sizeof(int), 1, bin_banco_movimentacoes) != 1)){
+        limpatela();
+        printf("ERRO NA ESCRITA FINAL DO TOTAL E ID DE MOVIMENTACOES!\n");
+        exit(12);
+    }
 
     if((banco_movimentacoes->total_movimentacoes) > 0){
         if((fwrite(banco_movimentacoes->movimentacoes, sizeof(struct MOVIMENTACAO), banco_movimentacoes->total_movimentacoes, bin_banco_movimentacoes)) != (size_t)(banco_movimentacoes->total_movimentacoes)){
