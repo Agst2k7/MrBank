@@ -42,6 +42,7 @@ Na primeira execução, o sistema cria automaticamente um usuário administrador
 - GCC
 - Biblioteca padrão do C
 - Biblioteca matemática (`libm`)
+- SHA-256 (hash de senhas)
 
 ## Compatibilidade
 
@@ -98,7 +99,6 @@ MrBank/
 ├── data/
 ├── main.c
 ├── compile.txt
-├── MANUAL.txt
 ├── README.md
 └── utils/
     ├── authentification/
