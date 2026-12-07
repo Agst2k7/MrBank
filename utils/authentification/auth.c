@@ -36,21 +36,27 @@ int auth(struct BANCO_USUARIOS *banco, struct USUARIO **admin_logado)
 
     limpatela();
     puts("Username:");
-    scanf("%255s", input_username);
+    fgets(input_username, sizeof(input_username), stdin);
+
+    // Remove o '\n' inserido pelo fgets
+    input_username[strcspn(input_username, "\n")] = '\0';
 
     limpatela();
     puts("ID:");
     scanf("%d", &input_ID);
-
     limpabuffer();
 
     limpatela();
-    puts("Senha:"BG_WHITE WHITE);
+    puts("Senha:" BG_WHITE WHITE);
     scanf("%999s", input_pwd);
     puts(RESET);
-    limpatela();
+    limpabuffer();
 
-    struct USUARIO *selected_user = findUserToLogin(banco, input_username, &input_ID);
+    struct USUARIO *selected_user = findUserToLogin(
+        banco,
+        input_username,
+        &input_ID
+    );
 
     if(selected_user == NULL){
         return 0;
