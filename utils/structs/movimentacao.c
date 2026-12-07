@@ -66,10 +66,10 @@ static void MovimentarSaldo(struct BANCO_CONTAS* banco_contas, int de, int para,
 
 static int LerInteiro(int* destino){
     int LeituraValida = scanf("%d", destino);
+    limpabuffer();
     limpatela();
     if(LeituraValida != 1){
         printf("Erro! Digite apenas numeros.\n");
-        limpabuffer();
         return 0;
     }
     return 1;
@@ -127,11 +127,11 @@ static void LerValor(long long int* centavos){
     while(1){
         printf("Digite o valor da movimentacao (no formato RR.CC): ");
         int LeituraValida = scanf("%lf", &valor_temp);
+        limpabuffer();
         limpatela();
 
         if(LeituraValida != 1){
             printf("Erro! Digite apenas numeros.\n");
-            limpabuffer();
             continue;
         }
 
@@ -183,6 +183,7 @@ void Inicializar_Banco_Movimentacoes(struct BANCO_MOVIMENTACOES* banco_movimenta
         printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
         printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
         scanf("%d", &opcao);
+        limpabuffer();
 
         if(opcao == 1){
             bin_banco_movimentacoes = fopen("./data/banco_movimentacoes.bin", "wb");
@@ -433,6 +434,7 @@ void AlterarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, struct
         if(scanf("%d", &opcao) != 1){
             opcao = 0;
         }
+        limpabuffer();
         limpatela();
 
         switch(opcao){
@@ -567,6 +569,7 @@ void DeletarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, struct
     if(scanf("%d", &opcao) != 1){
         opcao = 0;
     }
+    limpabuffer();
     limpatela();
 
     if(opcao == 1){
@@ -691,6 +694,7 @@ void RelatorioMovimentacoes(const struct BANCO_MOVIMENTACOES* banco_movimentacoe
     if(scanf("%d", &filtro) != 1){
         filtro = 0;
     }
+    limpabuffer();
     limpatela();
 
     switch(filtro){
@@ -729,8 +733,12 @@ void RelatorioMovimentacoes(const struct BANCO_MOVIMENTACOES* banco_movimentacoe
 
     // Relatorio em arquivo .txt
     printf("\nDeseja salvar este relatorio em um arquivo .txt?\n(1) - Sim || (*) - Nao (Digite outra opcao)\nDigite a opcao desejada: ");
-    int salvar;
-    if(scanf("%d", &salvar) == 1 && salvar == 1){
+    int salvar = 0;
+    if(scanf("%d", &salvar) != 1){
+        salvar = 0;
+    }
+    limpabuffer();
+    if(salvar == 1){
         const char* nomes_filtro[] = {"", "conta", "usuario", "tipo"};
         char caminho[128];
         snprintf(caminho, sizeof(caminho), "./data/relatorio_movimentacoes_%s_%d.txt", nomes_filtro[filtro], valor_filtro);
