@@ -7,7 +7,7 @@ Sistema de gerenciamento bancário desenvolvido em C como projeto acadêmico. O 
 - Arthur Silva Vieira Leal
 - Augusto Miguel Garcia Peloso - 12611BSI206
 - Gabriel Oliveira Rodrigues
-- Marcos Paulo Emanuel Martins
+- Marcos Paulo Emanuel Martins - 12611BSI261
 - Miguel Ferreira Lourenço
 
 ## Funcionalidades
