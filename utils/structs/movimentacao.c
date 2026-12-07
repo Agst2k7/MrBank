@@ -65,6 +65,7 @@ static void MovimentarSaldo(struct BANCO_CONTAS* banco_contas, int de, int para,
 }
 
 static int LerInteiro(int* destino){
+    limpabuffer();
     int LeituraValida = scanf("%d", destino);
     limpabuffer();
     limpatela();
@@ -126,6 +127,7 @@ static void LerValor(long long int* centavos){
     double valor_temp;
     while(1){
         printf("Digite o valor da movimentacao (no formato RR.CC): ");
+        limpabuffer();
         int LeituraValida = scanf("%lf", &valor_temp);
         limpabuffer();
         limpatela();
@@ -182,6 +184,7 @@ void Inicializar_Banco_Movimentacoes(struct BANCO_MOVIMENTACOES* banco_movimenta
         printf("ERRO AO ABRIR O BANCO DE MOVIMENTACOES!\n");
         printf("\nDeseja tentar criar o arquivo? (caso ja exista, seus dados serao apagados!)\n");
         printf("(1) - Sim || (*) - Nao [digite outra opcao]\n");
+        limpabuffer();
         scanf("%d", &opcao);
         limpabuffer();
 
@@ -431,6 +434,7 @@ void AlterarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, struct
 
         printf("\nCampos disponiveis para alteracao:\n");
         printf("(1) - Conta de Origem || (2) - Conta de Destino || (3) - Valor || (4) - Tipo || (5) - SALVAR alteracoes || (*) - Cancelar e sair (Digite outra opcao)\nDigite a opcao desejada: ");
+        limpabuffer();
         if(scanf("%d", &opcao) != 1){
             opcao = 0;
         }
@@ -566,6 +570,7 @@ void DeletarMovimentacao(struct BANCO_MOVIMENTACOES* banco_movimentacoes, struct
     printf("O valor sera ESTORNADO: devolvido a conta de origem e retirado da conta de destino.\n");
     printf("(1) - Sim; deletar e sair || (*) - Nao; cancelar e sair (Digite outra opcao)\nDigite a opcao desejada: ");
     int opcao;
+    limpabuffer();
     if(scanf("%d", &opcao) != 1){
         opcao = 0;
     }
@@ -691,6 +696,7 @@ void RelatorioMovimentacoes(const struct BANCO_MOVIMENTACOES* banco_movimentacoe
 
     printf("Filtros disponiveis para o relatorio:\n");
     printf("(1) - Conta (origem ou destino) || (2) - Usuario titular || (3) - Tipo de movimentacao || (*) - Cancelar (Digite outra opcao)\nDigite a opcao desejada: ");
+    limpabuffer();
     if(scanf("%d", &filtro) != 1){
         filtro = 0;
     }
@@ -734,6 +740,7 @@ void RelatorioMovimentacoes(const struct BANCO_MOVIMENTACOES* banco_movimentacoe
     // Relatorio em arquivo .txt
     printf("\nDeseja salvar este relatorio em um arquivo .txt?\n(1) - Sim || (*) - Nao (Digite outra opcao)\nDigite a opcao desejada: ");
     int salvar = 0;
+    limpabuffer();
     if(scanf("%d", &salvar) != 1){
         salvar = 0;
     }
