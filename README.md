@@ -5,7 +5,7 @@ Sistema de gerenciamento bancário desenvolvido em C como projeto acadêmico. O 
 ## Integrantes
 
 - Arthur Silva Vieira Leal
-- Augusto Miguel Garcia Peloso
+- Augusto Miguel Garcia Peloso - 12611BSI206
 - Gabriel Oliveira Rodrigues
 - Marcos Paulo Emanuel Martins
 - Miguel Ferreira Lourenço
