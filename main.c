@@ -40,16 +40,7 @@ int main(){
     
     if(opcaologin == 1){
         limpabuffer();
-        while(1){
-            if(login(&banco_usuarios)){
-                puts(GREEN"Acesso liberado."RESET);
-                sleep(2);
-                break;
-            }
-            sleep(1);
-            puts(RED"Acesso Negado."RESET);
-            sleep(2);
-        }
+        login(&banco_usuarios);
         
         do{
             limpatela();

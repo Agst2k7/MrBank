@@ -17,7 +17,11 @@ struct USUARIO* findUserToLogin(
     int *id
 );
 
-int login(
+int auth(
+    struct BANCO_USUARIOS *banco
+);
+
+void login(
     struct BANCO_USUARIOS *banco
 );
 

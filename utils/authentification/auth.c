@@ -28,27 +28,27 @@ struct USUARIO* findUserToLogin(
     return NULL;
 }
 
-int login(struct BANCO_USUARIOS *banco)
+int auth(struct BANCO_USUARIOS *banco)
 {
     char input_username[256];
     char input_pwd[1000];
     int input_ID;
 
-    clearScr();
+    limpatela();
     puts("Username:");
     scanf("%255s", input_username);
 
-    clearScr();
+    limpatela();
     puts("ID:");
     scanf("%d", &input_ID);
 
     limpabuffer();
 
-    clearScr();
+    limpatela();
     puts("Senha:"BG_WHITE WHITE);
     scanf("%999s", input_pwd);
     puts(RESET);
-    clearScr();
+    limpatela();
 
     struct USUARIO *selected_user = findUserToLogin(banco, input_username, &input_ID);
 
@@ -57,4 +57,29 @@ int login(struct BANCO_USUARIOS *banco)
     }
 
     return authUser(selected_user, input_pwd);
+}
+
+void login(struct BANCO_USUARIOS *banco){
+    int tries = 0;
+
+    while(1){
+        ++tries;
+
+        if((tries % 3)== 0){
+            for(int i=tries; i>0; --i){
+                limpatela();
+                printf("Tente novamente em %d segundos.\n", i);
+                sleep(1);
+            }
+        }
+
+            if(auth(banco)){
+                puts(GREEN"Acesso liberado."RESET);
+                sleep(2);
+                break;
+            }
+            sleep(1);
+            puts(RED"Acesso Negado."RESET);
+            sleep(2);
+        }
 }
