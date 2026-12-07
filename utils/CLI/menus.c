@@ -25,10 +25,11 @@ void LoginCLI(int* popcao){
 
 }
 
-void MenuInicial(int* popcao){
+void MenuInicial(int* popcao, struct USUARIO *admin_logado){
 
     limpatela();
     int leitura;
+    printf("Bem vindo(a) %s ID#%d\n\n", admin_logado->nome, admin_logado->ID);
     printf(BLUE);
     printf("-- < MENU PRINCIPAL > --\n\n");
     printf(RESET);

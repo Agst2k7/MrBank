@@ -9,7 +9,10 @@
 #include "../utilidades/utilidades.h"
 #include "../CLI/CLI.h"
 
-int authUser(const struct USUARIO *user, const char *pwd);
+int authUser(
+    const struct USUARIO *user,
+    const char *pwd
+);
 
 struct USUARIO* findUserToLogin(
     struct BANCO_USUARIOS *banco,
@@ -18,11 +21,13 @@ struct USUARIO* findUserToLogin(
 );
 
 int auth(
-    struct BANCO_USUARIOS *banco
+    struct BANCO_USUARIOS *banco,
+    struct USUARIO **admin_logado
 );
 
 void login(
-    struct BANCO_USUARIOS *banco
+    struct BANCO_USUARIOS *banco,
+    struct USUARIO **admin_logado
 );
 
 #endif

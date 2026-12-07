@@ -35,16 +35,18 @@ int main(){
     int opcaologin;
     int opcao;
     int opcaoCRUD;
+    struct USUARIO *admin_logado;
     
     LoginCLI(&opcaologin);
     
     if(opcaologin == 1){
         limpabuffer();
-        login(&banco_usuarios);
+        login(&banco_usuarios, &admin_logado);
         
         do{
             limpatela();
-            MenuInicial(&opcao);
+
+            MenuInicial(&opcao, admin_logado);
 
             switch(opcao){
                 case 1:

@@ -28,7 +28,7 @@ struct USUARIO* findUserToLogin(
     return NULL;
 }
 
-int auth(struct BANCO_USUARIOS *banco)
+int auth(struct BANCO_USUARIOS *banco, struct USUARIO **admin_logado)
 {
     char input_username[256];
     char input_pwd[1000];
@@ -56,10 +56,15 @@ int auth(struct BANCO_USUARIOS *banco)
         return 0;
     }
 
-    return authUser(selected_user, input_pwd);
+    if(authUser(selected_user, input_pwd)){
+        *admin_logado = selected_user;
+        return 1;
+    }
+
+    return 0;
 }
 
-void login(struct BANCO_USUARIOS *banco){
+void login(struct BANCO_USUARIOS *banco, struct USUARIO **admin_logado){
     int tries = 0;
 
     while(1){
@@ -73,7 +78,7 @@ void login(struct BANCO_USUARIOS *banco){
             }
         }
 
-            if(auth(banco)){
+            if(auth(banco, admin_logado)){
                 puts(GREEN"Acesso liberado."RESET);
                 sleep(2);
                 break;
