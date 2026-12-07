@@ -1,8 +1,6 @@
-# MR Bank
+# MrBank
 
-Sistema bancário acadêmico desenvolvido para o trabalho da disciplina **Algoritmos e Programação II**. O objetivo é praticar manipulação de registros, operações CRUD, relacionamento entre estruturas de dados, consultas e geração de relatórios em arquivos de texto.
-
-> **Escopo:** as funcionalidades descritas no documento da primeira entrega formam os requisitos principais. O sistema de login e os recursos relacionados ao hash de senhas são uma extensão planejada pelo grupo.
+Sistema de gerenciamento bancário desenvolvido em C como projeto acadêmico. O MrBank permite administrar usuários, contas bancárias e movimentações financeiras por meio de uma interface interativa no terminal.
 
 ## Integrantes
 
@@ -12,101 +10,105 @@ Sistema bancário acadêmico desenvolvido para o trabalho da disciplina **Algori
 - Marcos Paulo Emanuel Martins
 - Miguel Ferreira Lourenço
 
-## Funcionalidades previstas
+## Funcionalidades
 
-### Gerenciamento de registros
+- **Gerenciamento de usuários:** cadastro, consulta, alteração e exclusão.
+- **Gerenciamento de contas:** cadastro, consulta, alteração e exclusão de contas.
+- **Movimentações financeiras:** cadastro, consulta, alteração e exclusão de movimentações.
+- **Relatórios:** visualização de movimentações no terminal e geração de relatórios em `.txt`.
+- **Persistência de dados:** armazenamento das informações em arquivos binários.
 
-O programa oferecerá um menu para cadastrar, consultar, alterar e excluir (**CRUD**) os seguintes registros:
+## Segurança
 
-- **Clientes:** pessoas titulares das contas.
-- **Gerentes:** responsáveis associados às contas.
-- **Contas:** registros que relacionam um cliente a um gerente.
+O projeto possui mecanismos básicos de segurança:
 
-Também será possível listar todos os clientes e todos os gerentes cadastrados.
+- **Hash + Salt:** as senhas são armazenadas como hashes SHA-256 associados a salts individuais, evitando o armazenamento de senhas em texto puro.
+- **Rate Limit:** implementação de intervalos de espera entre tentativas de autenticação, com duração crescente a cada sequência de tentativas.
+- **Autenticação:** acesso ao sistema mediante nome de usuário, ID e senha.
 
-### Consultas de contas
+## Login padrão
 
-As consultas de contas poderão ser filtradas por:
+Na primeira execução, o sistema cria automaticamente um usuário administrador padrão.
 
-- **ID do cliente:** exibe todas as contas vinculadas ao cliente informado.
-- **ID do gerente:** exibe todas as contas vinculadas ao gerente informado.
-- **Tipo de conta:** exibe todas as contas do tipo escolhido.
-
-Cada resultado deverá apresentar todos os campos da conta e, adicionalmente, o nome e o telefone do cliente e do gerente relacionados.
-
-### Relatórios em arquivo de texto
-
-O sistema poderá gerar relatórios `.txt` com base nos mesmos três filtros disponíveis nas consultas: cliente, gerente ou tipo de conta.
-
-Cada relatório incluirá todos os campos das contas encontradas e os dados associados do cliente e do gerente, sem repetir os campos de identificação que já estejam presentes no registro da conta.
-
-## Estruturas de dados
-
-O projeto utiliza três tipos de registro conceituais.
-
-### `Cliente` — estrutura independente
-
-| Campo | Regra |
+| Campo | Credencial |
 |---|---|
-| ID do cliente | Único, gerado automaticamente por um contador e não alterável pelo usuário. |
-| Nome | Nome do cliente. |
-| CPF | Deve ser único e pode ser alterado. |
-| Telefone | Telefone para contato. |
+| Usuário | `admin` |
+| ID | `0` |
+| Senha | `admin` |
 
-### `Gerente` — estrutura independente
+## Tecnologias utilizadas
 
-| Campo | Regra |
-|---|---|
-| ID do gerente | Único, gerado automaticamente por um contador e não alterável pelo usuário. |
-| Nome | Nome do gerente. |
-| CPF | Deve ser único e pode ser alterado. |
-| Telefone | Telefone para contato. |
+- Linguagem C
+- GCC
+- Biblioteca padrão do C
+- Biblioteca matemática (`libm`)
 
-### `Conta` — estrutura relacional
+## Compatibilidade
 
-| Campo | Regra |
-|---|---|
-| ID da conta | Único, gerado automaticamente por um contador e não alterável pelo usuário. |
-| ID do cliente | Identifica o cliente associado à conta. |
-| ID do gerente | Identifica o gerente associado à conta. |
-| Tipo de conta | Corrente, poupança ou mista. |
-| Saldo | Saldo registrado para a conta. |
+- **Sistema operacional:** Linux
+- Windows e macOS não são testados/suportados.
 
-A estrutura `Conta` relaciona os registros de `Cliente` e `Gerente` por meio dos respectivos IDs. O uso de IDs únicos também será o critério principal para localizar registros durante consultas e alterações.
+## Compilação
 
-## Login e segurança — extensão planejada
+Certifique-se de ter o GCC instalado.
 
-Além dos requisitos descritos na proposta, o grupo pretende implementar um sistema de autenticação para explorar conceitos de segurança da informação. A funcionalidade poderá incluir:
+Na raiz do projeto, execute:
 
-- cadastro de credenciais e autenticação por login;
-- armazenamento de um **hash da senha**, em vez da senha em texto puro;
-- verificação da senha informada durante o login por meio da comparação do hash calculado com o valor armazenado.
+```bash
+gcc main.c \
+./utils/CLI/CLI.c \
+./utils/CLI/menus.c \
+./utils/utilidades/utilidades.c \
+./utils/structs/usuario.c \
+./utils/structs/conta.c \
+./utils/structs/movimentacao.c \
+./utils/encrypt/encryption.c \
+./utils/encrypt/sha256.c \
+./utils/authentification/auth.c \
+-lm \
+-o ./builds/MrBank
+```
 
-### Observação sobre SHA-256
+## Execução
 
-SHA-256 é uma função de **hash criptográfico**, não um método de criptografia reversível. Para fins didáticos, o projeto pretende explorar SHA-256 no tratamento das senhas. Entretanto, **SHA-256 aplicado diretamente à senha não é considerado uma solução adequada para armazenamento de senhas em sistemas reais**, pois é rápido e facilita ataques de tentativa de senhas caso o arquivo de dados seja exposto.
+Execute o programa a partir da pasta raiz do projeto:
 
-Para um sistema real, deve-se preferir um algoritmo específico para armazenamento de senhas, como **Argon2id**, **scrypt**, **bcrypt** ou **PBKDF2**, com parâmetros apropriados e salt individual por usuário. A implementação acadêmica deverá deixar explícita essa limitação caso mantenha SHA-256 puro.
+```bash
+./builds/MrBank
+```
 
-## Regras gerais
+Na primeira execução, caso os arquivos de armazenamento não existam, o programa solicitará sua criação.
 
-- Os IDs são gerados automaticamente e não podem ser alterados pelo usuário.
-- As operações de consulta e alteração são direcionadas pelo ID do registro.
-- Os CPFs devem ser únicos e podem ser alterados.
-- As contas devem referenciar IDs de cliente e gerente válidos.
-- Os relatórios devem incluir as contas correspondentes ao filtro selecionado e os dados associados de cliente e gerente.
+Os dados são armazenados no diretório `data/`:
 
-## Objetivos acadêmicos
+```text
+data/
+├── banco_usuarios.bin
+├── banco_contas.bin
+└── banco_movimentacoes.bin
+```
 
-O projeto busca aplicar conceitos de Algoritmos e Programação II, com ênfase em:
+**Atenção:** não exclua esses arquivos se desejar preservar os dados cadastrados.
 
-- modelagem de registros com estruturas;
-- relacionamento entre estruturas por identificadores;
-- operações de cadastro, consulta, alteração e exclusão;
-- filtragem e listagem de registros;
-- geração de relatórios em texto;
-- introdução a hash criptográfico e autenticação de usuários.
+## Estrutura do projeto
 
-## Observação sobre o escopo
+```text
+MrBank/
+├── builds/
+├── data/
+├── main.c
+├── compile.txt
+├── MANUAL.txt
+├── README.md
+└── utils/
+    ├── authentification/
+    ├── CLI/
+    ├── encrypt/
+    ├── structs/
+    └── utilidades/
+```
 
-Este README descreve os requisitos da proposta e as funcionalidades adicionais planejadas. A presença de uma funcionalidade nesta documentação não significa, por si só, que ela já esteja implementada; o status deve ser atualizado conforme o desenvolvimento do projeto.
+## Observação
+
+Este projeto foi desenvolvido para fins acadêmicos e educacionais. Seus mecanismos de segurança são implementações didáticas e não devem ser considerados suficientes para proteger um sistema bancário real.
+
