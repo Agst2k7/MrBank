@@ -4,7 +4,7 @@ Sistema de gerenciamento bancário desenvolvido em C como projeto acadêmico. O 
 
 ## Integrantes
 
-- Arthur Silva Vieira Leal
+- Arthur Silva Vieira Leal - 12611BSI226
 - Augusto Miguel Garcia Peloso - 12611BSI206
 - Gabriel Oliveira Rodrigues - 12611BSI204
 - Marcos Paulo Emanuel Martins - 12611BSI261
